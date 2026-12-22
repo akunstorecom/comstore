@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin - JakOne Mobile Admin</title>
+  <link rel="icon" type="image/png" href="../assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="../assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="../assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#910505">
+  <meta name="msapplication-TileImage" content="../assets/images/logo-akOne-Mobile.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile Admin">
+  <meta property="og:title" content="Login Admin - JakOne Mobile Admin">
+  <meta property="og:description" content="Masuk ke panel administrasi JakOne Mobile terverifikasi Firebase.">
+  <meta property="og:image" content="../assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Login Admin - JakOne Mobile Admin">
+  <meta name="twitter:description" content="Masuk ke panel administrasi JakOne Mobile terverifikasi Firebase.">
+  <meta name="twitter:image" content="../assets/images/logo-akOne-Mobile.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --maroon: #910505;
+      --maroon-dark: #5c0202;
+      --maroon-soft: #fdf2f2;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #059669;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-shell {
+      width: 100%;
+      max-width: 980px;
+      background: var(--card);
+      border-radius: 22px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      box-shadow: 0 28px 70px rgba(17, 24, 39, 0.16);
+      border: 1px solid var(--border);
+    }
+    .auth-brand {
+      background: linear-gradient(155deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      color: #fff;
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-brand::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      right: -110px;
+      bottom: -110px;
+      pointer-events: none;
+    }
+    .brand-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .brand-top img {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #fff;
+      padding: 6px;
+      object-fit: contain;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    }
+    .brand-top .name { font-size: 19px; font-weight: 800; letter-spacing: 0.2px; }
+    .brand-top .tag { font-size: 12px; opacity: 0.85; }
+    .brand-copy { position: relative; z-index: 1; margin: 36px 0; }
+    .brand-copy h2 { font-size: 26px; font-weight: 800; line-height: 1.25; margin-bottom: 12px; }
+    .brand-copy p { font-size: 13.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.88); }
+    .security-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.92);
+      position: relative;
+      z-index: 1;
+    }
+    .security-list li { display: flex; align-items: center; gap: 10px; }
+    .security-list i { color: #fde68a; }
+    .auth-form-panel {
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .panel-head { margin-bottom: 24px; }
+    .panel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--maroon-soft);
+      color: var(--maroon);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .panel-head h1 { font-size: 22px; font-weight: 800; color: var(--text); }
+    .panel-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .alert {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+    .alert.show { display: flex; }
+    .alert-error { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .alert-ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    form { display: flex; flex-direction: column; gap: 15px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 12px; font-weight: 700; color: #374151; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-wrap > i.prefix {
+      position: absolute;
+      left: 13px;
+      color: var(--muted);
+      font-size: 13.5px;
+      pointer-events: none;
+    }
+    .input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 40px 11px 38px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus {
+      border-color: var(--maroon);
+      box-shadow: 0 0 0 3px rgba(145, 5, 5, 0.1);
+    }
+    .toggle-pass {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px;
+      font-size: 13.5px;
+    }
+    .toggle-pass:hover { color: var(--maroon); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--maroon); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--maroon-dark); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: #f9fafb; }
+    .panel-foot {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .panel-foot a { color: var(--maroon); font-weight: 600; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    }
+    .modal-head {
+      background: var(--maroon);
+      color: #fff;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .modal-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; line-height: 1.5; }
+    .modal-meta {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .modal-foot {
+      padding: 12px 18px;
+      background: #fafafa;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    @media (max-width: 820px) {
+      .auth-shell { grid-template-columns: 1fr; max-width: 460px; }
+      .auth-brand { display: none; }
+      .auth-form-panel { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-shell">
+    <section class="auth-brand">
+      <div class="brand-top">
+        <img src="../assets/images/logo-akOne-Mobile.png" alt="Logo JakOne Mobile">
+        <div>
+          <div class="name">JakOne Mobile</div>
+          <div class="tag">Internal Backoffice & Operations</div>
+        </div>
+      </div>
+      <div class="brand-copy">
+        <h2>Portal Administrasi Terpusat Bank DKI</h2>
+        <p>Kelola data nasabah, verifikasi transaksi, program reward, serta konfigurasi sistem secara real-time dengan autentikasi langsung ke database admin.</p>
+      </div>
+      <ul class="security-list">
+        <li><i class="fa-solid fa-shield-check"></i> Verifikasi kredensial langsung dari Firebase <code>/admins</code></li>
+        <li><i class="fa-solid fa-user-lock"></i> Validasi status akun aktif & hak akses role</li>
+        <li><i class="fa-solid fa-bell"></i> Konfirmasi eksplisit sebelum membuka sesi admin</li>
+      </ul>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="panel-head">
+        <div class="panel-pill"><i class="fa-solid fa-database"></i> Firebase Admin Auth</div>
+        <h1>Masuk Admin</h1>
+        <p>Gunakan email dan password admin yang terdaftar di Firebase.</p>
+      </div>
+
+      <div class="alert alert-error" id="alertBox" role="alert">
+        <i class="fa-solid fa-circle-exclamation" style="margin-top:2px;"></i>
+        <span id="alertText"></span>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="email">Email Admin</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-envelope prefix"></i>
+            <input class="input" type="email" id="email" placeholder="nama@domain.com" autocomplete="username" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock prefix"></i>
+            <input class="input" type="password" id="password" placeholder="Masukkan password admin" autocomplete="current-password" required>
+            <button class="toggle-pass" type="button" id="togglePass" aria-label="Tampilkan atau sembunyikan password">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" type="submit" id="btnSubmit">
+          <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Dashboard
+        </button>
+      </form>
+
+      <div class="panel-foot">
+        <span id="dbIndicator"><i class="fa-solid fa-circle" style="color:var(--ok);font-size:8px;"></i> asia-southeast1</span>
+        <a href="../index.html"><i class="fa-solid fa-mobile-screen"></i> Halaman User</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal">
+      <div class="modal-head">
+        <span><i class="fa-solid fa-shield-halved"></i> Konfirmasi Masuk Admin</span>
+        <button class="btn btn-outline" style="padding:3px 9px;" id="confirmX" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="confirmMsg"></div>
+        <div class="modal-meta" id="confirmMeta"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" id="confirmCancel" type="button">Batal</button>
+        <button class="btn btn-primary" id="confirmOk" type="button">Ya, Buka Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const AUTH_KEY = 'jakone_admin_auth_v1';
+    const ADMINS_ENDPOINT = 'https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app/admins.json';
+
+    function showError(msg) {
+      const box = document.getElementById('alertBox');
+      const txt = document.getElementById('alertText');
+      box.className = 'alert alert-error show';
+      txt.textContent = msg;
+    }
+
+    function hideAlert() {
+      document.getElementById('alertBox').className = 'alert';
+    }
+
+    function confirmLogin(adminRecord) {
+      return new Promise((resolve) => {
+        const backdrop = document.getElementById('confirmModal');
+        document.getElementById('confirmMsg').textContent =
+          `Akun terverifikasi sebagai "${adminRecord.namaadmin || adminRecord.key}". Lanjutkan masuk ke Dashboard?`;
+        document.getElementById('confirmMeta').textContent =
+          `Email: ${adminRecord.email} · Role: ${adminRecord.role || 'admin'} · Status: ${adminRecord.status || 'Aktif'}`;
+
+        const okBtn = document.getElementById('confirmOk');
+        const cancelBtn = document.getElementById('confirmCancel');
+        const closeX = document.getElementById('confirmX');
+
+        backdrop.classList.add('open');
+
+        const done = (val) => {
+          backdrop.classList.remove('open');
+          okBtn.onclick = null;
+          cancelBtn.onclick = null;
+          closeX.onclick = null;
+          backdrop.onclick = null;
+          resolve(val);
+        };
+
+        okBtn.onclick = () => done(true);
+        cancelBtn.onclick = () => done(false);
+        closeX.onclick = () => done(false);
+        backdrop.onclick = (e) => { if (e.target === backdrop) done(false); };
+      });
+    }
+
+    document.getElementById('togglePass').addEventListener('click', () => {
+      const input = document.getElementById('password');
+      const icon = document.querySelector('#togglePass i');
+      const isPass = input.type === 'password';
+      input.type = isPass ? 'text' : 'password';
+      icon.className = isPass ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+    });
+
+    async function fetchAdminsFromFirebase() {
+      const res = await fetch(ADMINS_ENDPOINT, { cache: 'no-store' });
+      if (!res.ok) {
+        throw new Error(`Gagal memuat data admin (HTTP ${res.status})`);
+      }
+      const data = await res.json();
+      if (!data || typeof data !== 'object') return [];
+      return Object.entries(data).map(([key, val]) => ({ key, ...(val || {}) }));
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAlert();
+
+      const emailInput = document.getElementById('email').value.trim().toLowerCase();
+      const passwordInput = document.getElementById('password').value;
+
+      if (!emailInput || !passwordInput) {
+        showError('Email dan password wajib diisi.');
+        return;
+      }
+
+      const btn = document.getElementById('btnSubmit');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memeriksa Firebase...';
+
+      try {
+        const admins = await fetchAdminsFromFirebase();
+        const matched = admins.find((adm) =>
+          String(adm.email || '').trim().toLowerCase() === emailInput &&
+          String(adm.password || '') === passwordInput
+        );
+
+        if (!matched) {
+          showError('Login ditolak: email atau password tidak sesuai dengan data admin di Firebase.');
+          return;
+        }
+
+        if (String(matched.status || 'Aktif').toLowerCase() !== 'aktif') {
+          showError(`Login ditolak: status akun admin "${matched.status}".`);
+          return;
+        }
+
+        const approved = await confirmLogin(matched);
+        if (!approved) {
+          showError('Masuk dibatalkan oleh pengguna.');
+          return;
+        }
+
+        localStorage.setItem(AUTH_KEY, JSON.stringify({
+          loggedIn: true,
+          adminKey: matched.key,
+          username: matched.namaadmin || matched.key,
+          role: matched.role || 'admin',
+          email: matched.email,
+          profil: matched.profil || '../assets/images/logo-akOne-Mobile.png',
+          loginAt: new Date().toISOString()
+        }));
+
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Berhasil, Mengalihkan...';
+        window.location.href = 'index.html';
+      } catch (err) {
+        showError(`Tidak dapat memverifikasi ke Firebase: ${err.message}. Periksa Rules node /admins.`);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
+    });
+  </script>
+</body>
+</html>

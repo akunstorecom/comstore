@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - JakOne Mobile Admin</title>
+  <link rel="icon" type="image/png" href="../assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="../assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="../assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#910505">
+  <meta name="msapplication-TileImage" content="../assets/images/logo-akOne-Mobile.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile Admin">
+  <meta property="og:title" content="Dashboard - JakOne Mobile Admin">
+  <meta property="og:description" content="Ringkasan statistik, saldo, mutasi, dan data nasabah JakOne Mobile.">
+  <meta property="og:image" content="../assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dashboard - JakOne Mobile Admin">
+  <meta name="twitter:description" content="Ringkasan statistik, saldo, mutasi, dan data nasabah JakOne Mobile.">
+  <meta name="twitter:image" content="../assets/images/logo-akOne-Mobile.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --maroon: #910505;
+      --maroon-dark: #6b0303;
+      --maroon-soft: #fdf2f2;
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --sidebar-w: 256px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+    .layout { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      color: #fff;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s ease;
+    }
+    .sidebar-brand {
+      display: flex; align-items: center; gap: 12px; padding: 20px 18px;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+    }
+    .sidebar-brand img { width: 38px; height: 38px; border-radius: 10px; background: #fff; padding: 4px; object-fit: contain; }
+    .sidebar-brand .title { font-weight: 800; font-size: 15px; letter-spacing: .2px; }
+    .sidebar-brand .sub { font-size: 11px; opacity: .8; }
+    .nav { padding: 14px 10px; flex: 1; overflow-y: auto; }
+    .nav-label { font-size: 10px; text-transform: uppercase; letter-spacing: .8px; opacity: .7; padding: 10px 12px 6px; font-weight: 700; }
+    .nav a, .nav button.nav-btn {
+      width: 100%; background: transparent; border: none; text-align: left; cursor: pointer;
+      display: flex; align-items: center; gap: 11px; padding: 11px 13px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 500; font-family: inherit; color: rgba(255,255,255,.88); margin-bottom: 3px;
+      transition: background .15s, color .15s;
+    }
+    .nav a:hover, .nav button.nav-btn:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .nav a.active, .nav button.nav-btn.active { background: #fff; color: var(--maroon); font-weight: 700; }
+    .sidebar-footer { padding: 14px; border-top: 1px solid rgba(255,255,255,.14); font-size: 12px; }
+    .admin-mini { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .admin-mini img { width: 36px; height: 36px; border-radius: 999px; object-fit: cover; background: #fff; border: 1px solid rgba(255,255,255,.35); flex-shrink: 0; }
+
+    /* Main */
+    .main { flex: 1; margin-left: var(--sidebar-w); display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      min-height: 64px; background: #fff; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; gap: 12px;
+      position: sticky; top: 0; z-index: 30; flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .menu-btn { display: none; border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 8px 10px; cursor: pointer; font-size: 15px; }
+    .page-title { font-size: 17px; font-weight: 700; white-space: nowrap; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge-db { font-size: 11.5px; padding: 5px 10px; border-radius: 999px; background: var(--maroon-soft); color: var(--maroon); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+
+    .content { padding: 20px; max-width: 1400px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+
+    /* Stats */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .stat-value { font-size: 21px; font-weight: 800; margin-top: 6px; color: var(--text); word-break: break-word; }
+    .stat-sub { font-size: 11.5px; color: var(--ok); margin-top: 4px; font-weight: 600; }
+
+    /* Tabs & Toolbar */
+    .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .card-title { font-size: 15px; font-weight: 700; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; background: #f3f4f6; padding: 4px; border-radius: 10px; }
+    .tab-btn {
+      border: none; background: transparent; padding: 7px 12px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 600; font-family: inherit; color: var(--muted); cursor: pointer;
+    }
+    .tab-btn.active { background: #fff; color: var(--maroon); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .input, .select {
+      border: 1px solid var(--border); border-radius: 9px; padding: 8px 11px; font-size: 12.5px;
+      font-family: inherit; background: #fff; color: var(--text); outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--maroon); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent;
+      border-radius: 9px; padding: 8px 13px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; font-family: inherit; transition: .15s; white-space: nowrap;
+    }
+    .btn-primary { background: var(--maroon); color: #fff; }
+    .btn-primary:hover { background: var(--maroon-dark); }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f9fafb; }
+    .btn-ok { background: #ecfdf5; color: var(--ok); border-color: #a7f3d0; }
+    .btn-danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; }
+
+    /* Tables & Mobile Cards */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); background: #fafafa; font-weight: 700; white-space: nowrap; }
+    .user-cell { display: flex; align-items: center; gap: 10px; min-width: 180px; }
+    .avatar-sm { width: 34px; height: 34px; border-radius: 999px; object-fit: cover; border: 1px solid var(--border); background: #fff; flex-shrink: 0; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .pill-ok { background: #d1fae5; color: #065f46; }
+    .pill-warn { background: #fef3c7; color: #92400e; }
+    .pill-danger { background: #fee2e2; color: #991b1b; }
+
+    .mobile-cards { display: none; flex-direction: column; gap: 10px; }
+    .m-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+    .m-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; }
+    .m-label { color: var(--muted); font-size: 11.5px; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(17,24,39,.56); display: none;
+      align-items: center; justify-content: center; z-index: 100; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 440px; box-shadow: 0 20px 50px rgba(0,0,0,.25); overflow: hidden; }
+    .modal-head { padding: 16px 20px; background: var(--maroon); color: #fff; display: flex; align-items: center; justify-content: space-between; }
+    .modal-head h3 { font-size: 15px; font-weight: 700; }
+    .modal-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .modal-foot { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; background: #fafafa; }
+    .toast-wrap { position: fixed; right: 18px; bottom: 18px; z-index: 200; display: flex; flex-direction: column; gap: 8px; }
+    .toast { background: #111827; color: #fff; padding: 11px 15px; border-radius: 10px; font-size: 12.5px; box-shadow: 0 10px 25px rgba(0,0,0,.2); }
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 35; }
+
+    /* Bottom nav for mobile */
+    .bottom-nav {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+      background: #fff; border-top: 1px solid var(--border); padding: 6px 8px;
+      justify-content: space-around; gap: 4px;
+    }
+    .bottom-nav button {
+      flex: 1; border: none; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 10.5px; font-weight: 600; padding: 6px 4px;
+      border-radius: 8px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+    }
+    .bottom-nav button.active { color: var(--maroon); background: var(--maroon-soft); }
+
+    @media (max-width: 1080px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .overlay.open { display: block; }
+      .main { margin-left: 0; }
+      .menu-btn { display: inline-flex; }
+      .content { padding: 14px 14px 82px; }
+      .grid-4 { grid-template-columns: 1fr; gap: 10px; }
+      .table-wrap { display: none; }
+      .mobile-cards { display: flex; }
+      .bottom-nav { display: flex; }
+      .badge-db { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <div class="overlay" id="overlay"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="../assets/images/logo-akOne-Mobile.png" alt="Logo JakOne Mobile">
+        <div>
+          <div class="title">JakOne Admin</div>
+          <div class="sub"> Live Panel</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <div class="nav-label">Data Firebase</div>
+        <button class="nav-btn active" data-tab="mutasi" type="button"><i class="fa-solid fa-right-left"></i> Mutasi (/mutasi)</button>
+        <button class="nav-btn" data-tab="users" type="button"><i class="fa-solid fa-users"></i> Users (/rekening)</button>
+        <button class="nav-btn" data-tab="loginIndex" type="button"><i class="fa-solid fa-id-card"></i> Login Index</button>
+        <div class="nav-label">Halaman Terkait</div>
+        <a href="users.html"><i class="fa-solid fa-user-gear"></i> Kelola Nasabah</a>
+        <a href="transactions.html"><i class="fa-solid fa-file-invoice-dollar"></i> Transaksi Baru</a>
+        <a href="rewards.html"><i class="fa-solid fa-gift"></i> Reward & Promo</a>
+        <a href="settings.html"><i class="fa-solid fa-gear"></i> Pengaturan & DB</a>
+        <a href="../index.html"><i class="fa-solid fa-mobile-screen"></i> Halaman User</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="admin-mini">
+          <img id="adminAvatar" src="../assets/images/logo-akOne-Mobile.png" alt="Profil Admin">
+          <div style="min-width:0;">
+            <strong id="adminUserLabel" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Admin</strong>
+            <div style="opacity:.8;font-size:11px;" id="adminRoleLabel">role</div>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-outline" style="width:100%;justify-content:center;" id="btnLogout" type="button">
+          <i class="fa-solid fa-right-from-bracket"></i> Keluar
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button>
+          <span class="page-title">Dashboard Admin</span>
+        </div>
+        <div class="topbar-right">
+          <span class="badge-db" id="dbStatusBadge"><i class="fa-solid fa-database"></i> Memuat Firebase...</span>
+          <button class="btn btn-outline btn-sm" id="btnRefresh" type="button"><i class="fa-solid fa-rotate"></i> Refresh</button>
+          <a class="btn btn-primary btn-sm" href="transactions.html"><i class="fa-solid fa-plus"></i> Transaksi</a>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="grid-4">
+          <div class="card">
+            <div class="stat-label">Total Users (/rekening)</div>
+            <div class="stat-value" id="statUsers">0</div>
+            <div class="stat-sub" id="statLoginIndex">0 loginIndex</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Total Saldo Kelolaan</div>
+            <div class="stat-value" id="statBalance">Rp 0</div>
+            <div class="stat-sub">saldoTabungan + jakOnePay</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Volume Mutasi (/mutasi)</div>
+            <div class="stat-value" id="statVolume">Rp 0</div>
+            <div class="stat-sub" id="statTrxCount">0 mutasi</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Mutasi Pending</div>
+            <div class="stat-value" id="statPending">0</div>
+            <div class="stat-sub" style="color:var(--warn);">Butuh verifikasi admin</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" id="sectionTitle">Data Mutasi Firebase (/mutasi)</div>
+            </div>
+            <div class="tabs" role="tablist">
+              <button class="tab-btn active" data-tab="mutasi" type="button">Mutasi</button>
+              <button class="tab-btn" data-tab="users" type="button">Users</button>
+              <button class="tab-btn" data-tab="loginIndex" type="button">Login Index</button>
+            </div>
+          </div>
+
+          <div class="toolbar" style="margin-bottom:14px;">
+            <input class="input" id="searchInput" type="search" placeholder="Cari nama, ref, email, no rek..." style="flex:1;min-width:200px;">
+            <select class="select" id="statusFilter">
+              <option value="ALL">Semua Status</option>
+              <option value="BERHASIL">BERHASIL</option>
+              <option value="PENDING">PENDING</option>
+              <option value="GAGAL">GAGAL</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead id="tableHead"></thead>
+              <tbody id="tableBody">
+                <tr><td colspan="6">Memuat data dari Firebase...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mobile-cards" id="mobileCards"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigasi cepat">
+    <button class="active" data-tab="mutasi" type="button"><i class="fa-solid fa-right-left"></i><span>Mutasi</span></button>
+    <button data-tab="users" type="button"><i class="fa-solid fa-users"></i><span>Users</span></button>
+    <button data-tab="loginIndex" type="button"><i class="fa-solid fa-id-card"></i><span>Login ID</span></button>
+    <button id="mobileRefreshBtn" type="button"><i class="fa-solid fa-rotate"></i><span>Sync</span></button>
+  </nav>
+
+  <script>
+    const AUTH_KEY = 'jakone_admin_auth_v1';
+    const DEFAULT_DB_URL = 'https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app';
+
+    let activeTab = 'mutasi';
+    let state = { users: [], mutasi: [], loginIndex: [] };
+
+    function getAuth() {
+      return JSON.parse(localStorage.getItem(AUTH_KEY) || 'null');
+    }
+
+    function getDbUrl() {
+      const auth = getAuth();
+      return (auth && auth.databaseURL ? auth.databaseURL : DEFAULT_DB_URL).replace(/\/+$/, '');
+    }
+
+    function fmtIDR(n) {
+      return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    }
+
+    function escapeHtml(v) {
+      return String(v ?? '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function toast(msg) {
+      let wrap = document.getElementById('toastWrap');
+      if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = 'toastWrap';
+        wrap.className = 'toast-wrap';
+        document.body.appendChild(wrap);
+      }
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function ensureConfirmModal() {
+      if (document.getElementById('confirmModal')) return;
+      const div = document.createElement('div');
+      div.id = 'confirmModal';
+      div.className = 'modal-backdrop';
+      div.innerHTML = `
+        <div class="modal">
+          <div class="modal-head">
+            <h3 id="confirmTitle"><i class="fa-solid fa-shield-halved"></i> Konfirmasi Aksi</h3>
+            <button class="btn btn-sm btn-outline" id="confirmCloseX" type="button">✕</button>
+          </div>
+          <div class="modal-body">
+            <p id="confirmMessage" style="font-size:13.5px;line-height:1.55;"></p>
+            <div id="confirmDetail" style="font-size:12px;color:var(--muted);background:#f9fafb;padding:10px;border-radius:8px;border:1px solid var(--border);"></div>
+          </div>
+          <div class="modal-foot">
+            <button class="btn btn-outline" id="confirmCancel" type="button">Batal</button>
+            <button class="btn btn-primary" id="confirmOk" type="button">Ya, Lanjutkan</button>
+          </div>
+        </div>`;
+      document.body.appendChild(div);
+    }
+
+    function confirmAction({ title = 'Konfirmasi Aksi', message, detail = '', danger = false, okText = 'Ya, Lanjutkan' }) {
+      ensureConfirmModal();
+      return new Promise((resolve) => {
+        const backdrop = document.getElementById('confirmModal');
+        document.getElementById('confirmTitle').innerHTML = `<i class="fa-solid fa-shield-halved"></i> ${title}`;
+        document.getElementById('confirmMessage').textContent = message;
+        document.getElementById('confirmDetail').textContent = detail || 'Perubahan akan langsung disimpan ke Firebase.';
+        const okBtn = document.getElementById('confirmOk');
+        okBtn.textContent = okText;
+        okBtn.className = 'btn ' + (danger ? 'btn-danger' : 'btn-primary');
+        backdrop.classList.add('open');
+
+        const done = (res) => {
+          backdrop.classList.remove('open');
+          okBtn.onclick = null;
+          document.getElementById('confirmCancel').onclick = null;
+          document.getElementById('confirmCloseX').onclick = null;
+          backdrop.onclick = null;
+          resolve(res);
+        };
+        okBtn.onclick = () => done(true);
+        document.getElementById('confirmCancel').onclick = () => done(false);
+        document.getElementById('confirmCloseX').onclick = () => done(false);
+        backdrop.onclick = (e) => { if (e.target === backdrop) done(false); };
+      });
+    }
+
+    async function fbGet(path) {
+      const res = await fetch(`${getDbUrl()}${path}.json`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    async function fbPatch(path, payload) {
+      const res = await fetch(`${getDbUrl()}${path}.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    async function fbDelete(path) {
+      const res = await fetch(`${getDbUrl()}${path}.json`, { method: 'DELETE' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    function normalizeUsers(rekeningObj) {
+      if (!rekeningObj || typeof rekeningObj !== 'object') return [];
+      return Object.entries(rekeningObj).map(([uid, val]) => {
+        const u = val || {};
+        const tabungan = Number(u.saldoTabungan || 0);
+        const pay = Number(u.jakOnePay || 0);
+        return {
+          uid,
+          nama: u.namaLengkap || u.nama || uid,
+          email: u.email || '-',
+          noHp: u.noHp || '-',
+          noRekening: u.noRekening || '-',
+          idLogin: u.idLogin || '-',
+          fotoProfil: u.fotoProfil || '../assets/images/logo-akOne-Mobile.png',
+          saldoTabungan: tabungan,
+          jakOnePay: pay,
+          totalSaldo: tabungan + pay,
+          status: u.status || 'AKTIF'
+        };
+      });
+    }
+
+    function normalizeMutasi(mutasiObj, rekeningObj) {
+      const list = [];
+      if (!mutasiObj || typeof mutasiObj !== 'object') return list;
+      for (const [userId, items] of Object.entries(mutasiObj)) {
+        if (!items || typeof items !== 'object') continue;
+        const owner = rekeningObj && rekeningObj[userId] ? (rekeningObj[userId].namaLengkap || rekeningObj[userId].nama || userId) : userId;
+        for (const [trxId, trx] of Object.entries(items)) {
+          const val = trx || {};
+          const sender = val.pengirimNama || owner;
+          const receiver = val.namaPenerima ? ` → ${val.namaPenerima}` : '';
+          list.push({
+            path: `/mutasi/${userId}/${trxId}`,
+            userId,
+            trxId,
+            ref: val.ref || trxId,
+            party: `${sender}${receiver}`,
+            kategori: [val.kategori, val.bank].filter(Boolean).join(' · ') || 'Mutasi',
+            nominal: Number(val.nominal ?? val.totalPotong ?? 0),
+            status: String(val.status || 'BERHASIL').toUpperCase(),
+            datetime: val.datetime || val.createdAt || '-',
+            sortTime: val.createdAt || val.datetime || ''
+          });
+        }
+      }
+      return list.sort((a, b) => String(b.sortTime).localeCompare(String(a.sortTime)));
+    }
+
+    function normalizeLoginIndex(loginObj) {
+      if (!loginObj || typeof loginObj !== 'object') return [];
+      return Object.entries(loginObj).map(([idLogin, val]) => {
+        const item = typeof val === 'object' && val !== null ? val : { userid: val };
+        return {
+          idLogin,
+          nama: item.namaLengkap || item.nama || '-',
+          email: item.email || '-',
+          noHp: item.noHp || '-',
+          noRekening: item.noRekening || '-',
+          userid: item.userid || '-'
+        };
+      });
+    }
+
+    function setActiveTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('[data-tab]').forEach((el) => {
+        el.classList.toggle('active', el.dataset.tab === tab);
+      });
+      const titles = {
+        mutasi: 'Data Mutasi Firebase (/mutasi)',
+        users: 'Data Users & Rekening (/rekening)',
+        loginIndex: 'Data Login Index (/loginIndex)'
+      };
+      document.getElementById('sectionTitle').textContent = titles[tab] || 'Data Firebase';
+      document.getElementById('statusFilter').style.display = tab === 'mutasi' ? '' : 'none';
+      renderActiveTab();
+    }
+
+    function renderActiveTab() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const statusFilter = document.getElementById('statusFilter').value;
+      const head = document.getElementById('tableHead');
+      const body = document.getElementById('tableBody');
+      const mobile = document.getElementById('mobileCards');
+
+      if (activeTab === 'users') {
+        const rows = state.users.filter((u) =>
+          !q || [u.uid, u.nama, u.email, u.noHp, u.noRekening, u.idLogin].some((x) => String(x).toLowerCase().includes(q))
+        );
+        head.innerHTML = '<tr><th>Nasabah</th><th>No. Rekening</th><th>Login ID</th><th>Tabungan</th><th>JakOne Pay</th><th>Total Saldo</th></tr>';
+        if (!rows.length) {
+          body.innerHTML = '<tr><td colspan="6">Tidak ada data user cocok.</td></tr>';
+          mobile.innerHTML = '<div class="m-card">Tidak ada data user cocok.</div>';
+          return;
+        }
+        body.innerHTML = rows.map((u) => `
+          <tr>
+            <td>
+              <div class="user-cell">
+                <img class="avatar-sm" src="${escapeHtml(u.fotoProfil)}" alt="" onerror="this.src='../assets/images/logo-akOne-Mobile.png'">
+                <div><strong>${escapeHtml(u.nama)}</strong><div style="font-size:11.5px;color:var(--muted);">${escapeHtml(u.email)}</div></div>
+              </div>
+            </td>
+            <td>${escapeHtml(u.noRekening)}</td>
+            <td><span class="pill pill-ok">${escapeHtml(u.idLogin)}</span></td>
+            <td>${fmtIDR(u.saldoTabungan)}</td>
+            <td>${fmtIDR(u.jakOnePay)}</td>
+            <td><strong>${fmtIDR(u.totalSaldo)}</strong></td>
+          </tr>
+        `).join('');
+        mobile.innerHTML = rows.map((u) => `
+          <div class="m-card">
+            <div class="user-cell">
+              <img class="avatar-sm" src="${escapeHtml(u.fotoProfil)}" alt="" onerror="this.src='../assets/images/logo-akOne-Mobile.png'">
+              <div style="min-width:0;"><strong>${escapeHtml(u.nama)}</strong><div style="font-size:11.5px;color:var(--muted);">${escapeHtml(u.noRekening)} · ${escapeHtml(u.idLogin)}</div></div>
+            </div>
+            <div class="m-row"><span class="m-label">Tabungan</span><span>${fmtIDR(u.saldoTabungan)}</span></div>
+            <div class="m-row"><span class="m-label">JakOne Pay</span><span>${fmtIDR(u.jakOnePay)}</span></div>
+            <div class="m-row"><span class="m-label">Total Saldo</span><strong>${fmtIDR(u.totalSaldo)}</strong></div>
+          </div>
+        `).join('');
+        return;
+      }
+
+      if (activeTab === 'loginIndex') {
+        const rows = state.loginIndex.filter((r) =>
+          !q || [r.idLogin, r.nama, r.email, r.noHp, r.noRekening, r.userid].some((x) => String(x).toLowerCase().includes(q))
+        );
+        head.innerHTML = '<tr><th>ID Login</th><th>Nama</th><th>Email</th><th>No. HP</th><th>No. Rekening</th><th>UserID</th></tr>';
+        if (!rows.length) {
+          body.innerHTML = '<tr><td colspan="6">Tidak ada data loginIndex.</td></tr>';
+          mobile.innerHTML = '<div class="m-card">Tidak ada data loginIndex.</div>';
+          return;
+        }
+        body.innerHTML = rows.map((r) => `
+          <tr>
+            <td><strong>${escapeHtml(r.idLogin)}</strong></td>
+            <td>${escapeHtml(r.nama)}</td>
+            <td>${escapeHtml(r.email)}</td>
+            <td>${escapeHtml(r.noHp)}</td>
+            <td>${escapeHtml(r.noRekening)}</td>
+            <td><code>${escapeHtml(r.userid)}</code></td>
+          </tr>
+        `).join('');
+        mobile.innerHTML = rows.map((r) => `
+          <div class="m-card">
+            <div class="m-row"><strong>${escapeHtml(r.idLogin)}</strong><span class="m-label">${escapeHtml(r.nama)}</span></div>
+            <div class="m-row"><span class="m-label">Rekening</span><span>${escapeHtml(r.noRekening)}</span></div>
+            <div class="m-row"><span class="m-label">Email</span><span>${escapeHtml(r.email)}</span></div>
+          </div>
+        `).join('');
+        return;
+      }
+
+      const rows = state.mutasi.filter((t) => {
+        const matchStatus = statusFilter === 'ALL' || t.status === statusFilter;
+        const matchQ = !q || [t.ref, t.party, t.kategori, t.status, t.datetime].some((x) => String(x).toLowerCase().includes(q));
+        return matchStatus && matchQ;
+      });
+
+      head.innerHTML = '<tr><th>Ref / ID</th><th>Pengirim → Penerima</th><th>Kategori</th><th>Nominal</th><th>Status</th><th>Waktu</th><th>Aksi</th></tr>';
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="7">Tidak ada mutasi cocok.</td></tr>';
+        mobile.innerHTML = '<div class="m-card">Tidak ada mutasi cocok.</div>';
+        return;
+      }
+
+      body.innerHTML = rows.map((t) => {
+        const isOk = t.status === 'BERHASIL' || t.status === 'SUKSES';
+        const isPending = t.status === 'PENDING';
+        const pill = isOk ? 'pill-ok' : (isPending ? 'pill-warn' : 'pill-danger');
+        return `
+          <tr>
+            <td><strong>${escapeHtml(t.ref)}</strong></td>
+            <td>${escapeHtml(t.party)}</td>
+            <td>${escapeHtml(t.kategori)}</td>
+            <td>${fmtIDR(t.nominal)}</td>
+            <td><span class="pill ${pill}">${escapeHtml(t.status)}</span></td>
+            <td style="font-size:12px;color:var(--muted);">${escapeHtml(t.datetime)}</td>
+            <td>
+              ${isPending ? `<button class="btn btn-ok btn-sm" onclick="approveMutasi('${encodeURIComponent(t.path)}', '${escapeHtml(t.ref)}')">Setujui</button>` : ''}
+              <button class="btn btn-danger btn-sm" onclick="deleteMutasi('${encodeURIComponent(t.path)}', '${escapeHtml(t.ref)}')">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      mobile.innerHTML = rows.map((t) => {
+        const isOk = t.status === 'BERHASIL' || t.status === 'SUKSES';
+        const isPending = t.status === 'PENDING';
+        const pill = isOk ? 'pill-ok' : (isPending ? 'pill-warn' : 'pill-danger');
+        return `
+          <div class="m-card">
+            <div class="m-row"><strong>${escapeHtml(t.ref)}</strong><span class="pill ${pill}">${escapeHtml(t.status)}</span></div>
+            <div style="font-size:13px;font-weight:600;">${escapeHtml(t.party)}</div>
+            <div class="m-row"><span class="m-label">${escapeHtml(t.kategori)}</span><strong>${fmtIDR(t.nominal)}</strong></div>
+            <div class="m-row"><span class="m-label">${escapeHtml(t.datetime)}</span>
+              <div style="display:flex;gap:6px;">
+                ${isPending ? `<button class="btn btn-ok btn-sm" onclick="approveMutasi('${encodeURIComponent(t.path)}', '${escapeHtml(t.ref)}')">Setujui</button>` : ''}
+                <button class="btn btn-danger btn-sm" onclick="deleteMutasi('${encodeURIComponent(t.path)}', '${escapeHtml(t.ref)}')">Hapus</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function approveMutasi(encodedPath, ref) {
+      const path = decodeURIComponent(encodedPath);
+      const ok = await confirmAction({
+        title: 'Konfirmasi Persetujuan',
+        message: `Setujui mutasi ${ref} menjadi BERHASIL?`,
+        detail: `Path Firebase: ${path}`,
+        okText: 'Ya, Setujui'
+      });
+      if (!ok) return;
+      await fbPatch(path, { status: 'BERHASIL' });
+      toast(`Mutasi ${ref} disetujui.`);
+      await loadAllFromFirebase();
+    }
+
+    async function deleteMutasi(encodedPath, ref) {
+      const path = decodeURIComponent(encodedPath);
+      const ok = await confirmAction({
+        title: 'Konfirmasi Hapus Mutasi',
+        message: `Hapus mutasi ${ref} dari Firebase?`,
+        detail: `Path Firebase: ${path}`,
+        danger: true,
+        okText: 'Ya, Hapus'
+      });
+      if (!ok) return;
+      await fbDelete(path);
+      toast(`Mutasi ${ref} dihapus.`);
+      await loadAllFromFirebase();
+    }
+
+    async function syncAdminProfile(auth) {
+      if (!auth || !auth.adminKey) return;
+      try {
+        const adm = await fbGet(`/admins/${encodeURIComponent(auth.adminKey)}`);
+        if (!adm) return;
+        document.getElementById('adminUserLabel').textContent = adm.namaadmin || auth.username || 'Admin';
+        document.getElementById('adminRoleLabel').textContent = adm.role || auth.role || 'superadmin';
+        if (adm.profil) document.getElementById('adminAvatar').src = adm.profil;
+      } catch (_) {}
+    }
+
+    async function loadAllFromFirebase() {
+      const badge = document.getElementById('dbStatusBadge');
+      try {
+        const [rekeningObj, mutasiObj, loginObj] = await Promise.all([
+          fbGet('/rekening').catch(() => ({})),
+          fbGet('/mutasi').catch(() => ({})),
+          fbGet('/loginIndex').catch(() => ({}))
+        ]);
+
+        state.users = normalizeUsers(rekeningObj);
+        state.mutasi = normalizeMutasi(mutasiObj, rekeningObj);
+        state.loginIndex = normalizeLoginIndex(loginObj);
+
+        const totalBalance = state.users.reduce((s, u) => s + u.totalSaldo, 0);
+        const totalVolume = state.mutasi.reduce((s, t) => s + t.nominal, 0);
+        const pendingCount = state.mutasi.filter((t) => t.status === 'PENDING').length;
+
+        document.getElementById('statUsers').textContent = state.users.length;
+        document.getElementById('statLoginIndex').textContent = `${state.loginIndex.length} loginIndex`;
+        document.getElementById('statBalance').textContent = fmtIDR(totalBalance);
+        document.getElementById('statVolume').textContent = fmtIDR(totalVolume);
+        document.getElementById('statTrxCount').textContent = `${state.mutasi.length} mutasi`;
+        document.getElementById('statPending').textContent = pendingCount;
+        badge.innerHTML = '<i class="fa-solid fa-database"></i> asia-southeast1';
+
+        renderActiveTab();
+      } catch (err) {
+        badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Firebase Error';
+        document.getElementById('tableBody').innerHTML =
+          `<tr><td colspan="7" style="color:var(--danger);">Gagal memuat Firebase: ${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    const auth = getAuth();
+    if (!auth || !auth.loggedIn) {
+      location.href = 'login.html';
+    } else {
+      document.getElementById('adminUserLabel').textContent = auth.username || 'Admin';
+      document.getElementById('adminRoleLabel').textContent = auth.role || 'superadmin';
+      if (auth.profil) document.getElementById('adminAvatar').src = auth.profil;
+      syncAdminProfile(auth);
+    }
+
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    document.getElementById('menuBtn').onclick = () => { sidebar.classList.add('open'); overlay.classList.add('open'); };
+    overlay.onclick = () => { sidebar.classList.remove('open'); overlay.classList.remove('open'); };
+
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setActiveTab(btn.dataset.tab);
+        sidebar.classList.remove('open');
+        overlay.classList.remove('open');
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderActiveTab);
+    document.getElementById('statusFilter').addEventListener('change', renderActiveTab);
+
+    async function handleRefresh() {
+      const ok = await confirmAction({
+        title: 'Konfirmasi Sinkronisasi',
+        message: 'Muat ulang data /mutasi, /rekening, dan /loginIndex dari Firebase?',
+        okText: 'Ya, Sync'
+      });
+      if (!ok) return;
+      await loadAllFromFirebase();
+      toast('Data Firebase berhasil disinkronkan.');
+    }
+
+    document.getElementById('btnRefresh').onclick = handleRefresh;
+    document.getElementById('mobileRefreshBtn').onclick = handleRefresh;
+
+    document.getElementById('btnLogout').onclick = async () => {
+      const ok = await confirmAction({
+        title: 'Konfirmasi Keluar',
+        message: 'Keluar dari sesi JakOne Admin Panel?',
+        okText: 'Ya, Keluar'
+      });
+      if (!ok) return;
+      localStorage.removeItem(AUTH_KEY);
+      location.href = 'login.html';
+    };
+
+    loadAllFromFirebase();
+  </script>
+</body>
+</html>

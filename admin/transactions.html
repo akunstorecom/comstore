@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaksi & Mutasi - JakOne Mobile Admin</title>
+  <link rel="icon" type="image/png" href="../assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="../assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="../assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#910505">
+  <meta name="msapplication-TileImage" content="../assets/images/logo-akOne-Mobile.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile Admin">
+  <meta property="og:title" content="Transaksi & Mutasi - JakOne Mobile Admin">
+  <meta property="og:description" content="Kelola semua transaksi masuk, keluar, verifikasi status, dan ekspor CSV dari Firebase.">
+  <meta property="og:image" content="../assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Transaksi & Mutasi - JakOne Mobile Admin">
+  <meta name="twitter:description" content="Kelola semua transaksi masuk, keluar, verifikasi status, dan ekspor CSV dari Firebase.">
+  <meta name="twitter:image" content="../assets/images/logo-akOne-Mobile.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --maroon: #910505;
+      --maroon-dark: #6b0303;
+      --maroon-soft: #fdf2f2;
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --sidebar-w: 256px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: var(--sidebar-w); background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      color: #fff; position: fixed; top: 0; left: 0; bottom: 0; z-index: 40;
+      display: flex; flex-direction: column; transition: transform .25s ease;
+    }
+    .sidebar-brand {
+      display: flex; align-items: center; gap: 12px; padding: 20px 18px;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+    }
+    .sidebar-brand img { width: 38px; height: 38px; border-radius: 10px; background: #fff; padding: 4px; object-fit: contain; }
+    .sidebar-brand .title { font-weight: 800; font-size: 15px; letter-spacing: .2px; }
+    .sidebar-brand .sub { font-size: 11px; opacity: .8; }
+    .nav { padding: 14px 10px; flex: 1; overflow-y: auto; }
+    .nav-label { font-size: 10px; text-transform: uppercase; letter-spacing: .8px; opacity: .7; padding: 10px 12px 6px; font-weight: 700; }
+    .nav a {
+      display: flex; align-items: center; gap: 11px; padding: 11px 13px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 500; color: rgba(255,255,255,.88); margin-bottom: 3px;
+      transition: background .15s, color .15s;
+    }
+    .nav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .nav a.active { background: #fff; color: var(--maroon); font-weight: 700; }
+    .sidebar-footer { padding: 14px; border-top: 1px solid rgba(255,255,255,.14); font-size: 12px; }
+    .admin-mini { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .admin-mini img { width: 36px; height: 36px; border-radius: 999px; object-fit: cover; background: #fff; border: 1px solid rgba(255,255,255,.35); flex-shrink: 0; }
+    .main { flex: 1; margin-left: var(--sidebar-w); display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      min-height: 64px; background: #fff; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; gap: 12px;
+      position: sticky; top: 0; z-index: 30; flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .menu-btn { display: none; border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 8px 10px; cursor: pointer; font-size: 15px; }
+    .page-title { font-size: 17px; font-weight: 700; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge-db { font-size: 11.5px; padding: 5px 10px; border-radius: 999px; background: var(--maroon-soft); color: var(--maroon); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+    .content { padding: 20px; max-width: 1400px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+    .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .card-title { font-size: 15px; font-weight: 700; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .input, .select {
+      border: 1px solid var(--border); border-radius: 9px; padding: 8px 11px; font-size: 13px;
+      font-family: inherit; background: #fff; color: var(--text); outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--maroon); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent;
+      border-radius: 9px; padding: 8px 13px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; font-family: inherit; transition: .15s; white-space: nowrap;
+    }
+    .btn-primary { background: var(--maroon); color: #fff; }
+    .btn-primary:hover { background: var(--maroon-dark); }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f9fafb; }
+    .btn-ok { background: #ecfdf5; color: var(--ok); border-color: #a7f3d0; }
+    .btn-danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); background: #fafafa; font-weight: 700; white-space: nowrap; }
+    tbody tr.clickable-row { cursor: pointer; transition: background .12s; }
+    tbody tr.clickable-row:hover { background: var(--maroon-soft); }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .pill-ok { background: #d1fae5; color: #065f46; }
+    .pill-warn { background: #fef3c7; color: #92400e; }
+    .pill-danger { background: #fee2e2; color: #991b1b; }
+    .mobile-cards { display: none; flex-direction: column; gap: 10px; }
+    .m-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #fff; display: flex; flex-direction: column; gap: 8px; cursor: pointer; }
+    .m-card:hover { border-color: var(--maroon); background: var(--maroon-soft); }
+    .m-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; flex-wrap: wrap; }
+    .m-label { color: var(--muted); font-size: 11.5px; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(17,24,39,.56); display: none;
+      align-items: center; justify-content: center; z-index: 100; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 16px; width: 100%; max-width: 520px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.25); overflow: hidden; animation: pop .16s ease-out;
+    }
+    @keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-head { padding: 16px 20px; background: var(--maroon); color: #fff; display: flex; align-items: center; justify-content: space-between; }
+    .modal-head h3 { font-size: 15px; font-weight: 700; }
+    .modal-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; max-height: 75vh; overflow-y: auto; }
+    .modal-foot { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; background: #fafafa; flex-wrap: wrap; }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 12.5px; }
+    .detail-box { background: #f9fafb; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .detail-box.full { grid-column: 1 / -1; }
+    .detail-k { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
+    .detail-v { font-weight: 700; color: var(--text); word-break: break-word; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .toast-wrap { position: fixed; right: 18px; bottom: 18px; z-index: 200; display: flex; flex-direction: column; gap: 8px; }
+    .toast { background: #111827; color: #fff; padding: 11px 15px; border-radius: 10px; font-size: 12.5px; box-shadow: 0 10px 25px rgba(0,0,0,.2); }
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 35; }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .overlay.open { display: block; }
+      .main { margin-left: 0; }
+      .menu-btn { display: inline-flex; }
+      .table-wrap { display: none; }
+      .mobile-cards { display: flex; }
+      .badge-db { display: none; }
+      .form-grid, .detail-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <div class="overlay" id="overlay"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="../assets/images/logo-akOne-Mobile.png" alt="Logo JakOne Mobile">
+        <div>
+          <div class="title">JakOne Admin</div>
+          <div class="sub">Firebase Live Panel</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <div class="nav-label">Menu Utama</div>
+        <a href="index.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <a href="users.html"><i class="fa-solid fa-users"></i> Data Nasabah</a>
+        <a href="transactions.html" class="active"><i class="fa-solid fa-right-left"></i> Transaksi & Mutasi</a>
+        <a href="rewards.html"><i class="fa-solid fa-gift"></i> Reward & Promo</a>
+        <a href="notifications.html"><i class="fa-solid fa-bell"></i> Notifikasi Masuk</a>
+        <a href="settings.html"><i class="fa-solid fa-gear"></i> Pengaturan & DB</a>
+        <div class="nav-label">Aplikasi User</div>
+        <a href="../index.html"><i class="fa-solid fa-mobile-screen"></i> Buka Halaman User</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="admin-mini">
+          <img id="adminAvatar" src="../assets/images/logo-akOne-Mobile.png" alt="Profil Admin">
+          <div style="min-width:0;">
+            <strong id="adminUserLabel" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Admin</strong>
+            <div style="opacity:.8;font-size:11px;" id="adminRoleLabel">role</div>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-outline" style="width:100%;justify-content:center;" id="btnLogout" type="button">
+          <i class="fa-solid fa-right-from-bracket"></i> Keluar
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button>
+          <span class="page-title">Transaksi & Mutasi (/mutasi)</span>
+        </div>
+        <div class="topbar-right">
+          <span class="badge-db" id="dbStatusBadge"><i class="fa-solid fa-database"></i> asia-southeast1</span>
+          <button class="btn btn-outline btn-sm" id="btnRefresh" type="button"><i class="fa-solid fa-rotate"></i> Refresh</button>
+          <button class="btn btn-outline btn-sm" id="btnExportCsv" type="button"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+          <button class="btn btn-primary btn-sm" id="btnOpenTrx" type="button"><i class="fa-solid fa-plus"></i> Input Transaksi</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Semua Mutasi Firebase</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Klik baris atau kartu mutasi untuk melihat detail lengkap.</div>
+            </div>
+            <div class="toolbar">
+              <input class="input" id="qTrx" placeholder="Cari ref, pengirim, penerima, bank...">
+              <select class="select" id="fTrxStatus">
+                <option value="">Semua Status</option>
+                <option value="BERHASIL">BERHASIL</option>
+                <option value="PENDING">PENDING</option>
+                <option value="GAGAL">GAGAL</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ref / ID</th>
+                  <th>Waktu</th>
+                  <th>Pengirim → Penerima</th>
+                  <th>Kategori / Bank</th>
+                  <th>Nominal</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="trxBody">
+                <tr><td colspan="7">Memuat mutasi dari Firebase...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mobile-cards" id="mobileCards"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Detail Mutasi -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3><i class="fa-solid fa-receipt"></i> Detail Mutasi</h3>
+        <button class="btn btn-sm btn-outline" id="closeDetailModal" type="button">✕</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+      <div class="modal-foot" id="detailFoot"></div>
+    </div>
+  </div>
+
+  <!-- Modal Input Transaksi Manual ke Firebase -->
+  <div class="modal-backdrop" id="trxModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Input Mutasi Manual (/mutasi)</h3>
+        <button class="btn btn-sm btn-outline" id="closeTrxModal" type="button">✕</button>
+      </div>
+      <form id="trxForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Nasabah / UserID (/rekening)</label>
+              <select class="select" id="tUserId" required></select>
+            </div>
+            <div class="form-group">
+              <label>Kategori</label>
+              <input class="input" id="tKategori" value="BANK" required>
+            </div>
+            <div class="form-group">
+              <label>Bank / Channel</label>
+              <input class="input" id="tBank" value="Bank BCA" required>
+            </div>
+            <div class="form-group">
+              <label>Nama Penerima</label>
+              <input class="input" id="tPenerima" required>
+            </div>
+            <div class="form-group">
+              <label>Nomor Rekening Tujuan</label>
+              <input class="input" id="tRekTujuan" required>
+            </div>
+            <div class="form-group">
+              <label>Nominal (Rp)</label>
+              <input class="input" type="number" id="tNominal" value="10000" required>
+            </div>
+            <div class="form-group">
+              <label>Admin Fee (Rp)</label>
+              <input class="input" type="number" id="tFee" value="2500" required>
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select class="select" id="tStatus">
+                <option value="BERHASIL">BERHASIL</option>
+                <option value="PENDING">PENDING</option>
+                <option value="GAGAL">GAGAL</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Catatan</label>
+              <input class="input" id="tCatatan" placeholder="Opsional">
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-outline" type="button" id="cancelTrxModal">Batal</button>
+          <button class="btn btn-primary" type="submit">Simpan ke Firebase</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const AUTH_KEY = 'jakone_admin_auth_v1';
+    const DEFAULT_DB_URL = 'https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app';
+
+    let rekeningMap = {};
+    let trxList = [];
+
+    function getAuth() {
+      return JSON.parse(localStorage.getItem(AUTH_KEY) || 'null');
+    }
+
+    function getDbUrl() {
+      const auth = getAuth();
+      return (auth && auth.databaseURL ? auth.databaseURL : DEFAULT_DB_URL).replace(/\/+$/, '');
+    }
+
+    function fmtIDR(n) {
+      return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    }
+
+    function escapeHtml(v) {
+      return String(v ?? '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function toast(msg) {
+      let wrap = document.getElementById('toastWrap');
+      if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = 'toastWrap';
+        wrap.className = 'toast-wrap';
+        document.body.appendChild(wrap);
+      }
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function ensureConfirmModal() {
+      if (document.getElementById('confirmModal')) return;
+      const div = document.createElement('div');
+      div.id = 'confirmModal';
+      div.className = 'modal-backdrop';
+      div.innerHTML = `
+        <div class="modal" style="max-width:420px;">
+          <div class="modal-head">
+            <h3 id="confirmTitle"><i class="fa-solid fa-shield-halved"></i> Konfirmasi Aksi</h3>
+            <button class="btn btn-sm btn-outline" id="confirmCloseX" type="button">✕</button>
+          </div>
+          <div class="modal-body">
+            <p id="confirmMessage" style="font-size:13.5px;line-height:1.55;"></p>
+            <div id="confirmDetail" style="font-size:12px;color:var(--muted);background:#f9fafb;padding:10px;border-radius:8px;border:1px solid var(--border);"></div>
+          </div>
+          <div class="modal-foot">
+            <button class="btn btn-outline" id="confirmCancel" type="button">Batal</button>
+            <button class="btn btn-primary" id="confirmOk" type="button">Ya, Lanjutkan</button>
+          </div>
+        </div>`;
+      document.body.appendChild(div);
+    }
+
+    function confirmAction({ title = 'Konfirmasi Aksi', message, detail = '', danger = false, okText = 'Ya, Lanjutkan' }) {
+      ensureConfirmModal();
+      return new Promise((resolve) => {
+        const backdrop = document.getElementById('confirmModal');
+        document.getElementById('confirmTitle').innerHTML = `<i class="fa-solid fa-shield-halved"></i> ${title}`;
+        document.getElementById('confirmMessage').textContent = message;
+        document.getElementById('confirmDetail').textContent = detail || 'Perubahan akan langsung disimpan ke Firebase.';
+        const okBtn = document.getElementById('confirmOk');
+        okBtn.textContent = okText;
+        okBtn.className = 'btn ' + (danger ? 'btn-danger' : 'btn-primary');
+        backdrop.classList.add('open');
+
+        const done = (res) => {
+          backdrop.classList.remove('open');
+          okBtn.onclick = null;
+          document.getElementById('confirmCancel').onclick = null;
+          document.getElementById('confirmCloseX').onclick = null;
+          backdrop.onclick = null;
+          resolve(res);
+        };
+        okBtn.onclick = () => done(true);
+        document.getElementById('confirmCancel').onclick = () => done(false);
+        document.getElementById('confirmCloseX').onclick = () => done(false);
+        backdrop.onclick = (e) => { if (e.target === backdrop) done(false); };
+      });
+    }
+
+    async function fbReq(path, method = 'GET', body = null) {
+      const opts = { method, cache: 'no-store' };
+      if (body !== null) {
+        opts.headers = { 'Content-Type': 'application/json' };
+        opts.body = JSON.stringify(body);
+      }
+      const res = await fetch(`${getDbUrl()}${path}.json`, opts);
+      const data = await res.json().catch(() => null);
+      if (!res.ok) throw new Error((data && data.error) || `HTTP ${res.status}`);
+      return data;
+    }
+
+    function normalizeMutasi(mutasiObj, rekObj) {
+      const list = [];
+      if (!mutasiObj || typeof mutasiObj !== 'object') return list;
+
+      for (const [keyA, valA] of Object.entries(mutasiObj)) {
+        if (!valA || typeof valA !== 'object') continue;
+
+        if ('nominal' in valA || 'totalPotong' in valA || 'namaPenerima' in valA || 'ref' in valA) {
+          const sender = valA.pengirimNama || keyA;
+          const receiver = valA.namaPenerima ? ` → ${valA.namaPenerima}` : '';
+          list.push({
+            path: `/mutasi/${keyA}`,
+            userid: valA.userid || keyA,
+            trxId: keyA,
+            ref: valA.ref || keyA,
+            pengirimNama: sender,
+            pengirimRek: valA.pengirimRek || '-',
+            namaPenerima: valA.namaPenerima || '-',
+            nomorRek: valA.nomorRek || '-',
+            party: `${sender}${receiver}`,
+            kategori: valA.kategori || 'MUTASI',
+            bank: valA.bank || '-',
+            nominal: Number(valA.nominal || 0),
+            adminFee: Number(valA.adminFee || 0),
+            totalPotong: Number(valA.totalPotong ?? valA.nominal ?? 0),
+            saldoSetelah: valA.saldoSetelah,
+            catatan: valA.catatan || '-',
+            status: String(valA.status || 'BERHASIL').toUpperCase(),
+            datetime: valA.datetime || valA.createdAt || '-',
+            sortTime: valA.createdAt || valA.datetime || ''
+          });
+          continue;
+        }
+
+        const owner = rekObj && rekObj[keyA] ? (rekObj[keyA].namaLengkap || rekObj[keyA].nama || keyA) : keyA;
+        for (const [trxId, trx] of Object.entries(valA)) {
+          const val = trx || {};
+          const sender = val.pengirimNama || owner;
+          const receiver = val.namaPenerima ? ` → ${val.namaPenerima}` : '';
+          list.push({
+            path: `/mutasi/${keyA}/${trxId}`,
+            userid: val.userid || keyA,
+            trxId,
+            ref: val.ref || trxId,
+            pengirimNama: sender,
+            pengirimRek: val.pengirimRek || (rekObj[keyA] && rekObj[keyA].noRekening) || '-',
+            namaPenerima: val.namaPenerima || '-',
+            nomorRek: val.nomorRek || '-',
+            party: `${sender}${receiver}`,
+            kategori: val.kategori || 'MUTASI',
+            bank: val.bank || '-',
+            nominal: Number(val.nominal || 0),
+            adminFee: Number(val.adminFee || 0),
+            totalPotong: Number(val.totalPotong ?? val.nominal ?? 0),
+            saldoSetelah: val.saldoSetelah,
+            catatan: val.catatan || '-',
+            status: String(val.status || 'BERHASIL').toUpperCase(),
+            datetime: val.datetime || val.createdAt || '-',
+            sortTime: val.createdAt || val.datetime || ''
+          });
+        }
+      }
+      return list.sort((a, b) => String(b.sortTime).localeCompare(String(a.sortTime)));
+    }
+
+    function populateUserSelect() {
+      const sel = document.getElementById('tUserId');
+      const entries = Object.entries(rekeningMap || {});
+      sel.innerHTML = entries.map(([uid, u]) => {
+        const name = (u && (u.namaLengkap || u.nama)) || uid;
+        const rek = (u && u.noRekening) || '';
+        return `<option value="${escapeHtml(uid)}">${escapeHtml(name)} (${escapeHtml(rek || uid)})</option>`;
+      }).join('') || '<option value="">Tidak ada rekening</option>';
+    }
+
+    async function loadTrxFromFirebase() {
+      try {
+        const [rekObj, mutObj] = await Promise.all([
+          fbReq('/rekening').catch(() => ({})),
+          fbReq('/mutasi').catch(() => ({}))
+        ]);
+        rekeningMap = rekObj && typeof rekObj === 'object' ? rekObj : {};
+        populateUserSelect();
+        trxList = normalizeMutasi(mutObj, rekeningMap);
+        renderTrx();
+      } catch (err) {
+        document.getElementById('trxBody').innerHTML =
+          `<tr><td colspan="7" style="color:var(--danger);">Gagal memuat /mutasi: ${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    function renderTrx() {
+      const q = document.getElementById('qTrx').value.trim().toLowerCase();
+      const st = document.getElementById('fTrxStatus').value;
+      const list = trxList.filter((t) =>
+        (!q || [t.ref, t.party, t.kategori, t.bank, t.nomorRek, t.catatan].some((x) => String(x).toLowerCase().includes(q))) &&
+        (!st || t.status === st)
+      );
+
+      const tbody = document.getElementById('trxBody');
+      const mobile = document.getElementById('mobileCards');
+
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="7">Tidak ada mutasi cocok.</td></tr>';
+        mobile.innerHTML = '<div class="m-card" style="cursor:default;">Tidak ada mutasi cocok.</div>';
+        return;
+      }
+
+      tbody.innerHTML = list.map((t, idx) => {
+        const isOk = t.status === 'BERHASIL' || t.status === 'SUKSES';
+        const isPending = t.status === 'PENDING';
+        const pill = isOk ? 'pill-ok' : (isPending ? 'pill-warn' : 'pill-danger');
+        return `
+          <tr class="clickable-row" onclick="openDetail(${idx})">
+            <td><strong>${escapeHtml(t.ref)}</strong></td>
+            <td style="font-size:12px;color:var(--muted);">${escapeHtml(t.datetime)}</td>
+            <td>${escapeHtml(t.party)}</td>
+            <td>${escapeHtml([t.kategori, t.bank].filter(Boolean).join(' · '))}</td>
+            <td><strong>${fmtIDR(t.nominal)}</strong></td>
+            <td><span class="pill ${pill}">${escapeHtml(t.status)}</span></td>
+            <td onclick="event.stopPropagation();">
+              <button class="btn btn-ok btn-sm" onclick="setStatus(${idx}, 'BERHASIL')">Berhasil</button>
+              <button class="btn btn-danger btn-sm" onclick="setStatus(${idx}, 'GAGAL')">Gagal</button>
+              <button class="btn btn-outline btn-sm" onclick="delTrx(${idx})">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      mobile.innerHTML = list.map((t, idx) => {
+        const isOk = t.status === 'BERHASIL' || t.status === 'SUKSES';
+        const isPending = t.status === 'PENDING';
+        const pill = isOk ? 'pill-ok' : (isPending ? 'pill-warn' : 'pill-danger');
+        return `
+          <div class="m-card" onclick="openDetail(${idx})">
+            <div class="m-row"><strong>${escapeHtml(t.ref)}</strong><span class="pill ${pill}">${escapeHtml(t.status)}</span></div>
+            <div style="font-size:13px;font-weight:600;">${escapeHtml(t.party)}</div>
+            <div class="m-row"><span class="m-label">${escapeHtml([t.kategori, t.bank].filter(Boolean).join(' · '))}</span><strong>${fmtIDR(t.nominal)}</strong></div>
+            <div class="m-row" onclick="event.stopPropagation();">
+              <span class="m-label">${escapeHtml(t.datetime)}</span>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-ok btn-sm" onclick="setStatus(${idx}, 'BERHASIL')">Berhasil</button>
+                <button class="btn btn-outline btn-sm" onclick="delTrx(${idx})">Hapus</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const detailModal = document.getElementById('detailModal');
+    function openDetail(idx) {
+      const t = trxList[idx];
+      if (!t) return;
+      document.getElementById('detailBody').innerHTML = `
+        <div class="detail-grid">
+          <div class="detail-box"><div class="detail-k">Ref / ID</div><div class="detail-v">${escapeHtml(t.ref)}</div></div>
+          <div class="detail-box"><div class="detail-k">Status</div><div class="detail-v">${escapeHtml(t.status)}</div></div>
+          <div class="detail-box"><div class="detail-k">Pengirim</div><div class="detail-v">${escapeHtml(t.pengirimNama)} (${escapeHtml(t.pengirimRek)})</div></div>
+          <div class="detail-box"><div class="detail-k">Penerima</div><div class="detail-v">${escapeHtml(t.namaPenerima)} (${escapeHtml(t.nomorRek)})</div></div>
+          <div class="detail-box"><div class="detail-k">Nominal</div><div class="detail-v">${fmtIDR(t.nominal)}</div></div>
+          <div class="detail-box"><div class="detail-k">Admin Fee / Total</div><div class="detail-v">${fmtIDR(t.adminFee)} / ${fmtIDR(t.totalPotong)}</div></div>
+          <div class="detail-box"><div class="detail-k">Kategori & Bank</div><div class="detail-v">${escapeHtml(t.kategori)} · ${escapeHtml(t.bank)}</div></div>
+          <div class="detail-box"><div class="detail-k">Waktu</div><div class="detail-v">${escapeHtml(t.datetime)}</div></div>
+          <div class="detail-box full"><div class="detail-k">Catatan & Path Firebase</div><div class="detail-v">${escapeHtml(t.catatan)} · <code>${escapeHtml(t.path)}</code></div></div>
+        </div>
+      `;
+      document.getElementById('detailFoot').innerHTML = `
+        <button class="btn btn-outline" type="button" onclick="detailModal.classList.remove('open')">Tutup</button>
+        <button class="btn btn-ok" type="button" onclick="detailModal.classList.remove('open'); setStatus(${idx}, 'BERHASIL')">Set BERHASIL</button>
+        <button class="btn btn-danger" type="button" onclick="delTrx(${idx})">Hapus</button>
+      `;
+      detailModal.classList.add('open');
+    }
+    document.getElementById('closeDetailModal').onclick = () => detailModal.classList.remove('open');
+
+    const trxModal = document.getElementById('trxModal');
+    document.getElementById('btnOpenTrx').onclick = () => trxModal.classList.add('open');
+    document.getElementById('closeTrxModal').onclick = () => trxModal.classList.remove('open');
+    document.getElementById('cancelTrxModal').onclick = () => trxModal.classList.remove('open');
+
+    document.getElementById('trxForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const uid = document.getElementById('tUserId').value;
+      if (!uid) return toast('Pilih rekening nasabah terlebih dahulu.');
+      const rek = rekeningMap[uid] || {};
+      const nominal = Number(document.getElementById('tNominal').value || 0);
+      const adminFee = Number(document.getElementById('tFee').value || 0);
+      const nowIso = new Date().toISOString();
+      const ref = 'JAK' + Math.floor(10000000 + Math.random() * 89999999);
+
+      const payload = {
+        ref,
+        userid: uid,
+        pengirimNama: rek.namaLengkap || rek.nama || uid,
+        pengirimRek: rek.noRekening || '-',
+        namaPenerima: document.getElementById('tPenerima').value.trim(),
+        nomorRek: document.getElementById('tRekTujuan').value.trim(),
+        kategori: document.getElementById('tKategori').value.trim(),
+        bank: document.getElementById('tBank').value.trim(),
+        nominal,
+        adminFee,
+        totalPotong: nominal + adminFee,
+        catatan: document.getElementById('tCatatan').value.trim() || '-',
+        status: document.getElementById('tStatus').value,
+        createdAt: nowIso,
+        datetime: new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })
+      };
+
+      const ok = await confirmAction({
+        title: 'Konfirmasi Input Mutasi',
+        message: `Catat mutasi ${ref} sebesar ${fmtIDR(nominal)} ke Firebase?`,
+        detail: `Path: /mutasi/${uid}`,
+        okText: 'Ya, Simpan'
+      });
+      if (!ok) return;
+
+      await fbReq(`/mutasi/${encodeURIComponent(uid)}`, 'POST', payload);
+      trxModal.classList.remove('open');
+      toast('Mutasi berhasil disimpan ke Firebase.');
+      await loadTrxFromFirebase();
+    };
+
+    async function setStatus(idx, status) {
+      const t = trxList[idx];
+      if (!t) return;
+      const ok = await confirmAction({
+        title: 'Konfirmasi Status Mutasi',
+        message: `Ubah status mutasi ${t.ref} menjadi "${status}"?`,
+        detail: `Path: ${t.path}`,
+        danger: status === 'GAGAL',
+        okText: `Ya, Set ${status}`
+      });
+      if (!ok) return;
+      await fbReq(t.path, 'PATCH', { status });
+      toast(`Status ${t.ref} -> ${status}`);
+      await loadTrxFromFirebase();
+    }
+
+    async function delTrx(idx) {
+      const t = trxList[idx];
+      if (!t) return;
+      const ok = await confirmAction({
+        title: 'Konfirmasi Hapus Mutasi',
+        message: `Hapus mutasi ${t.ref} dari Firebase?`,
+        detail: `Path: ${t.path}`,
+        danger: true,
+        okText: 'Ya, Hapus'
+      });
+      if (!ok) return;
+      await fbReq(t.path, 'DELETE');
+      detailModal.classList.remove('open');
+      toast('Mutasi dihapus dari Firebase.');
+      await loadTrxFromFirebase();
+    }
+
+    document.getElementById('btnExportCsv').onclick = async () => {
+      const ok = await confirmAction({
+        title: 'Konfirmasi Export CSV',
+        message: `Unduh file CSV berisi ${trxList.length} mutasi Firebase?`,
+        okText: 'Ya, Unduh CSV'
+      });
+      if (!ok) return;
+      const header = ['Ref,Waktu,Pengirim,RekPengirim,Penerima,RekTujuan,Kategori,Bank,Nominal,Fee,Total,Status'];
+      const lines = trxList.map((t) =>
+        [t.ref, t.datetime, t.pengirimNama, t.pengirimRek, t.namaPenerima, t.nomorRek, t.kategori, t.bank, t.nominal, t.adminFee, t.totalPotong, t.status]
+          .map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')
+      );
+      const blob = new Blob([header.concat(lines).join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'jakone-mutasi-firebase.csv';
+      a.click();
+      toast('CSV berhasil diunduh.');
+    };
+
+    const auth = getAuth();
+    if (!auth || !auth.loggedIn) {
+      location.href = 'login.html';
+    } else {
+      document.getElementById('adminUserLabel').textContent = auth.username || 'Admin';
+      document.getElementById('adminRoleLabel').textContent = auth.role || 'superadmin';
+      if (auth.profil) document.getElementById('adminAvatar').src = auth.profil;
+      if (auth.adminKey) {
+        fbReq(`/admins/${encodeURIComponent(auth.adminKey)}`).then((adm) => {
+          if (!adm) return;
+          document.getElementById('adminUserLabel').textContent = adm.namaadmin || auth.username || 'Admin';
+          document.getElementById('adminRoleLabel').textContent = adm.role || auth.role || 'superadmin';
+          if (adm.profil) document.getElementById('adminAvatar').src = adm.profil;
+        }).catch(() => {});
+      }
+    }
+
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    document.getElementById('menuBtn').onclick = () => { sidebar.classList.add('open'); overlay.classList.add('open'); };
+    overlay.onclick = () => { sidebar.classList.remove('open'); overlay.classList.remove('open'); };
+
+    document.getElementById('qTrx').oninput = renderTrx;
+    document.getElementById('fTrxStatus').onchange = renderTrx;
+
+    document.getElementById('btnRefresh').onclick = async () => {
+      const ok = await confirmAction({
+        title: 'Konfirmasi Refresh',
+        message: 'Muat ulang mutasi dari Firebase?',
+        okText: 'Ya, Refresh'
+      });
+      if (!ok) return;
+      await loadTrxFromFirebase();
+      toast('Mutasi diperbarui.');
+    };
+
+    document.getElementById('btnLogout').onclick = async () => {
+      const ok = await confirmAction({
+        title: 'Konfirmasi Keluar',
+        message: 'Keluar dari sesi JakOne Admin Panel?',
+        okText: 'Ya, Keluar'
+      });
+      if (!ok) return;
+      localStorage.removeItem(AUTH_KEY);
+      location.href = 'login.html';
+    };
+
+    loadTrxFromFirebase();
+  </script>
+</body>
+</html>

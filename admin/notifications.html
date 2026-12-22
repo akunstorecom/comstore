@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifikasi Masuk - JakOne Mobile Admin</title>
+  <link rel="icon" type="image/png" href="../assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="../assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="../assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#910505">
+  <meta name="msapplication-TileImage" content="../assets/images/logo-akOne-Mobile.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile Admin">
+  <meta property="og:title" content="Notifikasi Masuk - JakOne Mobile Admin">
+  <meta property="og:description" content="Pantau & kirim notifikasi dinamis (Reward, Iklan, Maintenance, dll) ke users terpilih di Firebase.">
+  <meta property="og:image" content="../assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Notifikasi Masuk - JakOne Mobile Admin">
+  <meta name="twitter:description" content="Pantau & kirim notifikasi dinamis (Reward, Iklan, Maintenance, dll) ke users terpilih di Firebase.">
+  <meta name="twitter:image" content="../assets/images/logo-akOne-Mobile.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --maroon: #910505;
+      --maroon-dark: #6b0303;
+      --maroon-soft: #fdf2f2;
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --sidebar-w: 256px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: var(--sidebar-w); background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      color: #fff; position: fixed; top: 0; left: 0; bottom: 0; z-index: 40;
+      display: flex; flex-direction: column; transition: transform .25s ease;
+    }
+    .sidebar-brand {
+      display: flex; align-items: center; gap: 12px; padding: 20px 18px;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+    }
+    .sidebar-brand img { width: 38px; height: 38px; border-radius: 10px; background: #fff; padding: 4px; object-fit: contain; }
+    .sidebar-brand .title { font-weight: 800; font-size: 15px; letter-spacing: .2px; }
+    .sidebar-brand .sub { font-size: 11px; opacity: .8; }
+    .nav { padding: 14px 10px; flex: 1; overflow-y: auto; }
+    .nav-label { font-size: 10px; text-transform: uppercase; letter-spacing: .8px; opacity: .7; padding: 10px 12px 6px; font-weight: 700; }
+    .nav a {
+      display: flex; align-items: center; gap: 11px; padding: 11px 13px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 500; color: rgba(255,255,255,.88); margin-bottom: 3px;
+      transition: background .15s, color .15s;
+    }
+    .nav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .nav a.active { background: #fff; color: var(--maroon); font-weight: 700; }
+    .sidebar-footer { padding: 14px; border-top: 1px solid rgba(255,255,255,.14); font-size: 12px; }
+    .admin-mini { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .admin-mini img { width: 36px; height: 36px; border-radius: 999px; object-fit: cover; background: #fff; border: 1px solid rgba(255,255,255,.35); flex-shrink: 0; }
+    .main { flex: 1; margin-left: var(--sidebar-w); display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      min-height: 64px; background: #fff; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; gap: 12px;
+      position: sticky; top: 0; z-index: 30; flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .menu-btn { display: none; border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 8px 10px; cursor: pointer; font-size: 15px; }
+    .page-title { font-size: 17px; font-weight: 700; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge-db { font-size: 11.5px; padding: 5px 10px; border-radius: 999px; background: var(--maroon-soft); color: var(--maroon); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+    .content { padding: 20px; max-width: 1400px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+    .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .card-title { font-size: 15px; font-weight: 700; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .input, .select, .textarea {
+      border: 1px solid var(--border); border-radius: 9px; padding: 8px 11px; font-size: 13px;
+      font-family: inherit; background: #fff; color: var(--text); outline: none;
+    }
+    .textarea { resize: vertical; min-height: 70px; }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--maroon); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent;
+      border-radius: 9px; padding: 8px 13px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; font-family: inherit; transition: .15s; white-space: nowrap;
+    }
+    .btn-primary { background: var(--maroon); color: #fff; }
+    .btn-primary:hover { background: var(--maroon-dark); }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f9fafb; }
+    .btn-danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); background: #fafafa; font-weight: 700; white-space: nowrap; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .pill-ok { background: #d1fae5; color: #065f46; }
+    .pill-warn { background: #fef3c7; color: #92400e; }
+    .pill-info { background: #e0e7ff; color: #3730a3; }
+    .pill-promo { background: #fce7f3; color: #9d174d; }
+    .mobile-cards { display: none; flex-direction: column; gap: 10px; }
+    .m-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+    .m-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; flex-wrap: wrap; }
+    .m-label { color: var(--muted); font-size: 11.5px; }
+
+    /* Jenis Chips */
+    .jenis-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .jenis-chip {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: .15s;
+    }
+    .jenis-chip:hover { border-color: var(--maroon); color: var(--maroon); }
+    .jenis-chip.active { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(17,24,39,.56); display: none;
+      align-items: center; justify-content: center; z-index: 100; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 16px; width: 100%; max-width: 600px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.25); overflow: hidden; animation: pop .16s ease-out;
+    }
+    @keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-head { padding: 16px 20px; background: var(--maroon); color: #fff; display: flex; align-items: center; justify-content: space-between; }
+    .modal-head h3 { font-size: 15px; font-weight: 700; }
+    .modal-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; max-height: 76vh; overflow-y: auto; }
+    .modal-foot { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; background: #fafafa; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .dynamic-panel {
+      border: 1px dashed #d1d5db; border-radius: 12px; padding: 12px; background: #fafafa;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .dynamic-title { font-size: 12px; font-weight: 700; color: var(--maroon); display: flex; align-items: center; gap: 6px; }
+    .user-picker {
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+      max-height: 185px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; background: #fafafa;
+    }
+    .user-pick-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; cursor: pointer;
+    }
+    .user-pick-item input { accent-color: var(--maroon); width: 16px; height: 16px; cursor: pointer; }
+    .selected-counter { font-size: 12px; font-weight: 700; color: var(--maroon); }
+    .toast-wrap { position: fixed; right: 18px; bottom: 18px; z-index: 200; display: flex; flex-direction: column; gap: 8px; }
+    .toast { background: #111827; color: #fff; padding: 11px 15px; border-radius: 10px; font-size: 12.5px; box-shadow: 0 10px 25px rgba(0,0,0,.2); }
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 35; }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .overlay.open { display: block; }
+      .main { margin-left: 0; }
+      .menu-btn { display: inline-flex; }
+      .table-wrap { display: none; }
+      .mobile-cards { display: flex; }
+      .badge-db { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <div class="overlay" id="overlay"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="../assets/images/logo-akOne-Mobile.png" alt="Logo JakOne Mobile">
+        <div>
+          <div class="title">JakOne Admin</div>
+          <div class="sub">Firebase Live Panel</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <div class="nav-label">Menu Utama</div>
+        <a href="index.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <a href="users.html"><i class="fa-solid fa-users"></i> Data Nasabah</a>
+        <a href="transactions.html"><i class="fa-solid fa-right-left"></i> Transaksi & Mutasi</a>
+        <a href="rewards.html"><i class="fa-solid fa-gift"></i> Reward & Promo</a>
+        <a href="notifications.html" class="active"><i class="fa-solid fa-bell"></i> Notifikasi Masuk</a>
+        <a href="settings.html"><i class="fa-solid fa-gear"></i> Pengaturan & DB</a>
+        <div class="nav-label">Aplikasi User</div>
+        <a href="../index.html"><i class="fa-solid fa-mobile-screen"></i> Buka Halaman User</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="admin-mini">
+          <img id="adminAvatar" src="../assets/images/logo-akOne-Mobile.png" alt="Profil Admin">
+          <div style="min-width:0;">
+            <strong id="adminUserLabel" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Admin</strong>
+            <div style="opacity:.8;font-size:11px;" id="adminRoleLabel">role</div>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-outline" style="width:100%;justify-content:center;" id="btnLogout" type="button">
+          <i class="fa-solid fa-right-from-bracket"></i> Keluar
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button>
+          <span class="page-title">Notifikasi Masuk</span>
+        </div>
+        <div class="topbar-right">
+          <span class="badge-db" id="dbStatusBadge"><i class="fa-solid fa-database"></i> asia-southeast1</span>
+          <button class="btn btn-outline btn-sm" id="btnRefresh" type="button"><i class="fa-solid fa-rotate"></i> Refresh</button>
+          <button class="btn btn-primary btn-sm" id="btnOpenNotifModal" type="button">
+            <i class="fa-solid fa-paper-plane"></i> Kirim Notif ke User Terpilih
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Riwayat Notifikasi</div>
+              
+            </div>
+            <div class="toolbar">
+              <select class="select" id="fJenis">
+                <option value="">Semua Jenis</option>
+                <option value="Reward">Reward</option>
+                <option value="Iklan">Iklan</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Transfer Masuk">Transfer Masuk</option>
+                <option value="Info Sistem">Info Sistem</option>
+              </select>
+              <input class="input" id="qNotif" placeholder="Cari ref, user, judul, jenis...">
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ref / ID</th>
+                  <th>Waktu</th>
+                  <th>User / Nasabah</th>
+                  <th>Jenis</th>
+                  <th>Judul & Detail</th>
+                  <th>Nominal</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="notifBody">
+                <tr><td colspan="7">Memuat notifikasi dari Firebase...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mobile-cards" id="mobileCards"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Pilih Users & Kirim Notifikasi Dinamis -->
+  <div class="modal-backdrop" id="notifModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3><i class="fa-solid fa-paper-plane"></i> Kirim Notifikasi ke User Terpilih</h3>
+        <button class="btn btn-sm btn-outline" id="closeNotifModal" type="button">✕</button>
+      </div>
+      <form id="notifForm">
+        <div class="modal-body">
+          <!-- 1. Pilih Users -->
+          <div class="form-group">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <label>1. Pilih Users Tujuan (Wajib minimal 1)</label>
+              <span class="selected-counter" id="selectedCounter">0 user dipilih</span>
+            </div>
+            <div class="toolbar" style="margin-bottom:4px;">
+              <input class="input" id="pickSearch" placeholder="Cari nama / rekening / email..." style="flex:1;min-width:160px;">
+              <button class="btn btn-outline btn-sm" type="button" id="btnSelectAll">Pilih Semua</button>
+              <button class="btn btn-outline btn-sm" type="button" id="btnClearPick">Kosongkan</button>
+            </div>
+            <div class="user-picker" id="userPickerList"></div>
+          </div>
+
+          <!-- 2. Pilih Jenis (Chips Interaktif) -->
+          <div class="form-group">
+            <label>2. Pilih Jenis Notifikasi (Form menyesuaikan otomatis)</label>
+            <div class="jenis-chips" id="jenisChips">
+              <button type="button" class="jenis-chip active" data-jenis="Reward"><i class="fa-solid fa-gift"></i> Reward</button>
+              <button type="button" class="jenis-chip" data-jenis="Iklan"><i class="fa-solid fa-bullhorn"></i> Iklan</button>
+              <button type="button" class="jenis-chip" data-jenis="Maintenance"><i class="fa-solid fa-wrench"></i> Maintenance</button>
+              <button type="button" class="jenis-chip" data-jenis="Transfer Masuk"><i class="fa-solid fa-arrow-down-left"></i> Transfer Masuk</button>
+              <button type="button" class="jenis-chip" data-jenis="Info Sistem"><i class="fa-solid fa-circle-info"></i> Info Sistem</button>
+            </div>
+            <input type="hidden" id="nJenis" value="Reward">
+          </div>
+
+          <!-- 3. Field Utama -->
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Judul Notifikasi</label>
+              <input class="input" id="nJudul" required>
+            </div>
+            <div class="form-group full">
+              <label>Pesan Notifikasi</label>
+              <textarea class="textarea" id="nPesan" required></textarea>
+            </div>
+          </div>
+
+          <!-- 4. Panel Form Dinamis Sesuai Jenis -->
+          <div class="dynamic-panel" id="dynamicPanel"></div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-outline" type="button" id="cancelNotifModal">Batal</button>
+          <button class="btn btn-primary" type="submit" id="btnSubmitNotif">Kirim ke User Terpilih</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const AUTH_KEY = 'jakone_admin_auth_v1';
+    const DEFAULT_DB_URL = 'https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app';
+
+    const JENIS_PRESETS = {
+      'Reward': {
+        title: 'Pengaturan Reward',
+        judul: 'Reward JakOne Masuk',
+        pesan: 'Selamat! Anda mendapatkan reward saldo dari JakOne Pusat.'
+      },
+      'Iklan': {
+        title: 'Pengaturan Iklan & Promo',
+        judul: 'Promo Spesial JakOne Mobile',
+        pesan: 'Nikmati cashback & promo menarik khusus untuk nasabah terpilih.'
+      },
+      'Maintenance': {
+        title: 'Pengaturan Jadwal Maintenance',
+        judul: 'Pemberitahuan Pemeliharaan Sistem',
+        pesan: 'Sebagian layanan JakOne Mobile akan mengalami pemeliharaan terjadwal.'
+      },
+      'Transfer Masuk': {
+        title: 'Pengaturan Transfer Masuk',
+        judul: 'Dana Masuk Diterima',
+        pesan: 'Transfer dana masuk telah berhasil diproses ke rekening Anda.'
+      },
+      'Info Sistem': {
+        title: 'Pengaturan Info Sistem',
+        judul: 'Informasi Resmi JakOne',
+        pesan: 'Informasi penting terkait keamanan dan layanan akun Anda.'
+      }
+    };
+
+    let usersList = [];
+    let notifRows = [];
+    let selectedUids = new Set();
+
+    function getAuth() {
+      return JSON.parse(localStorage.getItem(AUTH_KEY) || 'null');
+    }
+
+    function getDbUrl() {
+      const auth = getAuth();
+      return (auth && auth.databaseURL ? auth.databaseURL : DEFAULT_DB_URL).replace(/\/+$/, '');
+    }
+
+    function fmtIDR(n) {
+      return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    }
+
+    function escapeHtml(v) {
+      return String(v ?? '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function toast(msg) {
+      let wrap = document.getElementById('toastWrap');
+      if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = 'toastWrap';
+        wrap.className = 'toast-wrap';
+        document.body.appendChild(wrap);
+      }
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function ensureConfirmModal() {
+      if (document.getElementById('confirmModal')) return;
+      const div = document.createElement('div');
+      div.id = 'confirmModal';
+      div.className = 'modal-backdrop';
+      div.innerHTML = `
+        <div class="modal" style="max-width:420px;">
+          <div class="modal-head">
+            <h3 id="confirmTitle"><i class="fa-solid fa-shield-halved"></i> Konfirmasi Aksi</h3>
+            <button class="btn btn-sm btn-outline" id="confirmCloseX" type="button">✕</button>
+          </div>
+          <div class="modal-body">
+            <p id="confirmMessage" style="font-size:13.5px;line-height:1.55;"></p>
+            <div id="confirmDetail" style="font-size:12px;color:var(--muted);background:#f9fafb;padding:10px;border-radius:8px;border:1px solid var(--border);"></div>
+          </div>
+          <div class="modal-foot">
+            <button class="btn btn-outline" id="confirmCancel" type="button">Batal</button>
+            <button class="btn btn-primary" id="confirmOk" type="button">Ya, Lanjutkan</button>
+          </div>
+        </div>`;
+      document.body.appendChild(div);
+    }
+
+    function confirmAction({ title = 'Konfirmasi Aksi', message, detail = '', danger = false, okText = 'Ya, Lanjutkan' }) {
+      ensureConfirmModal();
+      return new Promise((resolve) => {
+        const backdrop = document.getElementById('confirmModal');
+        document.getElementById('confirmTitle').innerHTML = `<i class="fa-solid fa-shield-halved"></i> ${title}`;
+        document.getElementById('confirmMessage').textContent = message;
+        document.getElementById('confirmDetail').textContent = detail || 'Perubahan akan langsung disimpan ke Firebase.';
+        const okBtn = document.getElementById('confirmOk');
+        okBtn.textContent = okText;
+        okBtn.className = 'btn ' + (danger ? 'btn-danger' : 'btn-primary');
+        backdrop.classList.add('open');
+
+        const done = (res) => {
+          backdrop.classList.remove('open');
+          okBtn.onclick = null;
+          document.getElementById('confirmCancel').onclick = null;
+          document.getElementById('confirmCloseX').onclick = null;
+          backdrop.onclick = null;
+          resolve(res);
+        };
+        okBtn.onclick = () => done(true);
+        document.getElementById('confirmCancel').onclick = () => done(false);
+        document.getElementById('confirmCloseX').onclick = () => done(false);
+        backdrop.onclick = (e) => { if (e.target === backdrop) done(false); };
+      });
+    }
+
+    async function fbReq(path, method = 'GET', body = null) {
+      const opts = { method, cache: 'no-store' };
+      if (body !== null) {
+        opts.headers = { 'Content-Type': 'application/json' };
+        opts.body = JSON.stringify(body);
+      }
+      const res = await fetch(`${getDbUrl()}${path}.json`, opts);
+      const data = await res.json().catch(() => null);
+      if (!res.ok) throw new Error((data && data.error) || `HTTP ${res.status}`);
+      return data;
+    }
+
+    function renderDynamicForm(jenis, applyPreset = true) {
+      const panel = document.getElementById('dynamicPanel');
+      const preset = JENIS_PRESETS[jenis] || JENIS_PRESETS['Info Sistem'];
+      if (applyPreset) {
+        document.getElementById('nJudul').value = preset.judul;
+        document.getElementById('nPesan').value = preset.pesan;
+      }
+
+      if (jenis === 'Reward') {
+        panel.innerHTML = `
+          <div class="dynamic-title"><i class="fa-solid fa-gift"></i> ${preset.title}</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nominal Reward (Rp)</label>
+              <input class="input" type="number" id="dNominal" value="25000" min="0" required>
+            </div>
+            <div class="form-group">
+              <label>Kode / Program Reward</label>
+              <input class="input" id="dProgram" placeholder="BONUS-DES26">
+            </div>
+            <div class="form-group full">
+              <label><input type="checkbox" id="dCatatMutasi" checked> Catat juga ke /mutasi user terpilih</label>
+            </div>
+          </div>`;
+      } else if (jenis === 'Iklan') {
+        panel.innerHTML = `
+          <div class="dynamic-title"><i class="fa-solid fa-bullhorn"></i> ${preset.title}</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Kode Promo</label>
+              <input class="input" id="dKodePromo" placeholder="JAKONEHEMAT">
+            </div>
+            <div class="form-group">
+              <label>Berlaku Sampai</label>
+              <input class="input" type="date" id="dBerlakuSampai">
+            </div>
+            <div class="form-group full">
+              <label>URL Banner / Gambar Promo</label>
+              <input class="input" id="dBannerUrl" placeholder="https://...">
+            </div>
+            <div class="form-group full">
+              <label>Link CTA (opsional)</label>
+              <input class="input" id="dCtaLink" placeholder="https://...">
+            </div>
+          </div>`;
+      } else if (jenis === 'Maintenance') {
+        panel.innerHTML = `
+          <div class="dynamic-title"><i class="fa-solid fa-wrench"></i> ${preset.title}</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Mulai Maintenance</label>
+              <input class="input" type="datetime-local" id="dMulai">
+            </div>
+            <div class="form-group">
+              <label>Selesai Maintenance</label>
+              <input class="input" type="datetime-local" id="dSelesai">
+            </div>
+            <div class="form-group full">
+              <label>Layanan Terdampak</label>
+              <input class="input" id="dLayanan" value="Transfer Antar Bank, QRIS, PPOB">
+            </div>
+          </div>`;
+      } else if (jenis === 'Transfer Masuk') {
+        panel.innerHTML = `
+          <div class="dynamic-title"><i class="fa-solid fa-arrow-down-left"></i> ${preset.title}</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nominal Transfer (Rp)</label>
+              <input class="input" type="number" id="dNominal" value="50000" min="1" required>
+            </div>
+            <div class="form-group">
+              <label>Bank / Pengirim</label>
+              <input class="input" id="dBankPengirim" value="Bank DKI">
+            </div>
+            <div class="form-group full">
+              <label><input type="checkbox" id="dCatatMutasi" checked> Catat juga ke /mutasi user terpilih</label>
+            </div>
+          </div>`;
+      } else {
+        panel.innerHTML = `
+          <div class="dynamic-title"><i class="fa-solid fa-circle-info"></i> ${preset.title}</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Prioritas</label>
+              <select class="select" id="dPrioritas">
+                <option value="NORMAL">Normal</option>
+                <option value="PENTING">Penting</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Link Referensi (opsional)</label>
+              <input class="input" id="dLink" placeholder="https://...">
+            </div>
+          </div>`;
+      }
+    }
+
+    function collectDynamicMeta(jenis) {
+      if (jenis === 'Reward') {
+        return {
+          nominal: Number(document.getElementById('dNominal')?.value || 0),
+          catatMutasi: Boolean(document.getElementById('dCatatMutasi')?.checked),
+          meta: { program: (document.getElementById('dProgram')?.value || '').trim() }
+        };
+      }
+      if (jenis === 'Iklan') {
+        return {
+          nominal: 0,
+          catatMutasi: false,
+          meta: {
+            kodePromo: (document.getElementById('dKodePromo')?.value || '').trim(),
+            berlakuSampai: document.getElementById('dBerlakuSampai')?.value || '',
+            bannerUrl: (document.getElementById('dBannerUrl')?.value || '').trim(),
+            ctaLink: (document.getElementById('dCtaLink')?.value || '').trim()
+          }
+        };
+      }
+      if (jenis === 'Maintenance') {
+        return {
+          nominal: 0,
+          catatMutasi: false,
+          meta: {
+            mulai: document.getElementById('dMulai')?.value || '',
+            selesai: document.getElementById('dSelesai')?.value || '',
+            layanan: (document.getElementById('dLayanan')?.value || '').trim()
+          }
+        };
+      }
+      if (jenis === 'Transfer Masuk') {
+        return {
+          nominal: Number(document.getElementById('dNominal')?.value || 0),
+          catatMutasi: Boolean(document.getElementById('dCatatMutasi')?.checked),
+          meta: { bankPengirim: (document.getElementById('dBankPengirim')?.value || '').trim() }
+        };
+      }
+      return {
+        nominal: 0,
+        catatMutasi: false,
+        meta: {
+          prioritas: document.getElementById('dPrioritas')?.value || 'NORMAL',
+          link: (document.getElementById('dLink')?.value || '').trim()
+        }
+      };
+    }
+
+    function formatMetaSummary(jenis, meta) {
+      if (!meta || typeof meta !== 'object') return '';
+      if (jenis === 'Iklan') return [meta.kodePromo && `Kode: ${meta.kodePromo}`, meta.berlakuSampai && `s/d ${meta.berlakuSampai}`].filter(Boolean).join(' · ');
+      if (jenis === 'Maintenance') return [meta.layanan, meta.mulai && `Mulai: ${meta.mulai}`].filter(Boolean).join(' · ');
+      if (jenis === 'Reward') return meta.program ? `Program: ${meta.program}` : '';
+      if (jenis === 'Transfer Masuk') return meta.bankPengirim ? `Dari: ${meta.bankPengirim}` : '';
+      return meta.prioritas ? `Prioritas: ${meta.prioritas}` : '';
+    }
+
+    function normalizeUsers(rekObj) {
+      if (!rekObj || typeof rekObj !== 'object') return [];
+      return Object.entries(rekObj).map(([uid, u]) => {
+        const val = u || {};
+        return {
+          uid,
+          nama: val.namaLengkap || val.nama || uid,
+          noRekening: val.noRekening || '-',
+          email: val.email || '-'
+        };
+      });
+    }
+
+    function normalizeIncoming(notifObj, mutasiObj, rekObj) {
+      const rows = [];
+      if (notifObj && typeof notifObj === 'object') {
+        for (const [uid, items] of Object.entries(notifObj)) {
+          if (!items || typeof items !== 'object') continue;
+          const owner = rekObj && rekObj[uid] ? (rekObj[uid].namaLengkap || rekObj[uid].nama || uid) : uid;
+          for (const [nid, n] of Object.entries(items)) {
+            const val = n || {};
+            const jenis = val.jenis || val.kategori || 'Info Sistem';
+            const metaSummary = formatMetaSummary(jenis, val.meta);
+            rows.push({
+              ref: val.ref || nid,
+              datetime: val.datetime || val.createdAt || '-',
+              user: owner,
+              jenis,
+              judul: val.judul || jenis,
+              detail: [val.pesan, metaSummary].filter(Boolean).join(' — '),
+              nominal: Number(val.nominal || 0),
+              status: String(val.status || 'TERKIRIM').toUpperCase(),
+              sortTime: val.createdAt || val.datetime || ''
+            });
+          }
+        }
+      }
+      if (mutasiObj && typeof mutasiObj === 'object') {
+        for (const [uid, items] of Object.entries(mutasiObj)) {
+          if (!items || typeof items !== 'object') continue;
+          const owner = rekObj && rekObj[uid] ? (rekObj[uid].namaLengkap || rekObj[uid].nama || uid) : uid;
+          for (const [tid, t] of Object.entries(items)) {
+            const val = t || {};
+            const kat = String(val.kategori || '').toLowerCase();
+            if (!(val.type === 'incoming' || kat.includes('reward') || kat.includes('masuk'))) continue;
+            rows.push({
+              ref: val.ref || tid,
+              datetime: val.datetime || val.createdAt || '-',
+              user: val.namaPenerima || owner,
+              jenis: val.kategori || 'Transfer Masuk',
+              judul: val.catatan || val.kategori || 'Mutasi Masuk',
+              detail: val.nomorRek ? `Rek: ${val.nomorRek}` : '',
+              nominal: Number(val.nominal || 0),
+              status: String(val.status || 'BERHASIL').toUpperCase(),
+              sortTime: val.createdAt || val.datetime || ''
+            });
+          }
+        }
+      }
+      return rows.sort((a, b) => String(b.sortTime).localeCompare(String(a.sortTime)));
+    }
+
+    function updateSelectedCounter() {
+      document.getElementById('selectedCounter').textContent = `${selectedUids.size} user dipilih`;
+    }
+
+    function renderUserPicker() {
+      const q = document.getElementById('pickSearch').value.trim().toLowerCase();
+      const filtered = usersList.filter((u) =>
+        !q || [u.uid, u.nama, u.noRekening, u.email].some((x) => String(x).toLowerCase().includes(q))
+      );
+      const wrap = document.getElementById('userPickerList');
+      if (!filtered.length) {
+        wrap.innerHTML = '<div style="font-size:12.5px;color:var(--muted);padding:8px;">Tidak ada user ditemukan.</div>';
+        return;
+      }
+      wrap.innerHTML = filtered.map((u) => {
+        const checked = selectedUids.has(u.uid) ? 'checked' : '';
+        return `
+          <label class="user-pick-item">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <input type="checkbox" value="${escapeHtml(u.uid)}" ${checked}>
+              <div style="min-width:0;">
+                <div style="font-size:13px;font-weight:700;">${escapeHtml(u.nama)}</div>
+                <div style="font-size:11.5px;color:var(--muted);">${escapeHtml(u.noRekening)} · ${escapeHtml(u.email)}</div>
+              </div>
+            </div>
+          </label>`;
+      }).join('');
+
+      wrap.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) selectedUids.add(cb.value);
+          else selectedUids.delete(cb.value);
+          updateSelectedCounter();
+        });
+      });
+      updateSelectedCounter();
+    }
+
+    function jenisPillClass(jenis) {
+      if (jenis === 'Reward' || jenis === 'Transfer Masuk') return 'pill-ok';
+      if (jenis === 'Maintenance') return 'pill-warn';
+      if (jenis === 'Iklan') return 'pill-promo';
+      return 'pill-info';
+    }
+
+    function renderNotifTable() {
+      const q = document.getElementById('qNotif').value.trim().toLowerCase();
+      const fJenis = document.getElementById('fJenis').value;
+      const rows = notifRows.filter((r) =>
+        (!fJenis || r.jenis === fJenis) &&
+        (!q || [r.ref, r.user, r.jenis, r.judul, r.detail].some((x) => String(x).toLowerCase().includes(q)))
+      );
+
+      const tbody = document.getElementById('notifBody');
+      const mobile = document.getElementById('mobileCards');
+
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="7">Belum ada notifikasi cocok di Firebase.</td></tr>';
+        mobile.innerHTML = '<div class="m-card">Belum ada notifikasi cocok di Firebase.</div>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map((r) => `
+        <tr>
+          <td><strong>${escapeHtml(r.ref)}</strong></td>
+          <td style="font-size:12px;color:var(--muted);">${escapeHtml(r.datetime)}</td>
+          <td>${escapeHtml(r.user)}</td>
+          <td><span class="pill ${jenisPillClass(r.jenis)}">${escapeHtml(r.jenis)}</span></td>
+          <td><strong>${escapeHtml(r.judul)}</strong><div style="font-size:11.5px;color:var(--muted);">${escapeHtml(r.detail)}</div></td>
+          <td>${r.nominal > 0 ? `<strong style="color:var(--ok);">+${fmtIDR(r.nominal)}</strong>` : '<span style="color:var(--muted);">-</span>'}</td>
+          <td><span class="pill pill-ok">${escapeHtml(r.status)}</span></td>
+        </tr>`).join('');
+
+      mobile.innerHTML = rows.map((r) => `
+        <div class="m-card">
+          <div class="m-row"><strong>${escapeHtml(r.ref)}</strong><span class="pill ${jenisPillClass(r.jenis)}">${escapeHtml(r.jenis)}</span></div>
+          <div style="font-size:13px;font-weight:700;">${escapeHtml(r.user)} — ${escapeHtml(r.judul)}</div>
+          <div style="font-size:12px;color:var(--muted);">${escapeHtml(r.detail)}</div>
+          <div class="m-row"><span class="m-label">${escapeHtml(r.datetime)}</span>${r.nominal > 0 ? `<strong style="color:var(--ok);">+${fmtIDR(r.nominal)}</strong>` : '<span>-</span>'}</div>
+        </div>`).join('');
+    }
+
+    async function loadAllFromFirebase() {
+      try {
+        const [rekObj, notifObj, mutObj] = await Promise.all([
+          fbReq('/rekening').catch(() => ({})),
+          fbReq('/notifikasi').catch(() => ({})),
+          fbReq('/mutasi').catch(() => ({}))
+        ]);
+        usersList = normalizeUsers(rekObj);
+        notifRows = normalizeIncoming(notifObj, mutObj, rekObj);
+        renderUserPicker();
+        renderNotifTable();
+      } catch (err) {
+        document.getElementById('notifBody').innerHTML =
+          `<tr><td colspan="7" style="color:var(--danger);">Gagal memuat Firebase: ${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    const notifModal = document.getElementById('notifModal');
+    document.getElementById('btnOpenNotifModal').onclick = () => {
+      renderUserPicker();
+      const activeJenis = document.getElementById('nJenis').value || 'Reward';
+      renderDynamicForm(activeJenis, true);
+      notifModal.classList.add('open');
+    };
+    document.getElementById('closeNotifModal').onclick = () => notifModal.classList.remove('open');
+    document.getElementById('cancelNotifModal').onclick = () => notifModal.classList.remove('open');
+
+    document.querySelectorAll('.jenis-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.jenis-chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        const jenis = chip.dataset.jenis;
+        document.getElementById('nJenis').value = jenis;
+        renderDynamicForm(jenis, true);
+      });
+    });
+
+    document.getElementById('pickSearch').oninput = renderUserPicker;
+    document.getElementById('btnSelectAll').onclick = () => {
+      usersList.forEach((u) => selectedUids.add(u.uid));
+      renderUserPicker();
+    };
+    document.getElementById('btnClearPick').onclick = () => {
+      selectedUids.clear();
+      renderUserPicker();
+    };
+
+    document.getElementById('notifForm').onsubmit = async (e) => {
+      e.preventDefault();
+      if (selectedUids.size === 0) {
+        toast('Pilih minimal 1 user terlebih dahulu sebelum mengirim notifikasi.');
+        return;
+      }
+
+      const targets = usersList.filter((u) => selectedUids.has(u.uid));
+      const jenis = document.getElementById('nJenis').value;
+      const judul = document.getElementById('nJudul').value.trim();
+      const pesan = document.getElementById('nPesan').value.trim();
+      const { nominal, catatMutasi, meta } = collectDynamicMeta(jenis);
+
+      const ref = 'NOTIF' + Math.floor(100000 + Math.random() * 899999);
+      const nowIso = new Date().toISOString();
+      const nowWib = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
+
+      const ok = await confirmAction({
+        title: 'Konfirmasi Kirim Notifikasi',
+        message: `Kirim notifikasi [${jenis}] "${judul}" ke ${targets.length} user terpilih saja?`,
+        detail: `Tujuan: ${targets.map((t) => t.nama).join(', ')}`,
+        okText: `Ya, Kirim (${targets.length})`
+      });
+      if (!ok) return;
+
+      for (const u of targets) {
+        await fbReq(`/notifikasi/${encodeURIComponent(u.uid)}`, 'POST', {
+          ref,
+          userid: u.uid,
+          namaUser: u.nama,
+          jenis,
+          kategori: jenis,
+          judul,
+          pesan,
+          nominal,
+          meta,
+          status: 'TERKIRIM',
+          read: false,
+          createdAt: nowIso,
+          datetime: nowWib
+        });
+
+        if (catatMutasi && nominal > 0) {
+          await fbReq(`/mutasi/${encodeURIComponent(u.uid)}`, 'POST', {
+            ref,
+            userid: u.uid,
+            type: 'incoming',
+            kategori: jenis,
+            namaPenerima: u.nama,
+            nomorRek: u.noRekening,
+            nominal,
+            catatan: judul,
+            status: 'BERHASIL',
+            createdAt: nowIso,
+            datetime: nowWib
+          });
+        }
+      }
+
+      notifModal.classList.remove('open');
+      toast(`Notifikasi [${jenis}] terkirim ke ${targets.length} user terpilih.`);
+      await loadAllFromFirebase();
+    };
+
+    const auth = getAuth();
+    if (!auth || !auth.loggedIn) {
+      location.href = 'login.html';
+    } else {
+      document.getElementById('adminUserLabel').textContent = auth.username || 'Admin';
+      document.getElementById('adminRoleLabel').textContent = auth.role || 'superadmin';
+      if (auth.profil) document.getElementById('adminAvatar').src = auth.profil;
+      if (auth.adminKey) {
+        fbReq(`/admins/${encodeURIComponent(auth.adminKey)}`).then((adm) => {
+          if (!adm) return;
+          document.getElementById('adminUserLabel').textContent = adm.namaadmin || auth.username || 'Admin';
+          document.getElementById('adminRoleLabel').textContent = adm.role || auth.role || 'superadmin';
+          if (adm.profil) document.getElementById('adminAvatar').src = adm.profil;
+        }).catch(() => {});
+      }
+    }
+
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    document.getElementById('menuBtn').onclick = () => { sidebar.classList.add('open'); overlay.classList.add('open'); };
+    overlay.onclick = () => { sidebar.classList.remove('open'); overlay.classList.remove('open'); };
+
+    document.getElementById('qNotif').oninput = renderNotifTable;
+    document.getElementById('fJenis').onchange = renderNotifTable;
+
+    document.getElementById('btnRefresh').onclick = async () => {
+      const ok = await confirmAction({
+        title: 'Konfirmasi Refresh',
+        message: 'Muat ulang data notifikasi & user dari Firebase?',
+        okText: 'Ya, Refresh'
+      });
+      if (!ok) return;
+      await loadAllFromFirebase();
+      toast('Notifikasi diperbarui.');
+    };
+
+    document.getElementById('btnLogout').onclick = async () => {
+      const ok = await confirmAction({
+        title: 'Konfirmasi Keluar',
+        message: 'Keluar dari sesi JakOne Admin Panel?',
+        okText: 'Ya, Keluar'
+      });
+      if (!ok) return;
+      localStorage.removeItem(AUTH_KEY);
+      location.href = 'login.html';
+    };
+
+    renderDynamicForm('Reward', true);
+    loadAllFromFirebase();
+  </script>
+</body>
+</html>

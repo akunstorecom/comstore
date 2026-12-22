@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dummy Seed Admin - JakOne Mobile Admin</title>
+  <link rel="icon" type="image/png" href="../assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="../assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="../assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#910505">
+  <meta name="msapplication-TileImage" content="../assets/images/logo-akOne-Mobile.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile Admin">
+  <meta property="og:title" content="Dummy Seed Admin - JakOne Mobile Admin">
+  <meta property="og:description" content="Auto-create data admin dummy JakOne Pusat ke Firebase Realtime Database.">
+  <meta property="og:image" content="../assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dummy Seed Admin - JakOne Mobile Admin">
+  <meta name="twitter:description" content="Auto-create data admin dummy JakOne Pusat ke Firebase Realtime Database.">
+  <meta name="twitter:image" content="../assets/images/logo-akOne-Mobile.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --maroon: #910505;
+      --maroon-dark: #6b0303;
+      --maroon-soft: #fdf2f2;
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #059669;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px; }
+    .wrap { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.04); }
+    .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--border); padding: 4px; object-fit: contain; background: #fff; }
+    .brand h1 { font-size: 18px; font-weight: 800; color: var(--maroon); }
+    .brand p { font-size: 12px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .input { border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-size: 13px; font-family: inherit; outline: none; background: #fff; }
+    .input:focus { border-color: var(--maroon); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn { display: inline-flex; align-items: center; gap: 7px; border: 1px solid transparent; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; }
+    .btn-primary { background: var(--maroon); color: #fff; }
+    .btn-primary:hover { background: var(--maroon-dark); }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-ok { background: #ecfdf5; color: var(--ok); border-color: #a7f3d0; }
+    .btn-danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
+    .status-box { padding: 12px 14px; border-radius: 12px; font-size: 13px; background: var(--maroon-soft); border: 1px solid #fecaca; color: var(--maroon-dark); font-weight: 600; }
+    pre { background: #111827; color: #e5e7eb; padding: 14px; border-radius: 12px; font-size: 12px; overflow-x: auto; line-height: 1.5; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(17,24,39,.58); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 430px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+    .modal-head { background: var(--maroon); color: #fff; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 14px; }
+    .modal-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; }
+    .modal-foot { padding: 12px 18px; background: #fafafa; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="head">
+        <div class="brand">
+          <img src="../assets/images/logo-akOne-Mobile.png" alt="Logo JakOne Mobile">
+          <div>
+            <h1>Auto-Create Admin Dummy (Firebase)</h1>
+            <p>Project: <code>jakone2-3427c</code> · Region: <code>asia-southeast1</code></p>
+          </div>
+        </div>
+        <a class="btn btn-outline" href="index.html"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+      </div>
+
+      <div class="status-box" id="statusBox">Menyiapkan koneksi Firebase Realtime Database...</div>
+
+      <form id="dummyForm" style="margin-top:14px;">
+        <div class="grid">
+          <div class="form-group full">
+            <label>Firebase Realtime Database URL</label>
+            <input class="input" id="dbUrl" value="https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app" required>
+          </div>
+          <div class="form-group">
+            <label>Node Key Admin</label>
+            <input class="input" id="adminKey" value="jakone_pusat" required>
+          </div>
+          <div class="form-group">
+            <label>namaadmin</label>
+            <input class="input" id="namaadmin" value="JakOne Pusat" required>
+          </div>
+          <div class="form-group">
+            <label>Role</label>
+            <input class="input" id="role" value="superadmin" required>
+          </div>
+          <div class="form-group">
+            <label>Nomor hp</label>
+            <input class="input" id="phone" value="08323273" required>
+          </div>
+          <div class="form-group">
+            <label>email</label>
+            <input class="input" id="email" value="tigohost_adminjakone@gmail.com" required>
+          </div>
+          <div class="form-group">
+            <label>password</label>
+            <input class="input" id="password" value="wasd1111" required>
+          </div>
+          <div class="form-group">
+            <label>Pin</label>
+            <input class="input" id="pin" value="120519" required>
+          </div>
+          <div class="form-group full">
+            <label>Profil (URL)</label>
+            <input class="input" id="profil" value="https://jakone2-3427c.web.app/assets/images/logo-akOne-Mobile.png" required>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit"><i class="fa-solid fa-cloud-arrow-up"></i> Create / Update di Firebase</button>
+          <button class="btn btn-ok" type="button" id="btnCheck"><i class="fa-solid fa-magnifying-glass"></i> Cek Data di Firebase</button>
+          <button class="btn btn-danger" type="button" id="btnDelete"><i class="fa-solid fa-trash"></i> Hapus Node Dummy</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Preview Payload & Respons Firebase</div>
+      <pre id="outputLog">{}</pre>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal">
+      <div class="modal-head">
+        <span id="confirmTitle"><i class="fa-solid fa-shield-halved"></i> Konfirmasi Aksi</span>
+        <button class="btn btn-outline" style="padding:3px 8px;" id="confirmX" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="confirmMsg"></div>
+        <div id="confirmSub" style="font-size:12px;color:var(--muted);background:#f9fafb;padding:9px;border-radius:8px;border:1px solid var(--border);"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" id="confirmCancel" type="button">Batal</button>
+        <button class="btn btn-primary" id="confirmOk" type="button">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+      authDomain: "jakone2-3427c.firebaseapp.com",
+      databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "jakone2-3427c",
+      storageBucket: "jakone2-3427c.firebasestorage.app",
+      messagingSenderId: "60667149890",
+      appId: "1:60667149890:web:38068cce857f336627f7db"
+    };
+
+    const AUTO_SEED_FLAG = 'jakone_dumy_seeded_v2';
+
+    function confirmAction({ title, message, sub = '', danger = false, okText = 'Ya, Lanjutkan' }) {
+      return new Promise((resolve) => {
+        const backdrop = document.getElementById('confirmModal');
+        document.getElementById('confirmTitle').innerHTML = `<i class="fa-solid fa-shield-halved"></i> ${title}`;
+        document.getElementById('confirmMsg').textContent = message;
+        document.getElementById('confirmSub').textContent = sub;
+        const okBtn = document.getElementById('confirmOk');
+        okBtn.textContent = okText;
+        okBtn.className = 'btn ' + (danger ? 'btn-danger' : 'btn-primary');
+        backdrop.classList.add('open');
+
+        const done = (val) => {
+          backdrop.classList.remove('open');
+          okBtn.onclick = null;
+          document.getElementById('confirmCancel').onclick = null;
+          document.getElementById('confirmX').onclick = null;
+          backdrop.onclick = null;
+          resolve(val);
+        };
+        okBtn.onclick = () => done(true);
+        document.getElementById('confirmCancel').onclick = () => done(false);
+        document.getElementById('confirmX').onclick = () => done(false);
+        backdrop.onclick = (e) => { if (e.target === backdrop) done(false); };
+      });
+    }
+
+    function getPayload() {
+      return {
+        namaadmin: document.getElementById('namaadmin').value.trim(),
+        role: document.getElementById('role').value.trim(),
+        nomor_hp: document.getElementById('phone').value.trim(),
+        profil: document.getElementById('profil').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value,
+        pin: document.getElementById('pin').value.trim(),
+        projectId: FIREBASE_CONFIG.projectId,
+        status: 'Aktif',
+        updated_at: new Date().toISOString()
+      };
+    }
+
+    function endpointUrl() {
+      const base = (document.getElementById('dbUrl').value.trim() || FIREBASE_CONFIG.databaseURL).replace(/\/+$/, '');
+      const key = encodeURIComponent(document.getElementById('adminKey').value.trim() || 'jakone_pusat');
+      return `${base}/admins/${key}.json`;
+    }
+
+    function setStatus(text) {
+      document.getElementById('statusBox').textContent = text;
+    }
+
+    function setLog(data) {
+      document.getElementById('outputLog').textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+    }
+
+    async function seedToFirebase(isAuto = false) {
+      const payload = getPayload();
+      const url = endpointUrl();
+      setLog({ endpoint: url, payload });
+
+      try {
+        const res = await fetch(url, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        localStorage.setItem(AUTO_SEED_FLAG, 'true');
+        setStatus(`Berhasil ${isAuto ? 'auto-create' : 'menyimpan'} admin "${payload.namaadmin}" ke Firebase.`);
+        setLog({ ok: true, endpoint: url, saved: data });
+      } catch (err) {
+        setStatus(`Gagal terhubung ke Firebase: ${err.message}. Pastikan Rules RTDB punya node "admins".`);
+        setLog({ ok: false, error: err.message, endpoint: url, payload });
+      }
+    }
+
+    document.getElementById('dummyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = getPayload();
+      const ok = await confirmAction({
+        title: 'Konfirmasi Create Admin Firebase',
+        message: `Simpan data admin "${payload.namaadmin}" (${payload.role}) ke Firebase?`,
+        sub: `Endpoint: ${endpointUrl()}`,
+        okText: 'Ya, Create / Update'
+      });
+      if (!ok) return;
+      await seedToFirebase(false);
+    });
+
+    document.getElementById('btnCheck').addEventListener('click', async () => {
+      const url = endpointUrl();
+      const ok = await confirmAction({
+        title: 'Konfirmasi Cek Data',
+        message: 'Ambil data admin saat ini dari Firebase Realtime Database?',
+        sub: `Endpoint: ${url}`,
+        okText: 'Ya, Cek Data'
+      });
+      if (!ok) return;
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        setStatus(data ? 'Data admin ditemukan di Firebase.' : 'Node belum ada di Firebase (null).');
+        setLog({ endpoint: url, data });
+      } catch (err) {
+        setStatus(`Gagal cek data: ${err.message}`);
+        setLog({ error: err.message });
+      }
+    });
+
+    document.getElementById('btnDelete').addEventListener('click', async () => {
+      const url = endpointUrl();
+      const ok = await confirmAction({
+        title: 'Konfirmasi Hapus Node Dummy',
+        message: 'Hapus data admin dummy ini dari Firebase Realtime Database?',
+        sub: `Endpoint: ${url}`,
+        danger: true,
+        okText: 'Ya, Hapus'
+      });
+      if (!ok) return;
+      try {
+        const res = await fetch(url, { method: 'DELETE' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        localStorage.removeItem(AUTO_SEED_FLAG);
+        setStatus('Node admin dummy berhasil dihapus dari Firebase.');
+        setLog({ deleted: true, endpoint: url });
+      } catch (err) {
+        setStatus(`Gagal menghapus: ${err.message}`);
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const payload = getPayload();
+      setLog({ mode: 'auto-seed-ready', endpoint: endpointUrl(), payload });
+      if (localStorage.getItem(AUTO_SEED_FLAG) === 'true') {
+        setStatus('Data dummy sudah pernah di-seed. Klik "Create / Update di Firebase" untuk sinkron ulang.');
+        return;
+      }
+      const ok = await confirmAction({
+        title: 'Konfirmasi Auto-Create Dummy',
+        message: `Buat otomatis data admin "${payload.namaadmin}" di Firebase sekarang?`,
+        sub: `Email: ${payload.email} | Role: ${payload.role}`,
+        okText: 'Ya, Auto-Create'
+      });
+      if (ok) {
+        await seedToFirebase(true);
+      } else {
+        setStatus('Auto-create dibatalkan. Anda bisa klik tombol Create / Update kapan saja.');
+      }
+    });
+  </script>
+</body>
+</html>
