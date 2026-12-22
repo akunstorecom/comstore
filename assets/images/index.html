@@ -1,0 +1,3801 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>JakOne Bank</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: #b11212;
+    }
+
+.container {
+  max-width: 100%;
+  width: 100%;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+
+
+.header {
+  background-color: #a22026;
+  color: white;
+  padding: 10px;
+  padding-top: 10px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  position: sticky;
+ 
+  top: 0;
+  z-index: 100;
+}
+
+.topbar {
+  
+  top: 0;
+  z-index: 1000;
+  background-color: #a22026;
+  padding: 4px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  height: 22px;
+  margin-left: -10px;
+}
+
+.menu-icon {
+  width: 20px;
+  height: 20px;
+}
+
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      color: rgba(255, 255, 255, 0.858);
+      font-size: 17px;
+    }
+
+    .user-info img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-top: 9px;
+  margin-left: 10px; /* Tambahkan ini untuk geser ke kanan */
+}
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* dari 40px ke 16px */
+}
+
+    .balance-box {
+      background-color: #8d0000;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      color: rgba(238, 232, 232, 0.945);
+      font-size: 15px;
+      margin: 10px;
+      
+    }
+
+
+
+.shortcut-menu {
+  display: flex;
+  justify-content: space-around;
+  gap: 100px;
+  flex-wrap: wrap;
+  padding: 0;
+}
+
+.shortcut-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 60px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 10px; /* opsional: biar lebih halus */
+}
+
+.shortcut-item:hover {
+  transform: scale(1.1); /* Membesar sedikit saat hover */
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2); /* Tambahkan bayangan */
+  background-color: rgba(255, 255, 255, 0.05); /* Efek highlight */
+}
+
+.shortcut-item img {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 4px;
+  transition: transform 0.3s ease;
+}
+
+.shortcut-item:hover img {
+  transform: scale(1.2) rotate(2deg); /* Sedikit efek gerak pada ikon */
+}
+
+.shortcut-item span {
+  font-size: 9px;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+
+
+
+
+    .shortcut-box {
+      background: white;
+      padding: 20px 16px;
+      text-align: center;
+      margin: 7px;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      
+    }
+
+    .shortcut-title {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-bottom: auto;
+      font-size: 15px;
+    }
+
+    .shortcut-menu {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      
+    }
+
+    .shortcut-menu div {
+      font-size: 15px;
+    }
+
+    .point-box {
+      background: #fff;
+      margin: 0 16px;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+      gap: 10px;
+      margin: 5px;
+    }
+
+    .feature-item:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+}
+
+.feature-item:hover img {
+  transform: scale(1.1);
+}
+
+    .features-grid div {
+      font-size: 12px;
+    }
+
+.navbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid #ddd;
+  display: flex;
+  justify-content: space-around;
+  padding-top: 12px;
+  height: 70px; /* TAMBAH INI */
+  z-index: 1000;
+}
+
+.nav-item {
+  text-align: center;
+  font-size: 11px;
+  color: #555;
+  flex: 1;
+  
+}
+
+.nav-item img {
+  width: 30px;
+  height: 30px;
+  display: block;
+  margin: 0 auto 4px;
+  
+}
+
+
+/* Efek saat hover */
+.nav-item:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.nav-item:hover img {
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+
+.nav-item:hover span {
+  color: #ff4444; /* merah Bank DKI */
+}
+
+.gray-icon {
+  color: #b11212;
+}
+
+
+.qris-btn {
+  position: relative;
+  top: -20px;
+  background: #a40000;
+  border-radius: 50%;
+  padding: -1px; /* lebih tebal */
+  width: 70px;
+  height: 70px;
+  color: white;
+  font-size: 12px;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.qris-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+
+    .features-box {
+  background: white;
+  margin: 0px;
+  padding: 20px 0px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px 0;
+  text-align: center;
+}
+
+.feature-item img {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+}
+
+.feature-item span {
+  font-size: 12px;
+  color: #333;
+  display: block;
+}
+
+
+.saldo-text {
+  display: inline-block;
+  margin-bottom: 20px; /* Atur sesuai kebutuhan, bisa 6px atau 8px */
+}
+
+.eye-icon {
+    filter: brightness(0) invert(1);
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+#popupMutasi {
+  animation: fadeIn 0.2s ease-in-out;
+}
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+
+  :root{
+  --bg:#f3f4f6;
+  --card:#fff;
+  --primary:#5c0000;
+  --muted:#6b7280;
+  --success:#2e7d32;
+  --box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+  --radius:12px;
+  --glass: rgba(255,255,255,0.6);
+}
+
+
+  /* Pop-up Fullscreen */
+  .popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+  }
+  .popup-content {
+    background: white;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    border-radius: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from {transform: translateY(100%);}
+    to {transform: translateY(0);}
+  }
+
+
+
+.shortcut-item img {
+  height: 30px;
+  width: auto;
+  display: block;
+  filter: brightness(0) invert(1);
+  padding: 0px;
+  border-radius: 6px;
+}
+
+
+/* Modal full screen */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 51, 102, 0.7); /* overlay gelap biru */
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal {
+  width: 100%;
+  max-width: 760px;
+  height: 80vh;
+  background: var(--card);
+  border-radius: 20px 20px 0 0;
+  box-shadow: var(--box-shadow);
+  overflow: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #212529;
+}
+
+.modal header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.modal h3 {
+  margin: 0;
+  font-size: 22px;
+  color: #ffffff00;
+  font-weight: 700;
+}
+
+.close-btn {
+  background: var(--primary-light);
+  color: rgb(94, 92, 92);
+  border-radius: 8px;
+  padding: 8px 14px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.close-btn:hover {
+  background: #820505;
+}
+
+/* Form */
+.form-row {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+.fake-input {
+  padding: 10px 30px;
+  border-radius: var(--radius);
+  border: 1px solid #dedede;
+  font-size: 17px;
+  background: var(--card);
+  transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+.fake-input:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 6px var(--primary-light);
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.fake-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  background: var(--card);
+}
+
+.row-right {
+  text-align: right;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  border: 0;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 12px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background:rgba(30, 1, 1, 0);
+}
+
+.btn-ghost {
+  background: #cccccc00;
+  border: 1px solid #2563eb;
+  color: #2563eb;
+}
+
+.btn-ghost:hover {
+  background: rgb(216, 211, 211);
+  color: white; /* teks putih */
+  border-color: rgb(73, 46, 181);
+}
+
+/* Bank list modal inside modal */
+.picker {
+  display: none;
+  background: var(--card);
+  padding: 16px;
+  border-radius: var(--radius);
+  margin-top: 12px;
+  border: 1px solid #580303;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.search {
+  margin-bottom: 12px;
+}
+
+.bank-list {
+  max-height: 300px;
+  overflow: auto;
+  border-radius: var(--radius);
+  padding: 8px;
+  border: 1px solid #061959;
+}
+
+.bank-item {
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.bank-item:hover {
+  background: var(--primary-light);
+  border-color: rgb(15, 43, 156); 
+  color: white;
+}
+
+    /* receipt */
+.receipt {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+  font-family: 'Roboto', sans-serif;
+}
+
+.receipt .head {
+  padding: 18px;
+  border-bottom: 1px solid #f0f0f0;
+  text-align: center;
+}
+
+.receipt .head img {
+  height: 20px;
+  display: block;
+  margin: 0 auto 6px;
+}
+
+.receipt h2 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--success);
+}
+
+.receipt p.subtitle {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.receipt .body {
+  padding: 18px;
+}
+
+.receipt .line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* biar teks atas-bawah sejajar */
+  padding: 8px 0;
+  border-bottom: 1px dashed #f1f1f1;
+  font-size: 14px;
+}
+
+.receipt .line .label {
+  flex: 1;
+  color: #6b7b76;
+}
+
+.receipt .line .value {
+  flex: 1;
+  text-align: right;
+  font-weight: 500;
+  color: #333;
+}
+
+.receipt .small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  align-items: center;
+}
+    /* responsive */
+    @media (min-width:800px){.modal{height:80vh;border-radius:16px;padding:20px}}
+
+.initial-circle {
+  width: 32px;
+  height: 32px;
+  background-color: #2563eb;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  user-select: none;
+  box-shadow: 0 2px 8px rgba(31,111,235,0.3);
+}
+
+#stepReceipt {
+  position: fixed;
+  inset: 0;
+  background: rgb(255, 255, 255);
+  z-index: 9999;
+  display: none; /* awalnya hidden */
+  overflow-y: auto;
+}
+
+#stepReceipt > div {
+  background: var(--card, #fff);
+  max-width: 600px;
+  margin: 65px auto;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--box-shadow, 0 8px 24px rgba(0,0,0,0.1));
+}
+
+/* Pastikan .receipt ikut styling */
+.receipt {
+  position: relative; /* penting agar watermark absolute posisinya tepat */
+  min-height: 100px; /* cukup tinggi supaya muat 5 baris watermark */
+  margin-top: 100px;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+}
+
+.watermark {
+  position: absolute; /* posisinya di atas elemen lain */
+  top: 0%;
+  left: 0%;
+  width: 120%;
+  height: 100%;
+  pointer-events: none; /* supaya tidak mengganggu klik */
+  display: flex;
+  flex-wrap: wrap; /* biar bisa ke baris berikutnya */
+  align-content: flex-start;
+  overflow: hidden;
+  opacity: 0.1; /* transparansi watermark */
+  transform: rotate(-45deg); /* miring diagonal */
+  gap: 20px; /* jarak antar watermark */
+  padding: 0px;
+  z-index: 0; /* di belakang konten */
+}
+
+.watermark img {
+  width: calc((100% - 4 * 10px) / 5); /* 5 gambar per baris, dikurangi gap antar gambar */
+  height: auto;
+  user-select: none;
+  max-width: 110px; /* batasi max lebar supaya tidak terlalu besar */
+}
+
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translate(-50%, -20px); }
+  20% { opacity: 1; transform: translate(-50%, 0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -20px); }
+}
+
+#pinOverlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9998;
+}
+
+#pinBox {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  width: 250px;
+}
+
+#pinInput {
+  padding: 1px;
+  width: 100%;
+  font-size: 30px;
+  text-align: center;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+#pinSubmit {
+  padding: 10px 15px;
+  background: #007bff;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+
+
+
+
+
+
+/* POPUP BACKGROUND */
+.popup {
+  display: none;
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 50%; /* setengah layar */
+  background: rgba(0,0,0,0.4);
+  z-index: 9999;
+}
+
+/* POPUP CONTENT */
+.popup-content {
+  background: white;
+  height: 100%;
+  padding: 20px;
+  border-radius: 12px 12px 0 0;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+  position: absolute;
+  right: 20px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.popup-content h3 {
+  margin-bottom: 10px;
+}
+
+.popup-content ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.popup-content ul li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+
+.popup-content ul li ul {
+  padding-left: 15px;
+  font-size: 14px;
+  border: none;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+
+/* SUBMENU STYLE */
+.submenu {
+  display: none;
+  padding-left: 15px;
+  font-size: 14px;
+}
+.submenu li {
+  border-bottom: none;
+  padding: 6px 0;
+}
+
+
+
+
+
+
+.banner-slider {
+  position: relative;
+  width: 100%;
+  max-height: 160px;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.banner-container img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: none;
+}
+
+.banner-container img.active {
+  display: block;
+}
+
+/* Tombol Panah */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.4);
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 50%;
+}
+
+.nav-btn.prev {
+  left: 10px;
+}
+
+.nav-btn.next {
+  right: 10px;
+}
+
+.nav-btn:hover {
+  background: rgba(0,0,0,0.6);
+}
+
+
+
+
+/* Tombol Fitur */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 1 baris 4 */
+  gap: 16px;
+  padding: 20px;
+  max-height: 200px; /* cukup utk 2 baris */
+  overflow: hidden;
+}
+
+.feature-item {
+  text-align: center;
+  cursor: pointer;
+}
+
+
+
+/* Popup Fullscreen */
+.popup-fullscreen {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: white;
+  z-index: 1000;
+  overflow-y: auto;
+}
+.popup-header {
+  background: #910505;
+  color: white;
+  padding: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+.popup-header span {
+  cursor: pointer;
+  margin-right: 10px;
+  font-size: 20px;
+}
+.popup-content {
+  padding: 15px;
+}
+.input-box {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: white;
+}
+.section-title {
+  font-weight: bold;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+/* Produk */
+.product-item {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+}
+.product-item:hover {
+  background: #f0f0f0;
+}
+
+/* Popup Setengah Layar */
+.popup-half {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0;
+  width: 100%;
+  height: 50%;
+  background: white;
+  z-index: 2000;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+  padding: 15px;
+}
+.popup-half-header {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.popup-half button {
+  background: #2c313d;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  width: 100%;
+  cursor: pointer;
+}
+
+
+
+
+
+
+
+
+.popup-fullscreen-topup {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: white;
+  z-index: 1000;
+}
+
+.popup-header-topup {
+  background: #910505;
+  color: white;
+  padding: 15px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.input-box-topup {
+  width: 90%;
+  padding: 10px;
+  margin: 10px auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.btn-topup {
+  width: 90%;
+  background: #0141c2;
+  color: white;
+  padding: 10px;
+  margin: 10px auto;
+  border: none;
+  border-radius: 6px;
+  display: block;
+}
+
+.item-topup {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+.item-topup:hover {
+  background: #f5f5f5;
+}
+
+.item-topup.selected {
+  background: #2c2f48;
+  color: white;
+}
+
+
+
+
+  .btn-topup {
+    padding: 10px 20px;
+    background: #2196f3;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .popup {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+  }
+  .popup-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 400px;
+    text-align: left;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.3);
+  }
+  .popup-content h3 {
+    margin-top: 0;
+    text-align: center;
+  }
+  .btn-close, .btn-confirm {
+    margin-top: 15px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .btn-close {
+    background: #ccc;
+  }
+  .btn-confirm {
+    background: #4CAF50;
+    color: white;
+    float: right;
+  }
+
+
+.produk-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  margin-bottom: 14px;
+  border: 1px solid #eee;
+}
+
+/* Efek khusus promo */
+.produk-item.promo {
+  border: 2px solid #ff3b3b;
+  background: linear-gradient(135deg, #fff5f5, #ffffff);
+}
+
+/* Badge promo */
+.badge-promo {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #ff3b3b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 6px 10px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(255,59,59,0.4);
+}
+
+/* Gambar */
+.produk-item img {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+}
+
+/* Info */
+.produk-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.produk-info strong {
+  font-size: 15px;
+  color: #222;
+}
+
+.produk-info small {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Harga */
+.harga {
+  margin-top: 6px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.harga-asli {
+  font-size: 12px;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.harga-promo {
+  font-size: 14px;
+  font-weight: bold;
+  color: #ff3b3b;
+}
+
+
+
+
+
+
+
+
+#namaPenerima {
+  border: none;
+  box-shadow: inset 0 0 0 1px #e2e8f0;
+  color:#a5a5a5;
+  border-radius: 1px;
+}
+
+#namaPenerima::placeholder {
+  text-align: center;
+}
+
+
+
+
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.popup-box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 14px;
+  width: 280px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.popup-box h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: #ff0404;
+}
+
+.popup-box p {
+  font-size: 14px;
+  color: #555;
+}
+
+.popup-box button {
+  margin-top: 14px;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #9d000e;
+  color: #fff;
+  cursor: pointer;
+}
+
+
+.popup-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 10px;
+}
+
+.popup-title-error {
+  color: #dc2626; /* merah */
+  font-weight: 600;
+}
+
+
+.icon-group {
+  align-items: center;
+  gap: 8px;
+}
+
+.info-icon {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: all 0.2s ease;
+}
+
+/* hover */
+.info-icon:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* klik */
+.info-icon:active {
+  transform: scale(0.95);
+}
+
+
+
+
+
+.scan-line {
+  position:absolute;
+  width:100%;
+  height:4px;
+  background:linear-gradient(to right, transparent, #00ffcc, transparent);
+  animation: scanMove 2s linear infinite;
+}
+
+@keyframes scanMove {
+  0% {
+    top:0;
+  }
+  50% {
+    top:calc(100% - 4px);
+  }
+  100% {
+    top:0;
+  }
+}
+
+
+
+.shortcut-item.estatement img {
+  filter: none !important;
+}
+
+
+
+
+/* popup full layar */
+.popup-akun {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0f172a;
+  display: none;
+  z-index: 9999;
+}
+
+/* isi popup */
+.popup-content {
+  padding: 20px;
+  color: white;
+}
+
+/* tombol back */
+.back-btn {
+  font-size: 20px;
+  cursor: pointer;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* info akun */
+.akun-info {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+
+
+/* background popup */
+.popup-akun {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0b1a2f;
+  display: none;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+/* animasi masuk */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* container */
+.popup-content {
+  padding: 20px;
+  color: #a10000;
+  font-family: sans-serif;
+}
+
+/* tombol back */
+.back-btn {
+  font-size: 22px;
+  cursor: pointer;
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+/* judul */
+.popup-content h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* card profil */
+.akun-info {
+  margin-top: 25px;
+  background: rgba(255,255,255,0.05);
+  padding: 15px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+/* isi teks */
+.akun-info p {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+/* background popup */
+/* background utama */
+.popup-akun {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+    height: calc(100% - 75px); /* penting */
+
+  background: #f5f7fb;
+  display: none;
+  z-index: 9999;
+  font-family: sans-serif;
+}
+
+/* header biru */
+.header-akun {
+  background: linear-gradient(135deg, #bc0000, #ac0000);
+  padding: 40px 20px 20px; /* tetap ada */
+  
+  color: white;
+}
+
+/* tombol back */
+/* tombol back khusus akun */
+.back-akun {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 99999;
+  font-size: 22px;
+  color: white;
+  cursor: pointer;
+}
+
+/* foto profil */
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: block;
+  margin: 20px auto 10px;
+  border: 3px solid white;
+}
+
+/* nama */
+.profile-name {
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* card info */
+.akun-card {
+  background: white;
+  margin: -10px 15px 0;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* isi info */
+.akun-card p {
+  margin: 10px 0;
+  font-size: 14px;
+  color: #7d7d7d;
+}
+
+/* label */
+.akun-card b {
+  color: #a20303;
+}
+
+
+
+.menu-akun {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 20px 15px;
+}
+
+/* item menu */
+.menu-akun-item {
+  background: white;
+  border-radius: 15px;
+  padding: 15px 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: all 0.2s ease;
+}
+
+/* hover efek */
+.menu-akun-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+}
+
+/* icon */
+.menu-akun-item img {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 6px;
+}
+
+/* teks */
+.menu-akun-item span {
+  display: block;
+  font-size: 12px;
+  color: #333;
+}
+
+.menu-akun-item:active {
+  transform: scale(0.95);
+}
+
+
+
+/* container grid */
+.menu-ikan {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* item */
+.item-ikan {
+  background: linear-gradient(145deg, #00c6ff, #0072ff);
+  border-radius: 15px;
+  padding: 15px 8px;
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+  transition: all 0.25s ease;
+}
+
+/* efek hover */
+.item-ikan:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+/* icon */
+.item-ikan .icon {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+/* teks */
+.item-ikan span {
+  font-size: 11px;
+  display: block;
+}
+
+/* efek gelembung */
+.item-ikan::before {
+  content: "";
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+  top: -20px;
+  right: -20px;
+}
+
+/* efek gelombang bawah */
+.item-ikan::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 20px;
+  bottom: 0;
+  left: 0;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50% 50% 0 0;
+}
+
+
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* label kiri */
+.label {
+  color: #666;
+}
+
+/* badge status */
+.status {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* status aktif */
+.status.aktif {
+  background: #e6f9f0;
+  color: #00a86b;
+}
+
+
+  </style>
+</head>
+<body>
+
+    
+<!-- HEADER -->
+<div class="header">
+  <div class="topbar">
+    <img src="jakonemobile.png" alt="Logo" class="logo">
+    <img src="more.png" alt="Menu" class="menu-icon" style="filter: brightness(0) invert(1);" onclick="openMenuPopup()">
+  </div>
+</div>
+
+<!-- POPUP MENU -->
+<div id="menuPopup" class="popup">
+  <div class="popup-content">
+    <span class="close-btn" onclick="closeMenuPopup()">✖</span>
+    <h3>Menu & Bantuan</h3>
+    <ul>
+      <li>Data Resmi</li>
+      <li>Deposito</li>
+      <li>e-Commerce</li>
+      <li onclick="toggleSubmenu(this)">Tutorial ▼
+  <ul class="submenu">
+    <li>Cara Deposit</li>
+    <li>Cara Daftar Prioritas</li>
+    <li>Cara Daftar OJK</li>
+    <li>Cara Daftar NPWP</li>
+    <li>Cara Login Gagal</li>
+    <li>Aktivitas</li>
+  </ul>
+</li>
+      <li>Tabungan</li>
+      <li>Layanan Bank</li>
+      <li>Layanan Transaksi</li>
+      <li>Layanan E-wallet</li>
+      <li>Layanan OJK</li>
+      <li>Layanan KPP</li>
+      <li>History Transaksi</li>
+    </ul>
+  </div>
+</div>
+
+<div class="user-info">
+  <img src="cewek.jpeg" alt="User">
+  <div class="user-name-section">
+<div id="ucapanWaktuDino" style="font-size:15px;">Selamat datang!</div>
+
+    <div style="font-weight:bold;">IZUNA WINATTA</div>
+  </div>
+<div style="
+  position: absolute;
+  right: 30px;
+  top: 9%;
+  transform: translateY(-50%);
+  display: inline-block;
+">
+  
+  <img src="bell.png" alt="Notifikasi" 
+    style="filter: brightness(0) invert(1); width: 20px; height: 20px;">
+
+  <span style="
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    background-color: red;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 10px;
+  ">+9</span>
+
+</div>
+</div>
+
+
+<div class="balance-box">
+  <div>
+    <div style="display: flex; align-items: center; gap: 6px;">
+      <span>Saldo Tabungan</span><br><br>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </div> 
+    <div>
+      <span class="saldo-text" data-saldo="Rp705.643.220">Rp705.643.220</span>
+      <img src="buka.png" class="eye-icon" onclick="toggleSaldo(this)">
+      <div>
+        <span class="nomorRek">820****721</span>
+        <img src="copy.png" onclick="salinrek(this)" style="width:14px; vertical-align:middle; margin-left:4px; filter: brightness(0) invert(1); cursor:pointer;" alt="Salin">
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div style="display: flex; align-items: center; gap: 6px;">
+      <span>JakOne Pay</span><br><br>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </div>
+    <div>
+      <span class="saldo-text" data-saldo="Rp29.721.493">Rp29.721.493</span>
+      <img src="buka.png" class="eye-icon" onclick="toggleSaldo(this)">
+      <br>
+      <span id="nomorWA">0852*****949</span>
+      <img src="copy.png" onclick="salinNomor()" style="width:14px; vertical-align:middle; margin-left:4px; filter: brightness(0) invert(1); cursor:pointer;" alt="Salin">
+    </div>
+  </div>
+</div>
+
+
+  <div class="shortcut-box">
+    <div class="shortcut-title">
+      <span>Shortcut</span>
+      <span style="background:#a40000; font-size: 10px; color:white; padding:4px 10px; border-radius:5px;">Instal</span>
+
+    </div>
+    </div>
+    <div class="shortcut-menu">
+  <div class="shortcut-menu">
+
+
+
+  <div class="shortcut-item" id="openTransfer">
+    <img src="transfer.png" alt="Transfer">
+    <span style="font-weight:600">Transfer</span>
+  </div>
+
+  <!-- Modal overlay -->
+  <div class="overlay" id="overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+      <!-- Form Step -->
+      <div id="stepForm">
+        <header>
+          <h3 id="modalTitle">Menu Transfer</h3>
+          <div>
+            <button class="close-btn" id="closeModal">✕</button>
+          </div>
+        </header>
+
+        <div style="flex:1; overflow:auto; padding-bottom:12px">
+          <!-- Nama Bank (picker) -->
+          <div class="form-row">
+            <div class="label-row">
+
+  <label>Nama Bank / E-Wallet</label>
+
+  <div class="icon-group">
+    <img src="star-inside-circle.png" class="info-icon" onclick="showPopup('gagal')" />
+    <img src="star-inside-circle.png" class="info-icon" onclick="showPopup('error')" />
+    <img src="star-inside-circle.png" class="info-icon" onclick="showPopup('maintence')" />
+  </div>
+</div>
+
+            <div class="fake-input" id="bankPicker" tabindex="0">
+              <span id="bankLabel" style="color:#111">Pilih Bank atau E-Wallet</span>
+              <span style="
+  color: var(--muted);
+  font-size: 20px;     
+  line-height: 1;
+  user-select: none; 
+  display: flex;
+  align-items: center;      
+  justify-content: center; 
+  width: 30px; /* ukuran kotak untuk panah */
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  cursor: pointer;
+  box-sizing: border-box;
+">▾</span>
+</div>
+
+
+
+
+<div id="popupOverlay" class="popup-overlay">
+  <div class="popup-box">
+    <img id="popupIcon" src="" class="popup-icon" />
+    <h3 id="popupTitle"></h3>
+    <p id="popupMessage"></p>
+    <button onclick="closePopup()">OK</button>
+  </div>
+</div>
+
+
+
+
+            <!-- picker panel -->
+            <div class="picker" id="pickerPanel">
+              <div style="display:flex;gap:8px;margin-bottom:8px">
+                <button class="btn btn-ghost" id="btnBank">BANK</button>
+                <button class="btn btn-ghost" id="btnEwallet">E-Wallet</button>
+              </div>
+
+              <div class="search">
+                <input type="text" id="searchBank" class="fake-input" placeholder="Cari nama bank / e-wallet..." style="padding:8px 10px">
+              </div>
+              <div class="bank-list" id="bankList">
+                <!-- bank items injected here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Nama Penerima -->
+          <div class="form-row">
+            <label>Nama Penerima</label>
+            <input type="text" id="namaPenerima" placeholder="">
+          </div>
+
+          <!-- Nomor Rekening -->
+          <div class="form-row">
+            <label>Nomor Rekening</label>
+            <input type="text" id="nomorRek" placeholder="">
+          </div>
+
+          <!-- Nominal -->
+          <div class="form-row">
+            <label>Nominal</label>
+            <input type="number" id="nominal" placeholder="">
+          </div>
+
+          <!-- Catatan -->
+          <div class="form-row">
+            <label>Catatan (opsional)</label>
+            <textarea id="catatan" placeholder=""></textarea>
+          </div>
+        </div>
+
+        <div style="padding-top:6px">
+          <button class="btn btn-primary" id="submitTransfer" style="width:100%; background:#a50021;">Lanjutkan Transfer</button>
+        </div>
+      </div>
+
+
+      <!-- Popup PIN -->
+<div id="pinOverlay">
+  <div id="pinBox">
+    <h3>Masukkan PIN</h3>
+    <input type="password" id="pinInput" maxlength="6" placeholder="••••••">
+    <br>
+    <button id="pinSubmit">Transfer</button>
+  </div>
+</div>
+
+      <!-- Receipt Step (initially hidden) -->
+       
+      <div id="stepReceipt" style="display:none">
+        <header style="display:flex;align-items:center;justify-content:space-between">
+          <h3>Bukti Transaksi</h3>
+          <div>
+            <button class="close-btn" id="doneClose">Selesai</button>
+          </div>
+        </header>
+
+        <div style="flex:1; overflow:auto; padding-bottom:12px">
+          <div class="receipt" id="receiptTemplate" style="margin-top:12px">
+                  <!-- WATERMARK -->
+ <div class="watermark">
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+       <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+   <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+  <img src="bankjakarta.svg" alt="Watermark" />
+    <img src="bankjakarta.svg" alt="Watermark" />
+
+
+  
+
+</div>
+
+            <div class="head">
+              <img src="logobankdki.png" alt="Logo Bank" id="r_logo" onerror="this.style.display='none'">
+              <h2 id="r_status">Transaksi Berhasil</h2>
+              <p class="subtitle" id="r_datetime">24 Juli 2025, 23:30:17 WIB</p>
+            </div>
+            <div class="body">
+              <div class="line">
+                <span>Total Transaksi</span>
+                <span id="r_total" style="color:var(--success); font-weight:700">Rp 0</span>
+              </div>
+              <div class="line small">
+                <span>No. Ref</span>
+                <span id="r_ref">-</span>
+              </div>
+
+<div style="padding-top:8px; display:flex; flex-direction: column; gap:6px; align-items: flex-start;">
+  <div class="small">Sumber Dana</div>
+  <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+<div class="initial-circle" id="sumberrrrrrrrr">
+  <img src="bank.png" alt="I" style="width:20px; filter: brightness(0) invert(1); height:20px; object-fit:contain;">
+</div>    
+<div style="font-weight:600;" id="r_sumber">ILHAM KURNIANTO
+
+</div>
+  </div>
+  <div class="small" id="r_sumber_acc">BANK - 7231****192</div>
+</div>
+
+<div style="padding-top:10px; display:flex; flex-direction: column; gap:6px; align-items: flex-start;">
+  <div class="small">Tujuan</div>
+  <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+<div class="initial-circle" id="initialtujuannnnn">
+  <img src="bank.png" alt="I" style="width:20px;filter: brightness(0) invert(1); height:20px; object-fit:contain;">
+</div>
+    <div style="font-weight:600;" id="r_tujuan_nama">IZUNA WINATTA</div>
+  </div>
+  <div class="small" id="r_tujuan_acc">BANK DKI - 820*****721</div>
+</div>
+
+
+
+              <div style="padding-top:10px">
+                <div class="line">
+                  <span>Nominal</span>
+                  <span id="r_nominal">Rp 0</span>
+                </div>
+                <div class="line">
+                  <span>Biaya Admin</span>
+                  <span id="r_fee">Rp 2.500</span>
+                </div>
+                <div class="line">
+                  <span>Catatan</span>
+                  <span id="r_note">-</span>
+                </div>
+              </div>
+
+              <div class="small" style="padding-top:12px;color:#9aa3ad">
+                INFORMASI:<br>
+          Biaya Termasuk PPN (Apabila Dikenakan/Apabila Ada)<br>
+          Gedung Bank DKI Juanda Lt 3 J. Ir. H. Juanda 3 No.7, RW.2, Kb. KIp., Kecamatan Gambir, Kota Jakarta Pusat, Daerah Khusus Ibukota Jakarta
+10120<br>
+          NPWP : 01.000.515.5-073.000
+              </div>
+
+            </div>
+
+            <div style="padding:16px;display:flex;justify-content:space-between;gap:8px" class="no-print">
+              <button onclick="window.print()" class="btn btn-ghost">Cetak</button>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-ghost" id="shareeeBtn">Bagikan</button>
+                <button class="btn btn-primary" id="finishBtn">Selesai</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+
+
+
+<!-- Shortcut E-Statement -->
+<div class="shortcut-item estatement" onclick="openStatement()">
+  <img src="E-Statemet.png" alt="E-Statement" />
+  <span>E-Statement</span>
+</div>
+
+<!-- Modal/Popup Bukti Transaksi -->
+<div id="stepReceipt" style="display:none;">
+    <p id="r_datetime"></p>
+    <p id="r_total"></p>
+    <p id="r_ref"></p>
+    <p id="r_sumber"></p>
+    <p id="r_sumber_acc"></p>
+    <p id="r_tujuan_nama"></p>
+    <p id="r_tujuan_acc"></p>
+    <p id="r_nominal"></p>
+    <p id="r_fee"></p>
+    <p id="r_note"></p>
+</div>
+
+
+
+
+
+
+
+<!-- Tombol Shortcut -->
+<div class="shortcut-item" onclick="openTopUp()">
+  <img src="wallet.png" alt="Top Up" style="width:24px; filter: brightness(0) invert(1);">
+  <span>Top Up</span>
+</div>
+
+<!-- Popup Pilih Metode -->
+<div id="popupTopUp" class="popup-fullscreen-topup"> 
+  <div class="popup-header-topup">
+    <img src="banktransfer.png" alt="Offline" style="height:20px; vertical-align:middle; margin-right:8px;">
+    <span onclick="closeTopUp()" style="cursor:pointer;">←</span> Pilih Metode Top Up
+  </div> 
+
+
+  <select id="metodeTopUp" class="input-box-topup" onchange="loadMetodeTopUp()">
+    
+    <option value="">Pilih Metode</option>
+    <option value="bank">Transfer Bank</option>
+    <option value="ewallet">E-Wallet</option>
+  </select>
+
+  <div id="listMetode"></div>
+<button class="btn-topup" onclick="openPembayaran()">Top Up</button>
+
+<!-- Pop Up -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h3>Informasi Pembayaran</h3>
+    <p><strong>Nama Bank:</strong> BRI</p>
+    <p><strong>Nama Rekening Pembayaran:</strong> BANK DKI INDONESIA</p>
+    <p><strong>No Rekening:</strong> 1234-5678-9012</p>
+
+    <button class="btn-close" onclick="closePembayaran()">Tutup</button>
+    <button class="btn-confirm" onclick="konfirmasiTransfer()">Sudah Transfer</button>
+  </div>
+</div>
+</div>
+
+<!-- Popup Konfirmasi Pembayaran -->
+<div id="popupPembayaran" class="popup-fullscreen-topup">
+  <div class="popup-header-topup">
+    <span onclick="closePembayaran()">←</span> Konfirmasi Pembayaran
+  </div>
+  <div style="text-align:center; padding:20px;">
+    <img id="logoBank" src="" style="width:80px; margin-bottom:10px;">
+    <h3 id="namaBank"></h3>
+    <p id="namaRekening" style="font-weight:bold;"></p>
+    <p id="nomorRekening" style="font-size:20px; font-weight:bold; cursor:pointer;" onclick="copyRekening()">-</p>
+    <p style="color:red;">Selesaikan pembayaran dalam <span id="countdown">01:00:00</span></p>
+  </div>
+</div>
+</div>
+
+
+    </div><br>
+ 
+
+
+
+<div class="features-box">
+<div class="banner-slider">
+    <div class="banner-container">
+        <img src="cs layanan.jpg" alt="Banner 1" class="active">
+        <img src="jakonemobile.png" alt="Banner 2">
+        <img src="cs layanan.jpg" alt="Banner 3">
+    </div>
+
+g</div>
+    <div class="point-box" style="display: flex; border: 1px solid #ccc; border-radius: 10px; padding: 1px; margin: 0px auto; font-size: 15px; overflow: hidden;">
+  <!-- Bagian kiri: Point Anda -->
+  <div style="flex: 2; display: flex; align-items: center; padding: 20px; gap: 5px;">
+    <img src="star-inside-circle.png" alt="Offline" style="width: 20px; border: 2px solid #6f0000; height: 20px;">
+    <div>
+      <b>Point anda</b><br>19.162
+    </div>
+  </div>
+
+  <!-- Garis pemisah -->
+  <div style="width: 0px; background-color:rgb(0, 0, 0)c;"></div>
+
+  <!-- Bagian kanan: Claim reward -->
+      <div style="flex: 1; background: #c60000; color: #fff; display: flex; align-items: center; justify-content: center; padding: 31px;">
+      Claim reward di sini →
+    </div>
+</div><br>
+
+
+
+<div class="features-grid">
+
+  <div class="feature-item" onclick="openPopup()">
+    <img src="pasca.png" alt="Pulsa">
+    <span>Pulsa</span>
+  </div>
+
+  <div class="feature-item">
+    <img src="pasca2.png" alt="Pascabayar">
+    <span>Pascabayar</span>
+  </div>
+
+  <div class="feature-item">
+    <img src="paketdata.png" alt="Paket Data">
+    <span>Paket Data</span>
+  </div>
+
+  <div class="feature-item">
+    <img src="pln.png" alt="PLN">
+    <span>PLN</span>
+  </div>
+
+  <div class="feature-item">
+    <img src="pdam.png" alt="PDAM">
+    <span>PDAM</span>
+  </div>
+
+  <div class="feature-item">
+    <img src="tambahkartu.png" alt="E-Wallet">
+    <span>E-Wallet</span>
+  </div>
+
+  <div class="feature-item">
+    <img src="internet.png" alt="Internet">
+    <span>Internet</span>
+  </div>
+
+  <div class="feature-item">
+    <img src="tv.png" alt="TV">
+    <span>TV</span>
+  </div>
+<br><br><br><br>
+</div>
+
+
+<!-- Popup Fullscreen -->
+<div id="popupPulsa" class="popup-fullscreen">
+  <div class="popup-header">
+<span style="cursor:pointer; position: relative; z-index: 9999;" onclick="goBackk()">←</span> Pulsa
+
+</div>
+
+  <div class="popup-content">
+    <input type="text" id="nomorHP" class="input-box" placeholder="Nomor HP">
+
+    <select id="operatorSelect" class="input-box" onchange="loadProducts()">
+      <option value="">Pilih Operator</option>
+      <option value="telkomsel">Telkomsel</option>
+      <option value="axis">Axis</option>
+      <option value="indosat">Indosat</option>
+      <option value="tri">iM3</option>
+      <option value="smartfren">Smartfren</option>
+    </select>
+
+    <div class="section-title">Produk</div>
+
+<!-- DEFAULT PRODUK -->
+<div id="defaultProduk" class="produk-grid">
+
+
+
+
+<div class="produk-item promo">
+  <div class="badge-promo">PROMO 90%</div>
+
+  <img src="tekomsel.jpg">
+
+  <div class="produk-info">
+    <strong>Telkomsel</strong>
+    <small>Pulsa 200.000</small>
+
+    <div class="harga">
+      <span class="harga-asli">Rp 204.400</span>
+      <span class="harga-promo">Rp 36.200</span>
+    </div>
+  </div>
+</div>
+
+
+
+  <div class="produk-item">
+    <img src="exis.png">
+    <div class="produk-info">
+      <strong>Axis</strong>
+      <small>Pulsa 90.000</small>
+      <span>Rp 91.000</span>
+    </div>
+  </div>
+
+  <div class="produk-item">
+    <img src="exis.png">
+    <div class="produk-info">
+      <strong>Axis</strong>
+      <small>Pulsa 31.000</small>
+      <span>Rp 31.000</span>
+    </div>
+  </div>
+
+  <div class="produk-item">
+    <img src="tekomsel.jpg">
+    <div class="produk-info">
+      <strong>Telkomsel</strong>
+      <small>Pulsa 50.000</small>
+      <span>Rp 51.000</span>
+    </div>
+  </div>
+
+  <div class="produk-item">
+    <img src="indosat.webp">
+    <div class="produk-info">
+      <strong>Indosat</strong>
+      <small>Pulsa 10.000</small>
+      <span>Rp 10.000</span>
+    </div>
+  </div>
+
+  <div class="produk-item">
+    <img src="im3.webp">
+    <div class="produk-info">
+      <strong>IM3</strong>
+      <small>Pulsa 80.000</small>
+      <span>Rp 81.000</span>
+    </div>
+  </div>
+
+  <div class="produk-item">
+    <img src="smart.webp">
+    <div class="produk-info">
+      <strong>Smartfren</strong>
+      <small>Pulsa 75.000</small>
+      <span>Rp 75.000</span>
+    </div>
+  </div>
+
+  <div class="produk-item">
+    <img src="smart.webp">
+    <div class="produk-info">
+      <strong>Smartfren</strong>
+      <small>Pulsa 100.000</small>
+      <span>Rp 100.000</span>
+    </div>
+  </div>
+
+  <div class="produk-item">
+    <img src="tekomsel.jpg">
+    <div class="produk-info">
+      <strong>Telkomsel</strong>
+      <small>Pulsa 150.000</small>
+      <span>Rp 150.000</span>
+    </div>
+  </div>
+
+  <div class="produk-item">
+    <img src="indosat.webp">
+    <div class="produk-info">
+      <strong>Indosat</strong>
+      <small>Pulsa 200.000</small>
+      <span>Rp 180.000</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- PRODUK DINAMIS (KATEGORI) -->
+<div id="productList" class="produk-grid" style="display:none;"></div>
+
+
+
+    <div id="productList"></div>
+  </div>
+</div>
+
+<!-- Popup Setengah Layar -->
+<div id="popupDetail" class="popup-half">
+  <div class="popup-half-header" id="detailTitle"></div>
+  <div id="detailPrice" style="margin-bottom:15px;"></div>
+  <button onclick="closeDetail()">Beli Sekarang</button>
+</div>
+
+
+<div class="navbar">
+  <div class="nav-item active">
+    <img src="app.png" class="gray-icon" alt="Beranda">
+    <span>Beranda</span>
+  </div>
+
+
+
+
+  <div class="nav-item">
+    <img src="order-history.png" class="gray-icon" alt="Mutasi">
+    <span>Mutasi</span>
+  </div>
+
+
+<!-- Popup Mutasi BRImo Style -->
+<div id="popupMutasi" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#f4f4f4; color:#222; z-index:999999; overflow-y:auto; font-family:sans-serif;">
+  
+  <!-- Header judul mutasi -->
+ <div style="
+  background-color: #831a24; 
+  border-radius: 0 0 12px 12px;
+  color: #fff; 
+  padding: 30px 1px 1px 1px; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  border-bottom: 1px solid #ccc;
+">
+    <!-- Tombol Kembali -->
+    <span onclick="tutupMutasi()" style="
+      position: absolute; 
+      left: 20px; 
+      font-size: 20px; 
+      cursor: pointer;
+      filter: brightness(0) saturate(100%) invert(13%) sepia(97%) saturate(0%) hue-rotate(350deg) brightness(0%) contrast(0%);
+    ">
+    </span>
+
+    <!-- Tombol Kembali -->
+    <span onclick="tutupMutasi()" 
+      style="position: absolute; left: 20px; cursor: pointer;">
+  <img src="back_gray.png" alt="Kembali" style="width:22px; height:22px;">
+</span>
+
+
+    <!-- Judul -->
+    <span style="font-size: 20px; color: #ffffff; font-weight: 600; text-align: center;">
+      Mutasi
+    </span>
+
+  </div>
+
+  <!-- Isi Mutasi -->
+   
+<div id="daftarMutasi" 
+     style="padding:40px -2px; font-size:25px; padding-top:10px; margin:0 5px; background:#fff;">    <!-- Item Mutasi -->
+    
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+<div style="
+    background: #f5f5f5; 
+    border-radius: 6px; 
+    padding: 6px 10px; 
+    display: inline-block; 
+    border: 1px solid #ddd;
+">
+  <p id="currentMonth" style="font-size: 12px; margin: 0;">Juni 2026</p>
+</div>  
+<!-- Box untuk ikon filter -->
+
+
+<!-- Ikon Filter -->
+<!-- Ikon Filter -->
+<div id="filterBulan" 
+     style="border:1px solid #ddd; border-radius:8px; padding:5px; display:inline-block; background:#fff; cursor:pointer; position:relative; z-index:500;">
+  <img src="filter.png" alt="Filter" style="height:20px; width:auto;">
+
+  <!-- Dropdown bulan -->
+  <div id="filterDropdownBulan" 
+       style="display:none; position:absolute; top:40px; left:0; background:#fff; 
+              border:1px solid #ccc; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.2); z-index:6000;">
+    <div onclick="pilihBulan('Agustus 2025')" style="padding:8px; cursor:pointer;">Agustus 2025</div>
+    <div onclick="pilihBulan('September 2025')" style="padding:8px; cursor:pointer;">September 2025</div>
+    <div onclick="pilihBulan('Oktober 2025')" style="padding:8px; cursor:pointer;">Oktober 2025</div>
+    <div onclick="pilihBulan('November 2025')" style="padding:8px; cursor:pointer;">November 2025</div>
+    <div onclick="pilihBulan('Desember 2025')" style="padding:8px; cursor:pointer;">Desember 2025</div>
+  </div>
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<div style="
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 9px 10px;
+  margin-bottom: -10px;
+  font-family: 'Roboto', Arial, sans-serif;
+">
+  <!-- BUka  -->
+
+
+
+
+
+
+
+
+
+
+
+
+    <div style="display:flex; justify-content:space-between;  padding:5px 0;">
+  <div>
+
+    
+<div style="display:flex; align-items:center; font-weight:600; font-size:12px;">
+  <img src="sukkses.png" alt="Icon" style="width:14px; height:14px; margin-right:5px;">
+  Uang Masuk
+</div>    <div style="font-size:10px; color:gray;">13 Agustus 2025, 15:10</div>
+    <div style="font-size:12px; color:rgb(73, 67, 67);">Dari <strong> PT.AGENCY TIGOHOST ...</strong></div>
+  </div>
+  
+  <div style="text-align:right;">
+    <div style="font-weight:600; font-size: 12px; color:#2e7d32;">+Rp 7.090.000</div>
+        <div style="font-size:10px; color:gray;">15:10 WIB</div>
+
+    <div style="
+      display:inline-block; 
+      background: #e6f4ea; 
+      color: #2e7d32; 
+      font-size:10px; 
+      font-weight:600; 
+      padding: 1px 8px; 
+      border-radius: 3px;
+      margin-top: 3px;
+      
+    ">
+      Berhasil
+    </div>
+  </div>
+</div>
+
+
+   <div style="display:flex; justify-content:space-between;  padding:5px 0;">
+  <div>
+
+    
+<div style="display:flex; align-items:center; font-weight:600; font-size:12px;">
+  <img src="sukkses.png" alt="Icon" style="width:14px; height:14px; margin-right:5px;">
+  Uang Masuk
+</div>    <div style="font-size:10px; color:gray;">10 Agustus 2025, 05:33</div>
+    <div style="font-size:12px; color:rgb(73, 67, 67);">Dari <strong> PT.AGENCY TIGOHOST ...</strong></div>
+  </div>
+  
+  <div style="text-align:right;">
+    <div style="font-weight:600; font-size: 12px; color:#2e7d32;">+Rp 5.900.000</div>
+        <div style="font-size:10px; color:gray;">05:33 WIB</div>
+
+    <div style="
+      display:inline-block; 
+      background: #e6f4ea; 
+      color: #2e7d32; 
+      font-size:10px; 
+      font-weight:600; 
+      padding: 1px 8px; 
+      border-radius: 3px;
+      margin-top: 3px;
+      
+    ">
+      Berhasil
+    </div>
+  </div>
+</div>
+
+  
+
+   <div style="display:flex; justify-content:space-between; padding:5px 0;">
+  <div>
+
+    
+<div style="display:flex; align-items:center; font-weight:600; font-size:12px;">
+  <img src="sukkses.png" alt="Icon" style="width:14px; height:14px; margin-right:5px;">
+  Uang Masuk
+</div>    <div style="font-size:10px; color:gray;">08 Agustus 2025, 08:12</div>
+    <div style="font-size:12px; color:rgb(73, 67, 67);">Dari <strong> APP TIGO HONGKONG</strong></div>
+  </div>
+  
+  <div style="text-align:right;">
+    <div style="font-weight:600; font-size: 12px; color:#2e7d32;">+Rp 610.000</div>
+        <div style="font-size:10px; color:gray;">08:12 WIB</div>
+
+    <div style="
+      display:inline-block; 
+      background: #e6f4ea; 
+      color: #2e7d32; 
+      font-size:10px; 
+      font-weight:600; 
+      padding: 1px 8px; 
+      border-radius: 3px;
+      margin-top: 3px;
+      
+    ">
+      Berhasil
+    </div>
+  </div>
+</div>
+
+
+
+
+
+   <div style="display:flex; justify-content:space-between;  padding:5px 0;">
+  <div>
+
+    
+      <div style="display:flex; align-items:center; font-weight:600; font-size:12px;">
+        <img src="gagall.png" alt="Icon" style="width:14px; height:14px; margin-right:5px;">
+        Transfer Gagal
+      </div>      <div style="font-size:10px; color:gray;">07 Agustus 2025, 16:25</div>
+    <div style="font-size:12px; color:rgb(73, 67, 67);">Kirim Ke <strong>RINA DWI ADINDA</strong></div>
+  </div>
+  
+  <div style="text-align:right;">
+<div style="font-weight:600; font-size: 12px; color:#ff0000;">-Rp 200.000</div>        
+<div style="font-size:10px; color:gray;">16:25 WIB</div>
+
+      <div style="
+        display:inline-block; 
+        background: #b65252; 
+        color: #ffffff; 
+        font-size:10px; 
+        font-weight:600; 
+        padding: 1px 8px; 
+        border-radius: 3px;
+        margin-top: 3px;
+      ">
+        Gagal
+      </div>
+  </div>
+</div>
+
+
+   <div style="display:flex; justify-content:space-between;  padding:5px 0;">
+  <div>
+
+    
+<div style="display:flex; align-items:center; font-weight:600; font-size:12px;">
+  <img src="sukkses.png" alt="Icon" style="width:14px; height:14px; margin-right:5px;">
+  Uang Masuk
+</div>    <div style="font-size:10px; color:gray;">07 Agustus 2025, 13:45</div>
+    <div style="font-size:12px; color:rgb(73, 67, 67);">Dari <strong> PT.AGENCY TIGOHOST ...</strong></div>
+  </div>
+  
+  <div style="text-align:right;">
+    <div style="font-weight:600; font-size: 12px; color:#2e7d32;">+Rp 6.000.000</div>
+        <div style="font-size:10px; color:gray;">13:45 WIB</div>
+
+    <div style="
+      display:inline-block; 
+      background: #e6f4ea; 
+      color: #2e7d32; 
+      font-size:10px; 
+      font-weight:600; 
+      padding: 1px 8px; 
+      border-radius: 3px;
+      margin-top: 3px;
+      
+    ">
+      Berhasil
+    </div>
+  </div>
+</div>
+
+  
+<div style="display:flex; justify-content:space-between;  padding:5px 0;">
+  <div>
+
+    
+<div style="display:flex; align-items:center; font-weight:600; font-size:12px;">
+  <img src="sukkses.png" alt="Icon" style="width:14px; height:14px; margin-right:5px;">
+  Uang Masuk
+</div>    <div style="font-size:10px; color:gray;">01 Agustus 2025, 02:45</div>
+    <div style="font-size:12px; color:rgb(73, 67, 67);">Dari <strong> PT.AGENCY TIGOHOST ...</strong></div>
+  </div>
+  
+  <div style="text-align:right;">
+    <div style="font-weight:600; font-size: 12px; color:#2e7d32;">+Rp 4.500.000</div>
+        <div style="font-size:10px; color:gray;">02:45 WIB</div>
+
+    <div style="
+      display:inline-block; 
+      background: #e6f4ea; 
+      color: #2e7d32; 
+      font-size:10px; 
+      font-weight:600; 
+      padding: 1px 8px; 
+      border-radius: 3px;
+      margin-top: 3px;
+      
+    ">
+      Berhasil
+    </div>
+  </div>
+</div>
+ </div>
+
+
+
+  </div>
+</div>
+
+
+
+
+
+
+<div class="nav-item qris-btn" onclick="openScanner()">
+    <img src="qrssss-removebg-preview.png" alt="QRIS" 
+style="filter: brightness(0) invert(1); width: 25px; height: 25px;">
+  </div>
+
+  
+  <div class="nav-item">
+    <img src="heart.png" class="gray-icon" alt="Favorit">
+    <span>Favorit</span>
+  </div>
+
+<!-- QR Scanner Overlay -->
+<div id="qrisScanner" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  background:black;
+  z-index:9999;
+  overflow:hidden;
+">
+
+  <!-- Kamera -->
+  <video id="cameraPreview" autoplay playsinline
+  style="
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:1;
+  "></video>
+
+  <!-- Back Button (Kiri Atas) -->
+  <div onclick="closeScanner()" style="
+    position:absolute;
+    top:55px;
+    left:10px;
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    z-index:999;
+    cursor:pointer;
+  ">
+    ← Kembali
+  </div>
+
+  <!-- Logo (Kanan Atas) -->
+  <img src="qr-code.png" style="
+    position:absolute;
+    top:55px;
+    right:10px;
+    width:40px;
+    z-index:999;
+    background: #ffffff;
+    border-radius: 10px;
+  ">
+
+  <!-- Frame Scan -->
+ <!-- Frame Scan -->
+<div style="
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:260px;
+  height:260px;
+  border:3px solid #00ffcc;
+  border-radius:20px;
+  z-index:5;
+  overflow:hidden;
+">
+
+  <!-- Garis Scan -->
+  <div class="scan-line"></div>
+
+</div>
+
+
+  <!-- Tombol Input PNG (Kiri Bawah) -->
+  <label style="
+    position:absolute;
+    bottom:25px;
+    left:20px;
+    background: #6f0000;
+    padding:10px 15px;
+    border-radius:10px;
+    color:white;
+    cursor:pointer;
+    z-index:10;
+  ">
+    Gambar
+    <input type="file" accept="image/png" style="display:none;">
+  </label>
+
+</div>
+
+<!-- 🔹 NAVIGASI AKUN -->
+<!-- MENU AKUN -->
+<div class="nav-item" id="Navakunprofil_nav" onclick="openAkun()" style="cursor:pointer;">
+  <img src="account.png" class="gray-ichon" style="width:30px; display:block; margin:0 auto;">
+  <span style="display:block; text-align:center; font-size:14px;">Akun</span>
+</div>
+
+<!-- POPUP AKUN -->
+<div id="popupAkun" class="popup-akun">
+
+  <!-- HEADER -->
+  <div class="header-akun">
+    <span class="back-akun" onclick="closeAkun()">←</span>Kembali
+
+    <img src="cewek.jpeg" class="profile-avatar">
+    <div class="profile-name">IZUNA WINATTA</div>
+  </div>
+
+  <!-- CARD INFO -->
+  <div class="akun-card">
+    <p><b>Email:</b> izu*****e1@gmail.com</p>
+    <div class="status-row">
+  <span class="label">Status :</span>
+  <span class="status aktif">Aktif</span>
+</div>
+    <p><b>ID Akun:</b> 28***263</p>
+  </div>
+
+
+
+  <div class="menu-akun">
+
+  <div class="menu-akun-item">
+    <img src="pajak.png">
+    <span>Cek Pajak</span>
+  </div>
+
+  <div class="menu-akun-item">
+    <img src="maps.png">
+    <span>Maps</span>
+  </div>
+
+  <div class="menu-akun-item">
+    <img src="asuransi.png">
+    <span>Asuransi</span>
+  </div>
+
+  <div class="menu-akun-item">
+    <img src="jakcard.png">
+    <span>Jakcard</span>
+  </div>
+
+  <div class="menu-akun-item">
+    <img src="jakeri.png">
+    <span>Jakeri</span>
+  </div>
+
+  <div class="menu-akun-item">
+    <img src="pendidikan.png">
+    <span>Pendidikan</span>
+  </div>
+<div class="menu-ikan">
+
+
+
+
+</div>
+
+</div>
+</div>
+
+
+<script>
+  function toggleSaldo(icon) {
+    const saldoSpan = icon.previousElementSibling;
+    const isHidden = saldoSpan.textContent.includes("•");
+
+    if (isHidden) {
+      saldoSpan.textContent = saldoSpan.dataset.saldo;
+      icon.src = "buka.png"; // ganti jadi ikon mata terbuka
+    } else {
+      saldoSpan.textContent = "Rp•••••••";
+      icon.src = "tutup.png"; // ganti jadi ikon mata tertutup
+    }
+  }
+
+
+
+// SALIN NOMOR
+   function salinNomor() {
+    const nomor = document.getElementById("nomorWA").innerText;
+    navigator.clipboard.writeText(nomor).then(function() {
+      alert("Nomor disalin: " + nomor);
+    }, function(err) {
+      alert("Gagal menyalin");
+    });
+  }
+
+    function salinrek(el) {
+    const nomorRek = el.previousElementSibling.innerText;
+    navigator.clipboard.writeText(nomorRek).then(function () {
+      alert("Nomor disalin: " + nomorRek);
+    }, function () {
+      alert("Gagal menyalin");
+    });
+  }
+
+
+
+
+
+
+
+
+  document.querySelector('.nav-item img[alt="Mutasi"]').addEventListener('click', function() {
+    document.getElementById('popupMutasi').style.display = 'block';
+  });
+
+  function tutupMutasi() {
+    document.getElementById('popupMutasi').style.display = 'none';
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+  function openPopup() {
+    document.getElementById('popupTransfer').style.display = 'flex';
+  }
+  function closePopup(id) {
+    document.getElementById(id).style.display = 'none';
+  }
+  function pilihKategori() {
+    document.getElementById('popupKategori').style.display = 'flex';
+  }
+  function tampilkanBank() {
+    closePopup('popupKategori');
+    document.getElementById('popupBank').style.display = 'flex';
+  }
+  function tampilkanEwallet() {
+    closePopup('popupKategori');
+    document.getElementById('popupEwallet').style.display = 'flex';
+  }
+  function setBank(nama) {
+    document.getElementById('namaBank').value = nama;
+    closePopup('popupBank');
+    closePopup('popupEwallet');
+  }
+
+
+  const BANKS = [
+    "BANK BRI","BANK MANDIRI","PERMATA BANK","CIMB Niaga Syariah","BII Syariah","OCBC NISP Syariah","Bank Permata Syariah",
+    "Bank pembangunan daerah","Bank Nagari Syariah","Bank BPD Aceh Syariah","Bank DKI Syariah",
+    "Bank Kalbar Syariah","Bank Kalsel Syariah","Bank NTB Syariah","Bank Riau Kepri Syariah",
+    "Bank Sumsel Babel Syariah","Bank Sumut Syariah","Bank Kaltim Syariah","Bank Arta Niaga Kencana",
+    "Artamedia Bank","Bank Asia Pacific","Bank Asiatic","Bank Bahari","Bank Barclays Indonesia",
+    "Bank Dagang Bali","Bank Dai-Ichi Kangyo Indonesia","Bank Danpac","Bank Dharmala","Bank Duta",
+    "Bank Ekspor Indonesia","Bank Ficorinvest","Bank Global International","Bank Haga","Bank Harapan Sentosa",
+    "Bank Hastin","Bank IBJ Indonesia","Bank IFI","Bank Indonesia Raya","ING Indonesia Bank",
+    "Bank Intan","Jayabank International","Keppel Tat Lee Buana Bank","Lippo Bank","Bank Mashill",
+    "Bank Merincorp","Bank Metropolitan","Bank Modern","Bank Nusa Nasional","Bank OCBC Indonesia",
+    "Bank Paribas-BBD Indonesia","Bank Patriot","Bank Pelita","Bank Pikko","Bank Pos Nusantara",
+    "Bank Prasidha Utama","Prima Express Bank","Bank Putera Multikarsa","Bank Rama","Bank Ratu",
+    "Bank Risjad Salim Internasional","Bank Sakura Swadharma","Bank Societe Generale Indonesia",
+    "Bank Summa","Bank Surya","Bank Tamara","Bank Tata","Bank Tiara","Tokai Lippo Bank",
+    "Bank UFJ Indonesia","Bank UOB Indonesia","Bank Umum Nasional","Bank Umum Servitia","Bank Unibank",
+    "Bank Universal","Bank Windu Kentjana","Bank Sentral Republik Indonesia"
+    // (tambahkan sisanya jika perlu)
+  ];
+
+  const EWALLETS = ["OVO","Dana","ShopeePay","GoPay","LinkAja","Jenius Pay","SeaBank","QRIS-PT.AGENCY TIGOHOST IDN","Other E-Wallet"];
+
+  /* --- elements --- */
+  const overlay = document.getElementById('overlay');
+  const openTransfer = document.getElementById('openTransfer');
+  const closeModal = document.getElementById('closeModal');
+  const btnBank = document.getElementById('btnBank');
+  const btnEwallet = document.getElementById('btnEwallet');
+  const bankList = document.getElementById('bankList');
+  const pickerPanel = document.getElementById('pickerPanel');
+  const bankPicker = document.getElementById('bankPicker');
+  const bankLabel = document.getElementById('bankLabel');
+  const searchBank = document.getElementById('searchBank');
+  const submitTransfer = document.getElementById('submitTransfer');
+
+  const stepForm = document.getElementById('stepForm');
+  const stepReceipt = document.getElementById('stepReceipt');
+
+  /* receipt elements */
+  const r_datetime = document.getElementById('r_datetime');
+  const r_total = document.getElementById('r_total');
+  const r_ref = document.getElementById('r_ref');
+  const r_sumber = document.getElementById('r_sumber');
+  const r_sumber_acc = document.getElementById('r_sumber_acc');
+  const r_tujuan_nama = document.getElementById('r_tujuan_nama');
+  const r_tujuan_acc = document.getElementById('r_tujuan_acc');
+  const r_nominal = document.getElementById('r_nominal');
+  const r_fee = document.getElementById('r_fee');
+  const r_note = document.getElementById('r_note');
+
+  /* inputs */
+  const namaPenerima = document.getElementById('namaPenerima');
+  const nomorRek = document.getElementById('nomorRek');
+  const nominal = document.getElementById('nominal');
+  const catatan = document.getElementById('catatan');
+
+  /* state */
+  let chosenCategory = null; // 'BANK' or 'E-WALLET'
+  let chosenBank = null;
+
+  /* open modal */
+  openTransfer.addEventListener('click', ()=> {
+    overlay.style.display = 'flex';
+    // default to bank list initially hidden
+    pickerPanel.style.display = 'none';
+    stepForm.style.display = 'block';
+    stepReceipt.style.display = 'none';
+    // reset
+    bankLabel.textContent = 'Pilih Bank atau E-Wallet';
+    chosenCategory = null;
+    chosenBank = null;
+    bankList.innerHTML = '';
+  });
+
+  closeModal.addEventListener('click', ()=> overlay.style.display='none');
+
+  // open picker when clicking the fake input
+  bankPicker.addEventListener('click', ()=> {
+    pickerPanel.style.display = pickerPanel.style.display === 'block' ? 'none' : 'block';
+    searchBank.value = '';
+    renderBankList([]);
+  });
+
+  // choose category
+  btnBank.addEventListener('click', ()=> {
+    chosenCategory = 'BANK';
+    renderBankList(BANKS);
+  });
+  btnEwallet.addEventListener('click', ()=> {
+    chosenCategory = 'E-WALLET';
+    renderBankList(EWALLETS);
+  });
+
+  // search
+  searchBank.addEventListener('input', (e)=>{
+    const q = e.target.value.trim().toLowerCase();
+    if(!chosenCategory) return;
+    const source = chosenCategory === 'BANK' ? BANKS : EWALLETS;
+    const filtered = source.filter(x => x.toLowerCase().includes(q));
+    renderBankList(filtered);
+  });
+
+  function renderBankList(list){
+    bankList.innerHTML = '';
+    // if list empty show hint
+    if(list.length === 0){
+      bankList.innerHTML = '<div style="color:var(--muted);padding:8px">Pilih kategori (BANK / E-Wallet)</div>';
+      return;
+    }
+    list.forEach(name=>{
+      const btn = document.createElement('div');
+      btn.className = 'bank-item';
+      btn.innerHTML = `<div style="font-weight:600">${name}</div><div style="font-size:12px;color:var(--muted)">Klik untuk pilih</div>`;
+      btn.addEventListener('click', ()=> {
+        chosenBank = name;
+        bankLabel.textContent = name;
+        pickerPanel.style.display = 'none';
+      });
+      bankList.appendChild(btn);
+    });
+  }
+
+  /* submit (Lanjutkan Transfer) */
+ /* submit (Lanjutkan Transfer) */
+submitTransfer.addEventListener('click', (e) => {
+  const nama = namaPenerima.value.trim();
+  const no = nomorRek.value.trim();
+  const nom = parseFloat(nominal.value);
+
+  if (!chosenBank) { alert('Pilih Bank / E-Wallet terlebih dahulu.'); return; }
+  if (!nama) { alert('Masukkan nama penerima.'); return; }
+  if (!no) { alert('Masukkan nomor rekening / ID e-wallet.'); return; }
+  if (!nom || nom <= 0) { alert('Masukkan nominal yang valid.'); return; }
+
+  // simpan data sementara
+  window.pendingTransfer = { nama, no, nom };
+
+  // tampilkan popup PIN
+  document.getElementById('pinOverlay').style.display = 'flex';
+});
+
+// verifikasi PIN
+document.getElementById('pinSubmit').addEventListener('click', () => {
+  const correctPIN = "123456"; // PIN benar
+  const inputPIN = document.getElementById('pinInput').value.trim();
+
+  if (inputPIN === correctPIN) {
+    showBRImoNotif(true);
+    generateReceipt(); // PIN benar → generate bukti
+  } else {
+    showBRImoNotif(false); // PIN salah
+  }
+
+  // reset popup PIN
+  document.getElementById('pinOverlay').style.display = 'none';
+  document.getElementById('pinInput').value = '';
+});
+
+// fungsi generate bukti transaksi
+function generateReceipt() {
+  const { nama, no, nom } = window.pendingTransfer;
+
+  // generate receipt data
+  const now = new Date();
+  const dtString = now.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'medium' });
+  const ref = 'REF' + Math.floor(100000 + Math.random() * 899999);
+  const fee = 0;
+  const total = nom;
+
+  // fill template
+  r_datetime.textContent = dtString + ' WIB';
+  r_total.textContent = formatRupiah(total);
+  r_ref.textContent = '#' + ref;
+  r_sumber.textContent = 'IZUNA WINATTA';
+  r_sumber_acc.textContent = 'BANK DKI - 3544****625';
+  r_tujuan_nama.textContent = nama;
+  r_tujuan_acc.textContent = chosenBank + ' - ' + maskAccount(no);
+  r_nominal.textContent = formatRupiah(nom);
+  r_fee.textContent = 'Rp 2.500';
+  r_note.textContent = catatan.value.trim() ? catatan.value.trim() : '---';
+
+  // show receipt
+  stepForm.style.display = 'none';
+  stepReceipt.style.display = 'block';
+  document.querySelector('.modal').scrollTop = 0;
+}
+function formatRupiah(angka) {
+  return 'Rp' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+
+
+
+
+function animateSaldo(element, start, end, duration) {
+  const range = end - start;
+  const startTime = performance.now();
+
+  function step(currentTime) {
+    const progress = Math.min((currentTime - startTime) / duration, 1);
+    const value = Math.floor(start + range * progress);
+    element.textContent = formatRupiah(value);
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+function formatRupiah(angka) {
+  return 'Rp' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+function bersihkanRupiah(str) {
+  return parseInt(str.toString().replace(/\./g, '').replace(/[^0-9]/g, ''), 10) || 0;
+}
+
+
+function transfer() {
+  const nominal = parseInt(document.getElementById('nominal').value);
+  if (!nominal || nominal <= 0) return alert("Masukkan nominal yang valid!");
+
+  // Ambil elemen saldo tabungan
+  const saldoEl = document.querySelector('.balance-box .saldo-text');
+let saldoAwal = bersihkanRupiah(String(saldoEl.getAttribute('data-saldo')));
+
+  if (nominal > saldoAwal) return alert("Saldo tidak mencukupi!");
+
+  const saldoAkhir = saldoAwal - nominal;
+
+  // Simpan kembali angka murni
+  saldoEl.setAttribute('data-saldo', saldoAkhir);
+
+  // Pastikan setelah animasi, tampilannya benar
+  setTimeout(() => {
+    saldoEl.textContent = formatRupiah(saldoAkhir);
+  }, 1500);
+
+    // Notifikasi sukses
+  showBRImoNotif(true);
+}
+
+
+
+
+function showBRImoNotif(success) {
+  const notif = document.createElement('div');
+
+  notif.innerHTML = `
+    <div style="
+      background:${success ? '#4CAF50' : '#F44336'};
+      color:white; padding:15px 30px; border-radius:8px;
+      font-size:16px; font-weight:bold;
+      box-shadow:0 2px 6px rgba(0,0,0,0.2);
+      position:relative; 
+      display:flex; flex-direction:column; align-items:center; gap:0px;
+      text-align:center; min-width:250px;
+    ">
+      <!-- Tombol close -->
+      <img src="tututpp.png" 
+           style="width:18px; height:18px; position:absolute; top:8px; right:8px; cursor:pointer;" 
+           onclick="this.parentElement.parentElement.remove()">
+
+      <!-- Jam realtime -->
+      <!-- Baris gambar + teks -->
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img src="${success ? 'donne.png' : 'erorwarning.png'}" 
+             style="width:30px; height:30px; background:white; padding:0px; border-radius:50%;">
+        <span>${success ? 'Transfer Berhasil' : 'Transfer Gagal'}</span>
+      </div>
+    </div>
+  `;
+
+  notif.style.cssText = `
+    position:fixed; top:20px; left:50%; transform:translateX(-50%);
+    z-index:9999;
+  `;
+
+  document.body.appendChild(notif);
+
+  // Fungsi update jam realtime
+  function updateClock() {
+    const now = new Date();
+    const waktu = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+}
+
+
+  // finish / close handlers
+  document.getElementById('finishBtn').addEventListener('click', ()=> overlay.style.display='none');
+  document.getElementById('doneClose').addEventListener('click', ()=> overlay.style.display='none');
+
+  // share button (simple copy to clipboard)
+  document.getElementById('shareBtn').addEventListener('click', ()=>{
+    const txt = `Bukti Transfer\nRef: ${r_ref.textContent}\nTotal: ${r_total.textContent}\nKe: ${r_tujuan_nama.textContent} (${r_tujuan_acc.textContent})\nNomor: ${r_nominal.textContent}`;
+    navigator.clipboard?.writeText(txt).then(()=> alert('Bukti singkat disalin ke clipboard.'))
+  });
+
+  // helpers
+  function formatRupiah(num){
+    return 'Rp ' + Number(num).toLocaleString('id-ID');
+  }
+  function maskAccount(acc){
+    const s = String(acc);
+    if(s.length <= 6) return s;
+    const left = s.slice(0,3);
+    const right = s.slice(-3);
+    return left + '****' + right;
+  }
+
+  // close overlay when clicking outside modal (optional)
+  overlay.addEventListener('click', (e)=>{
+    if(e.target === overlay) overlay.style.display='none';
+  });
+
+  // accessibility: ESC to close
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') overlay.style.display='none' });
+
+
+
+
+function setInitialWithIcon(idCircle, idName) {
+  const nameEl = document.getElementById(idName);
+  const circleEl = document.getElementById(idCircle);
+  if (nameEl && circleEl) {
+    const firstChar = nameEl.textContent.trim().charAt(0).toUpperCase();
+    // Ganti isi div dengan gambar sesuai inisial
+    circleEl.innerHTML = `<img src="icon-${firstChar.toLowerCase()}.png" alt="${firstChar}" style="width:24px; height:24px; object-fit:contain;">`;
+  }
+}
+
+// Contoh panggilan:
+setInitialWithIcon('sumberrrrrrrrr', 'r_sumber');
+setInitialWithIcon('initialtujuannnnn', 'r_tujuan_nama');
+
+
+function openMenuPopup() {
+  document.getElementById("menuPopup").style.display = "block";
+}
+function closeMenuPopup() {
+  document.getElementById("menuPopup").style.display = "none";
+}
+
+
+
+function toggleSubmenu(el) {
+  const submenu = el.querySelector('.submenu');
+  const isOpen = submenu.style.display === 'block';
+  
+  // Tutup semua submenu lain
+  document.querySelectorAll('.submenu').forEach(s => s.style.display = 'none');
+
+  // Buka kalau sebelumnya tertutup
+  if (!isOpen) {
+    submenu.style.display = 'block';
+  }
+}
+
+
+
+
+
+
+
+
+
+let currentBanner = 0;
+const banners = document.querySelectorAll('.banner-container img');
+
+function showBanner(index) {
+  banners.forEach((banner, i) => {
+    banner.classList.toggle('active', i === index);
+  });
+}
+
+function changeBanner(direction) {
+  currentBanner += direction;
+  if (currentBanner < 0) currentBanner = banners.length - 1;
+  if (currentBanner >= banners.length) currentBanner = 0;
+  showBanner(currentBanner);
+}
+
+
+// Auto ganti setiap 5 detik
+setInterval(() => {
+  changeBanner(1);
+}, 5000);
+
+
+
+
+
+
+function openPopup() {
+  document.getElementById("popupPulsa").style.display = "block";
+}
+
+function closePopup() {
+  document.getElementById("popupPulsa").style.display = "none";
+}
+
+
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+
+
+function loadProducts() {
+  const operator = document.getElementById("operatorSelect").value;
+  const productList = document.getElementById("productList");
+  productList.innerHTML = "";
+
+  if (products[operator]) {
+    products[operator].forEach(prod => {
+      const div = document.createElement("div");
+      div.className = "product-item";
+      div.innerHTML = `${prod.name}<br><small>${prod.price}</small>`;
+      div.onclick = () => openDetail(prod.name, prod.price);
+      productList.appendChild(div);
+    });
+  }
+}
+
+function openDetail(name, price) {
+  document.getElementById("detailTitle").innerText = name;
+  document.getElementById("detailPrice").innerText = price;
+  document.getElementById("popupDetail").style.display = "block";
+}
+
+function closeDetail() {
+  document.getElementById("popupDetail").style.display = "none";
+}
+
+
+
+
+
+
+
+
+let bankTerpilih = null;
+let countdownInterval;
+
+function openTopUp() {
+  document.getElementById('popupTopUp').style.display = 'block';
+}
+
+function closeTopUp() {
+  document.getElementById('popupTopUp').style.display = 'none';
+}
+
+function loadMetodeTopUp() {
+  const metode = document.getElementById('metodeTopUp').value;
+  const list = document.getElementById('listMetode');
+  list.innerHTML = '';
+
+  let items = [];
+
+  if (metode === 'bank') {
+    items = [
+      {nama: "BANK BRI", logo: "bank-bri-logo-png_.png",},
+      {nama: "BANK BNI", logo: "bank-bni-logo-png.png",},
+      {nama: "BANK MANDIRI", logo: "bankmandiri.png",},
+      {nama: "PERMATA BANK", logo: "permata-bank-logo-png.png",}
+
+    ];
+  } else if (metode === 'ewallet') {
+    items = [
+      {nama: "OVO", logo: "ovoe.png",},
+      {nama: "Gopay", logo: "gopay-logo.png",},
+      {nama: "Linkaja", logo: "link-aja-logo.png",},
+      {nama: "Dana", logo: "danaaa.png", }
+    ];
+  }
+
+  items.forEach(data => {
+    const div = document.createElement('div');
+    div.className = 'item-topup';
+    div.innerHTML = `<img src="${data.logo}" width="24" height="24"><span>${data.nama}</span>`;
+    div.onclick = () => {
+      bankTerpilih = data;
+      document.querySelectorAll('.item-topup').forEach(el => el.style.background = '');
+      div.style.background = '#e0f7ff';
+      console.log("Dipilih:", bankTerpilih);
+    };
+    list.appendChild(div);
+  });
+}
+
+function openPembayaran() {
+  if (!bankTerpilih) {
+    alert("Pilih bank atau e-wallet dulu!");
+    return;
+  }
+
+  closeTopUp();
+  document.getElementById('popupPembayaran').style.display = 'block';
+
+  document.getElementById('logoBank').src = bankTerpilih.logo;
+  document.getElementById('namaBank').textContent = bankTerpilih.nama;
+  document.getElementById('namaRekening').textContent = bankTerpilih.pemilik;
+  document.getElementById('nomorRekening').textContent = bankTerpilih.norek;
+
+  startCountdown(3600);
+}
+
+function closePembayaran() {
+  document.getElementById('popupPembayaran').style.display = 'none';
+  clearInterval(countdownInterval);
+}
+
+function startCountdown(duration) {
+  clearInterval(countdownInterval);
+  let timer = duration;
+  countdownInterval = setInterval(() => {
+    let hours = String(Math.floor(timer / 3600)).padStart(2, '0');
+    let minutes = String(Math.floor((timer % 3600) / 60)).padStart(2, '0');
+    let seconds = String(timer % 60).padStart(2, '0');
+    document.getElementById('countdown').textContent = `${hours}:${minutes}:${seconds}`;
+    if (--timer < 0) {
+      clearInterval(countdownInterval);
+      document.getElementById('countdown').textContent = "Waktu habis";
+    }
+  }, 1000);
+}
+
+function copyRekening() {
+  navigator.clipboard.writeText(bankTerpilih.norek);
+  alert("Nomor rekening disalin!");
+}
+
+
+
+function openStatement() {
+  if (!window.pendingTransfer) {
+    const saved = localStorage.getItem("lastTransaction");
+    if (saved) {
+      window.pendingTransfer = JSON.parse(saved);
+    }
+  }
+
+  if (!window.pendingTransfer) {
+    alert("Belum ada transaksi yang bisa ditampilkan.");
+    return;
+  }
+
+  generateReceipt();
+}
+
+
+
+
+
+
+
+
+function openPembayaran() {
+  document.getElementById("popup").style.display = "flex";
+}
+
+function closePembayaran() {
+  document.getElementById("popup").style.display = "none";
+}
+
+function konfirmasiTransfer() {
+  closePembayaran();
+  alert("Pembayaran Top Up sedang diperiksa, mohon ditunggu.");
+}
+
+
+
+document.addEventListener("DOMContentLoaded", function() {
+  const filterBulan = document.getElementById("filterBulan");
+  const filterDropdown = document.getElementById("filterDropdownBulan");
+  const currentMonth = document.getElementById("currentMonth");
+
+  // toggle dropdown saat klik icon filter
+  filterBulan.addEventListener("click", function(e) {
+    e.stopPropagation();
+    filterDropdown.style.display = 
+      filterDropdown.style.display === "block" ? "none" : "block";
+  });
+
+  // fungsi pilih bulan
+  window.pilihBulan = function(bulan) {
+    currentMonth.textContent = bulan;
+    filterDropdown.style.display = "none";
+  };
+
+  // klik di luar → tutup dropdown
+  document.addEventListener("click", function(e) {
+    if (!filterBulan.contains(e.target)) {
+      filterDropdown.style.display = "none";
+    }
+  });
+});
+
+
+
+
+
+
+function goBackk() {
+  document.getElementById("popupPulsa").style.display = "none";
+  document.getElementById("popupDetail").style.display = "none";
+}
+
+function loadProducts() {
+  const operator = document.getElementById("operatorSelect").value;
+  const list = document.getElementById("productList");
+
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  if (!operator) return;
+
+  let data = {
+    telkomsel: [
+      { nama: "Telkomsel 10K", harga: "Rp 11.000" },
+      { nama: "Telkomsel 20K", harga: "Rp 21.000" }
+    ],
+    axis: [
+      { nama: "Axis 5K", harga: "Rp 6.000" },
+      { nama: "Axis 15K", harga: "Rp 16.000" }
+    ],
+    indosat: [
+      { nama: "Indosat 10K", harga: "Rp 11.500" }
+    ],
+    tri: [
+      { nama: "Tri 10K", harga: "Rp 10.800" }
+    ],
+    smartfren: [
+      { nama: "Smartfren 10K", harga: "Rp 11.200" }
+    ]
+  };
+
+  if (!data[operator]) return;
+
+  data[operator].forEach(item => {
+    const div = document.createElement("div");
+    div.className = "product-item";
+    div.innerHTML = `
+      <strong>${item.nama}</strong><br>
+      <small>${item.harga}</small>
+    `;
+    div.onclick = () => openDetail(item.nama, item.harga);
+    list.appendChild(div);
+  });
+}
+
+function openDetail(nama, harga) {
+  document.getElementById("detailTitle").innerText = nama;
+  document.getElementById("detailPrice").innerText = harga;
+  document.getElementById("popupDetail").style.display = "block";
+}
+
+
+
+
+
+
+function loadProducts() {
+  // sembunyikan default
+  document.getElementById("defaultProduk").style.display = "none";
+
+  // tampilkan list kategori
+  const list = document.getElementById("productList");
+  list.style.display = "grid";
+
+  // simulasi produk kategori
+  list.innerHTML = `
+    <div class="produk-item">
+      <img src="pasca.png">
+      <span>Pulsa 10.000</span>
+    </div>
+        <div class="produk-item">
+      <img src="pasca.png">
+      <span>Pulsa 50.000</span>
+    </div>
+        <div class="produk-item">
+      <img src="pasca.png">
+      <span>Pulsa 90.000</span>
+    </div>
+        <div class="produk-item">
+      <img src="pasca.png">
+      <span>Pulsa 200.000</span>
+    </div>
+        <div class="produk-item">
+      <img src="pasca.png">
+      <span>Pulsa 55.000</span>
+    </div>
+    <div class="produk-item">
+      <img src="pasca.png">
+      <span>Pulsa 25.000</span>
+    </div>
+    <div class="produk-item">
+      <img src="tekomsel.jpg">
+      <span>Pulsa 20.000</span>
+    </div>
+  `;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+function showPopup(type) {
+  const title = document.getElementById("popupTitle");
+  const message = document.getElementById("popupMessage");
+  const icon = document.getElementById("popupIcon");
+
+  // reset class
+  title.className = "";
+
+if (type === "gagal") {
+  title.innerText = "Transaksi Gagal!";
+  message.innerHTML = "Bank Tidak Ditemukan<br>Periksa Nomor Tujuan Anda";
+  icon.src = "eror.png"; // icon error besar
+  title.classList.add("popup-title-error");
+}
+
+
+if (type === "maintence") {
+  title.innerText = "Sistem Maintenance";
+  message.innerHTML = "Sistem sedang dalam pemeliharaan.<br>Mohon maaf atas ketidaknyamanannya.";
+  icon.src = "eror.png"; // icon maintenance
+  title.classList.add("popup-title-maintence");
+}
+
+
+
+
+  if (type === "error") {
+    title.innerText = "Akun Kamu Terblokir!";
+    message.innerText = "Akunmu terkunci setelah 3 kali percobaan ,Kunjungi Kantor Bank DKI Terdekat untuk membuka rekeningmu kembali.";
+    icon.src = "8728529.png"; // icon error besar
+    title.classList.add("popup-title-error");
+  }
+
+  document.getElementById("popupOverlay").style.display = "flex";
+}
+
+function closePopup() {
+  document.getElementById("popupOverlay").style.display = "none";
+}
+
+
+
+
+
+
+
+
+
+
+function openScanner() {
+  const scanner = document.getElementById("qrisScanner");
+  const video = document.getElementById("cameraPreview");
+
+  scanner.style.display = "block";
+
+  navigator.mediaDevices.getUserMedia({
+    video: { facingMode: "environment" }
+  })
+  .then(function(stream) {
+    video.srcObject = stream;
+    video._stream = stream;
+  })
+  .catch(function(err) {
+    alert("Error kamera: " + err.name);
+  });
+}
+
+function closeScanner() {
+  const scanner = document.getElementById("qrisScanner");
+  const video = document.getElementById("cameraPreview");
+
+  scanner.style.display = "none";
+
+  if (video._stream) {
+    video._stream.getTracks().forEach(track => track.stop());
+    video._stream = null;
+  }
+}
+
+
+
+function goBack() {
+  const popup = document.getElementById("popup");
+  if (popup) {
+    popup.style.display = "none";
+  } else {
+    history.back();
+  }
+}
+
+
+
+
+
+function openAkun() {
+  document.getElementById("popupAkun").style.display = "block";
+}
+
+function closeAkun() {
+  document.getElementById("popupAkun").style.display = "none";
+}
+
+document.querySelector(".akun-info").innerHTML = `
+  <p><b>Nama:</b> ${namaUser}</p>
+  <p><b>Email:</b> ${emailUser}</p>
+`;
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+
+
+<script>
+window.onload = function () {
+  const el = document.getElementById("ucapanWaktuDino");
+
+  const now = new Date();
+  const jam = now.getHours(); // langsung pakai jam lokal
+
+  let ucapan = "";
+
+  if (jam < 11) ucapan = "Selamat pagi ";
+  else if (jam < 15) ucapan = "Selamat siang ";
+  else if (jam < 18) ucapan = "Selamat sore ";
+  else ucapan = "Selamat malam ";
+
+  el.textContent = ucapan;
+};
+</script>
+
+
+</body>
+</html>
