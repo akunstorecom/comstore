@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Notifikasi - JakOne Mobile</title>
+
+  <link rel="icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#910505">
+  <meta name="msapplication-TileImage" content="assets/images/logo-akOne-Mobile.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile">
+  <meta property="og:title" content="Notifikasi - JakOne Mobile">
+  <meta property="og:description" content="Pantau notifikasi transaksi masuk, reward, iklan promo, dan maintenance di JakOne Mobile.">
+  <meta property="og:image" content="assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Notifikasi - JakOne Mobile">
+  <meta name="twitter:description" content="Pantau notifikasi transaksi masuk, reward, iklan promo, dan maintenance di JakOne Mobile.">
+  <meta name="twitter:image" content="assets/images/logo-akOne-Mobile.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+img,
+svg {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+input,
+textarea,
+[contenteditable="true"],
+[data-allow-copy="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+
+    :root {
+      --jk-maroon: #910505;
+      --jk-maroon-dark: #5e0000;
+      --jk-bg: #f4f5f7;
+      --jk-card: #ffffff;
+      --jk-text: #111827;
+      --jk-muted: #6b7280;
+      --jk-border: #e5e7eb;
+      --jk-ok: #15803d;
+      --jk-ok-bg: #dcfce7;
+      --jk-warn: #b45309;
+      --jk-warn-bg: #fef3c7;
+      --jk-promo: #9d174d;
+      --jk-promo-bg: #fce7f3;
+      --jk-info: #1d4ed8;
+      --jk-info-bg: #dbeafe;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+      background: var(--jk-bg);
+      color: var(--jk-text);
+      padding-bottom: 96px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ico {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .notif-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--jk-maroon) 0%, var(--jk-maroon-dark) 100%);
+      color: #fff;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(145, 5, 5, 0.22);
+    }
+
+    .notif-header-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .notif-mark-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .notif-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .notif-summary {
+      background:
+        radial-gradient(circle at 92% 16%, rgba(255, 255, 255, 0.18), transparent 45%),
+        linear-gradient(135deg, #9d0606 0%, #6d0101 62%, #430000 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 15px 16px;
+      box-shadow: 0 10px 24px rgba(109, 1, 1, 0.2);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .notif-summary-label {
+      font-size: 11px;
+      opacity: 0.85;
+      margin-bottom: 3px;
+      font-weight: 500;
+    }
+
+    .notif-summary-val {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .notif-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .filter-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .filter-tab {
+      border: 1px solid var(--jk-border);
+      background: #fff;
+      color: #374151;
+      border-radius: 12px;
+      padding: 8px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .filter-tab.active {
+      background: var(--jk-maroon);
+      border-color: var(--jk-maroon);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(145, 5, 5, 0.18);
+    }
+
+    .notif-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .notif-card {
+      background: var(--jk-card);
+      border: 1px solid var(--jk-border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+      transition: border-color 0.14s ease, transform 0.12s ease;
+    }
+
+    .notif-card:hover { border-color: #d1d5db; }
+    .notif-card:active { transform: scale(0.99); }
+
+    .notif-card.unread {
+      background: #fffafa;
+      border-color: #fecaca;
+    }
+
+    .notif-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--jk-ok-bg);
+      color: var(--jk-ok);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .notif-icon.type-reward { background: #ecfdf5; color: #059669; }
+    .notif-icon.type-transfer { background: var(--jk-ok-bg); color: var(--jk-ok); }
+    .notif-icon.type-iklan { background: var(--jk-promo-bg); color: var(--jk-promo); }
+    .notif-icon.type-maintenance { background: var(--jk-warn-bg); color: var(--jk-warn); }
+    .notif-icon.type-info { background: var(--jk-info-bg); color: var(--jk-info); }
+
+    .notif-body { flex: 1; min-width: 0; }
+
+    .notif-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .notif-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--jk-text);
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .notif-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--jk-maroon);
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .notif-desc {
+      font-size: 11.5px;
+      color: var(--jk-muted);
+      line-height: 1.45;
+      margin-bottom: 6px;
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .notif-banner {
+      width: 100%;
+      max-height: 120px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      border: 1px solid var(--jk-border);
+    }
+
+    .notif-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .notif-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed #eef0f3;
+      font-size: 11.5px;
+    }
+
+    .notif-amount { font-weight: 800; color: var(--jk-ok); }
+    .notif-badge-text { font-weight: 700; color: var(--jk-muted); font-size: 11px; }
+    .notif-time { color: var(--jk-muted); font-weight: 600; font-size: 11px; }
+
+    .empty-card {
+      background: #fff;
+      border: 1px solid var(--jk-border);
+      border-radius: 16px;
+      padding: 32px 18px;
+      text-align: center;
+      color: var(--jk-muted);
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      background: #f3f4f6;
+      color: #6b7280;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes shopeeShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .skel-only { display: none; }
+    body.is-loading .skel-only { display: block; }
+    body.is-loading .real-only { display: none !important; }
+    .shimmer-dark {
+      background: linear-gradient(90deg, rgba(255,255,255,0.14) 25%, rgba(255,255,255,0.34) 37%, rgba(255,255,255,0.14) 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+    .skel-line { height: 15px; border-radius: 999px; }
+    .skel-card {
+      height: 88px;
+      border-radius: 16px;
+      margin-bottom: 9px;
+      background: linear-gradient(90deg, #eceff3 25%, #f7f8fa 37%, #eceff3 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="is-loading">
+  <header class="notif-header">
+    <div class="notif-header-title">Notifikasi</div>
+    <button type="button" class="notif-mark-btn" id="markAllReadBtn">Baca Semua</button>
+  </header>
+
+  <main class="notif-wrap">
+    <section class="notif-summary">
+      <div>
+        <div class="notif-summary-label">Total Notifikasi</div>
+        <div class="skel-only"><div class="skel-line shimmer-dark" style="width:125px;"></div></div>
+        <div class="notif-summary-val real-only" id="incomingCount">0 Notifikasi</div>
+      </div>
+      <span class="notif-pill" id="unreadBadgeText">0 Belum Dibaca</span>
+    </section>
+
+    <div class="filter-tabs" id="filterTabs">
+      <button type="button" class="filter-tab active" data-filter="ALL">Semua</button>
+      <button type="button" class="filter-tab" data-filter="TRANSFER">Transfer</button>
+      <button type="button" class="filter-tab" data-filter="REWARD">Reward</button>
+      <button type="button" class="filter-tab" data-filter="IKLAN_INFO">Iklan & Info</button>
+    </div>
+
+    <section class="skel-only">
+      <div class="skel-card"></div>
+      <div class="skel-card"></div>
+      <div class="skel-card"></div>
+    </section>
+
+    <section class="notif-list real-only" id="notifList"></section>
+  </main>
+
+  <nav class="navbar">
+    <div class="nav-item" onclick="window.location.href='index.html'" style="cursor:pointer;">
+      <img src="assets/images/app.png" class="gray-icon" alt="Beranda">
+      <span>Beranda</span>
+    </div>
+    <div class="nav-item" onclick="window.location.href='mutasi.html'" style="cursor:pointer;">
+      <img src="assets/images/order-history.png" class="gray-icon" alt="Mutasi">
+      <span>Mutasi</span>
+    </div>
+    <div class="nav-item qris-btn" onclick="window.location.href='qris-scan.html'" style="cursor:pointer;">
+      <img src="assets/images/qrssss-removebg-preview.png" alt="QRIS" style="filter: brightness(0) invert(1); width: 25px; height: 25px;">
+    </div>
+    <div class="nav-item" onclick="window.location.href='favorit.html'" style="cursor:pointer;">
+      <img src="assets/images/heart.png" class="gray-icon" alt="Favorit">
+      <span>Favorit</span>
+    </div>
+    <div class="nav-item" onclick="window.location.href='akun.html'" style="cursor:pointer;">
+      <img src="assets/images/account.png" class="gray-icon" alt="Akun">
+      <span>Akun</span>
+    </div>
+  </nav>
+
+  <script src="assets/js/app.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+      authDomain: "jakone2-3427c.firebaseapp.com",
+      databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "jakone2-3427c",
+      storageBucket: "jakone2-3427c.firebasestorage.app",
+      messagingSenderId: "60667149890",
+      appId: "1:60667149890:web:38068cce857f336627f7db"
+    };
+
+    const SVG_INCOMING = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7L7 17"/><path d="M17 17H7V7"/></svg>`;
+    const SVG_REWARD = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>`;
+    const SVG_IKLAN = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>`;
+    const SVG_MAINT = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`;
+    const SVG_INFO = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`;
+    const SVG_EMPTY = `<svg style="width:22px;height:22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`;
+
+    let notifFromAdmin = [];
+    let mutasiIncoming = [];
+    let mergedNotifs = [];
+    let activeFilter = "ALL";
+    let readIds = new Set();
+
+    function hideSkeleton() { document.body.classList.remove("is-loading"); }
+    function formatRp(n) { return "Rp " + Number(n || 0).toLocaleString("id-ID"); }
+
+    function escapeHtml(v) {
+      return String(v ?? "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function formatTime(val) {
+      if (!val) return "-";
+      const d = new Date(val);
+      if (Number.isNaN(d.getTime())) return String(val);
+      return d.toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function detectKind(item) {
+      const raw = String(item.jenis || item.kategori || item.tipe || "").toUpperCase();
+      if (raw.includes("REWARD")) return "REWARD";
+      if (raw.includes("IKLAN") || raw.includes("PROMO")) return "IKLAN";
+      if (raw.includes("MAINT")) return "MAINTENANCE";
+      if (raw.includes("INFO") || raw.includes("SISTEM")) return "INFO";
+      return "TRANSFER";
+    }
+
+    function isIncomingTx(tx) {
+      if (!tx) return false;
+      const tipe = String(tx.tipe || tx.type || "").toLowerCase();
+      const kat = String(tx.kategori || "").toUpperCase();
+      if (tipe === "keluar" || tipe === "out" || tipe === "outgoing" || tipe === "debit") return false;
+      if (kat === "REWARD" && Number(tx.nominal || 0) <= 0) return false;
+      return tipe === "masuk" || tipe === "in" || tipe === "incoming" || tipe === "credit" || kat.includes("MASUK") || kat === "TOPUP" || kat === "REWARD";
+    }
+
+    function loadReadIds(userid) {
+      try {
+        const raw = JSON.parse(localStorage.getItem(`jakone_notif_read_${userid}`) || "[]");
+        readIds = new Set(Array.isArray(raw) ? raw : []);
+      } catch (_) { readIds = new Set(); }
+    }
+
+    function saveReadIds(userid) {
+      try { localStorage.setItem(`jakone_notif_read_${userid}`, JSON.stringify([...readIds])); } catch (_) {}
+    }
+
+    function rebuildMerged() {
+      const map = new Map();
+      mutasiIncoming.forEach((tx) => {
+        const key = tx.ref || tx._id;
+        map.set(key, { ...tx, _source: "MUTASI", kind: detectKind(tx) });
+      });
+      notifFromAdmin.forEach((n) => {
+        const key = n.ref || n._id;
+        const prev = map.get(key) || {};
+        map.set(key, { ...prev, ...n, _source: "NOTIF", kind: detectKind(n) });
+      });
+      mergedNotifs = [...map.values()].sort(
+        (a, b) => new Date(b.createdAt || b.datetime || 0) - new Date(a.createdAt || a.datetime || 0)
+      );
+    }
+
+    function renderNotifs(userid) {
+      const filtered = mergedNotifs.filter((item) => {
+        if (activeFilter === "TRANSFER") return item.kind === "TRANSFER";
+        if (activeFilter === "REWARD") return item.kind === "REWARD";
+        if (activeFilter === "IKLAN_INFO") return item.kind === "IKLAN" || item.kind === "MAINTENANCE" || item.kind === "INFO";
+        return true;
+      });
+
+      const unreadCount = mergedNotifs.filter((x) => !readIds.has(x._id)).length;
+      document.getElementById("incomingCount").textContent = `${mergedNotifs.length} Notifikasi`;
+      document.getElementById("unreadBadgeText").textContent = `${unreadCount} Belum Dibaca`;
+
+      const listEl = document.getElementById("notifList");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-card"><div class="empty-icon">${SVG_EMPTY}</div><div style="font-weight:700;color:#374151;font-size:13px;">Belum ada notifikasi pada kategori ini</div></div>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      filtered.forEach((item) => {
+        const isUnread = !readIds.has(item._id);
+        const kind = item.kind;
+        const meta = item.meta || {};
+        let iconSvg = SVG_INCOMING;
+        let iconClass = "type-transfer";
+        let tagText = "Transfer Masuk";
+        let title = item.judul || `Transfer Masuk dari ${item.namaPengirim || item.bank || "JakOne"}`;
+        let desc = item.pesan || item.catatan || `Ref ${item.ref || "-"}`;
+
+        if (kind === "REWARD") {
+          iconSvg = SVG_REWARD; iconClass = "type-reward"; tagText = "Reward";
+          title = item.judul || "Bonus Saldo Reward Masuk";
+        } else if (kind === "IKLAN") {
+          iconSvg = SVG_IKLAN; iconClass = "type-iklan"; tagText = meta.kodePromo ? `Promo · ${meta.kodePromo}` : "Iklan";
+          title = item.judul || "Promo Spesial JakOne";
+        } else if (kind === "MAINTENANCE") {
+          iconSvg = SVG_MAINT; iconClass = "type-maintenance"; tagText = "Maintenance";
+          title = item.judul || "Pemeliharaan Sistem";
+          if (meta.layanan) desc += ` · ${meta.layanan}`;
+        } else if (kind === "INFO") {
+          iconSvg = SVG_INFO; iconClass = "type-info"; tagText = meta.prioritas === "PENTING" ? "Info Penting" : "Info Sistem";
+          title = item.judul || "Informasi JakOne";
+        }
+
+        const bannerHtml = (kind === "IKLAN" && meta.bannerUrl)
+          ? `<img class="notif-banner" src="${escapeHtml(meta.bannerUrl)}" alt="Banner Promo" onerror="this.style.display='none'">`
+          : "";
+
+        const rightMeta = (kind === "REWARD" || kind === "TRANSFER") && Number(item.nominal || 0) > 0
+          ? `<span class="notif-amount">+${formatRp(item.nominal)}</span>`
+          : `<span class="notif-badge-text">${escapeHtml(tagText)}</span>`;
+
+        const card = document.createElement("div");
+        card.className = "notif-card" + (isUnread ? " unread" : "");
+        card.innerHTML = `
+          <div class="notif-icon ${iconClass}">${iconSvg}</div>
+          <div class="notif-body">
+            <div class="notif-top">
+              <span class="notif-title">${escapeHtml(title)}</span>
+              ${isUnread ? `<span class="notif-dot"></span>` : ""}
+            </div>
+            <span class="notif-tag">${escapeHtml(tagText)}</span>
+            <div class="notif-desc">${escapeHtml(desc)}</div>
+            ${bannerHtml}
+            <div class="notif-meta">
+              ${rightMeta}
+              <span class="notif-time">${escapeHtml(formatTime(item.createdAt || item.datetime))}</span>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener("click", () => {
+          readIds.add(item._id);
+          saveReadIds(userid);
+
+          // Transfer tetap memakai alur lama (bukti-transfer.html)
+          if (kind === "TRANSFER" && item._source === "MUTASI") {
+            localStorage.setItem("lastTransaction", JSON.stringify(item));
+            window.location.href = "bukti-transfer.html";
+            return;
+          }
+
+          // Semua jenis notifikasi selain transfer ke detail-notif.html
+          localStorage.setItem("jakone_active_notif_detail", JSON.stringify({ ...item, userid }));
+          const params = new URLSearchParams({
+            id: item._id || "",
+            ref: item.ref || "",
+            kind
+          });
+          window.location.href = `detail-notif.html?${params.toString()}`;
+        });
+
+        listEl.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll("#filterTabs .filter-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#filterTabs .filter-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeFilter = tab.dataset.filter;
+        renderNotifs(localStorage.getItem("jakone_saved_userid") || "");
+      });
+    });
+
+    const cachedAccount = (() => {
+      try { return JSON.parse(localStorage.getItem("jakone_active_account") || "null"); } catch (_) { return null; }
+    })();
+    const userid = localStorage.getItem("jakone_saved_userid") || cachedAccount?.userid;
+
+    if (!userid) {
+      window.location.replace("Login-dki.html");
+    } else {
+      loadReadIds(userid);
+
+      document.getElementById("markAllReadBtn").addEventListener("click", () => {
+        mergedNotifs.forEach((x) => readIds.add(x._id));
+        saveReadIds(userid);
+        renderNotifs(userid);
+      });
+
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app, firebaseConfig.databaseURL);
+      const fallbackTimer = setTimeout(hideSkeleton, 7000);
+
+      onValue(ref(db, `mutasi/${userid}`), (snap) => {
+        const raw = snap.exists() ? snap.val() : {};
+        mutasiIncoming = Object.entries(raw).map(([key, val]) => ({ _id: key, ...val })).filter(isIncomingTx);
+        rebuildMerged();
+        renderNotifs(userid);
+        clearTimeout(fallbackTimer);
+        hideSkeleton();
+      }, () => { clearTimeout(fallbackTimer); hideSkeleton(); });
+
+      onValue(ref(db, `notifikasi/${userid}`), (snap) => {
+        const raw = snap.exists() ? snap.val() : {};
+        notifFromAdmin = Object.entries(raw).map(([key, val]) => ({ _id: key, ...val }));
+        rebuildMerged();
+        renderNotifs(userid);
+        clearTimeout(fallbackTimer);
+        hideSkeleton();
+      }, () => {});
+    }
+
+
+    (() => {
+  const isEditable = (el) =>
+    el && el.closest('input, textarea, [contenteditable="true"], [data-allow-copy="true"]');
+
+  // Blok klik kanan / long-press menu (kecuali di input/textarea)
+  document.addEventListener('contextmenu', (e) => {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+  }, { capture: true });
+
+  // Blok drag gambar
+  document.addEventListener('dragstart', (e) => {
+    if (e.target && e.target.closest('img, svg')) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+
+  // Blok Ctrl+C / Cmd+C / Ctrl+U / Ctrl+S (kecuali di input/textarea)
+  document.addEventListener('keydown', (e) => {
+    if (isEditable(e.target)) return;
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 's', 'u'].includes(key)) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+})();
+
+  </script>
+</body>
+</html>

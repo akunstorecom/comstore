@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pulsa - JakOne Mobile</title>
+
+  <!-- Ikon Tab Browser, Desktop Shortcut & PWA -->
+  <link rel="icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#b11212">
+  <meta name="msapplication-TileImage" content="assets/images/logo-akOne-Mobile.png">
+
+  <!-- Preview Logo saat Link Disalin / Dikirim ke WhatsApp (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile">
+  <meta property="og:title" content="Pulsa - JakOne Mobile">
+  <meta property="og:description" content="Isi pulsa prabayar semua operator dengan cepat dan aman di JakOne Mobile.">
+  <meta property="og:image" content="assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+
+  <!-- Twitter / Link Card Fallback -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pulsa - JakOne Mobile">
+  <meta name="twitter:description" content="Isi pulsa prabayar semua operator dengan cepat dan aman di JakOne Mobile.">
+  <meta name="twitter:image" content="assets/images/logo-akOne-Mobile.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+img,
+svg {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+input,
+textarea,
+[contenteditable="true"],
+[data-allow-copy="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --jk-maroon: #910505;
+      --jk-maroon-dark: #5e0000;
+      --jk-bg: #f3f4f6;
+      --jk-card: #ffffff;
+      --jk-border: #e5e7eb;
+      --jk-text: #111827;
+      --jk-muted: #6b7280;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Roboto', 'Arial', sans-serif;
+      background: var(--jk-bg);
+      color: var(--jk-text);
+      padding-bottom: 94px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-header {
+      background: #b11212;
+      color: #fff;
+      padding: 15px 16px;
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 14px rgba(145, 5, 5, 0.24);
+    }
+
+    .page-header a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .pulsa-content {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+
+    .saldo-banner {
+      background: linear-gradient(135deg, #9f0606 0%, #6d0101 65%, #460000 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 22px rgba(109, 1, 1, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .saldo-banner small {
+      display: block;
+      font-size: 10.5px;
+      opacity: 0.85;
+      margin-bottom: 2px;
+    }
+
+    .saldo-banner strong {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .provider-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .input-card {
+      background: var(--jk-card);
+      border: 1px solid var(--jk-border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      margin-bottom: 14px;
+    }
+
+    .input-box {
+      width: 100%;
+      border: 1.5px solid var(--jk-border);
+      border-radius: 11px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--jk-text);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .input-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .input-box:focus {
+      border-color: var(--jk-maroon);
+      box-shadow: 0 0 0 3px rgba(145, 5, 5, 0.08);
+    }
+
+    .detect-hint {
+      font-size: 11.5px;
+      color: var(--jk-muted);
+      margin: -4px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .detect-hint.ok {
+      color: #15803d;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--jk-text);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 6px 2px 10px;
+    }
+
+    /* Daftar Produk Pulsa (mandiri tanpa pulsa.css) */
+    .produk-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 13px 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      margin-bottom: 11px;
+      border: 1px solid #eceff3;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .produk-item:active {
+      transform: scale(0.99);
+      border-color: rgba(145, 5, 5, 0.35);
+    }
+
+    .produk-item.promo {
+      border: 1.5px solid #dc2626;
+      background: linear-gradient(135deg, #fff5f5 0%, #ffffff 70%);
+    }
+
+    .badge-promo {
+      position: absolute;
+      top: -8px;
+      right: 12px;
+      background: linear-gradient(135deg, #dc2626, #910505);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(145, 5, 5, 0.25);
+    }
+
+    .produk-item img {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid #e5e7eb;
+      flex-shrink: 0;
+      background: #f9fafb;
+    }
+
+    .produk-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .produk-info strong {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .produk-info small {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .produk-info > span {
+      font-size: 13px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .harga {
+      margin-top: 2px;
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .harga-asli {
+      font-size: 11.5px;
+      color: #9ca3af;
+      text-decoration: line-through;
+    }
+
+    .harga-promo {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #dc2626;
+    }
+
+    .produk-price-right {
+      margin-left: auto;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--jk-maroon);
+      background: #fef2f2;
+      border: 1px solid rgba(145, 5, 5, 0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Full-Screen Confirmation Popup (bersih total) */
+    .popup-fullscreen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      background: #f3f4f6;
+      z-index: 9000;
+      flex-direction: column;
+    }
+
+    .popup-fullscreen.open {
+      display: flex;
+    }
+
+    .pf-topbar {
+      width: 100%;
+      background: linear-gradient(135deg, var(--jk-maroon) 0%, var(--jk-maroon-dark) 100%);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 0 0 auto;
+      box-shadow: 0 4px 14px rgba(145, 5, 5, 0.24);
+    }
+
+    .pf-back-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 0;
+      margin: 0;
+    }
+
+    .pf-back-btn:active {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .pf-title {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pf-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px 14px 20px;
+    }
+
+    .pf-brand-card {
+      background: #fff;
+      border: 1px solid var(--jk-border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .pf-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      object-fit: cover;
+      border: 1px solid #e5e7eb;
+      background: #fef2f2;
+      flex-shrink: 0;
+    }
+
+    .pf-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--jk-maroon);
+      margin-bottom: 2px;
+    }
+
+    .pf-product-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--jk-text);
+      line-height: 1.25;
+    }
+
+    .pf-total-card {
+      background: linear-gradient(135deg, #9f0606 0%, #6d0101 65%, #460000 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 22px rgba(109, 1, 1, 0.22);
+    }
+
+    .pf-total-card small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0.88;
+      margin-bottom: 4px;
+    }
+
+    .pf-total-card strong {
+      display: block;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .pf-detail-card {
+      background: #fff;
+      border: 1px solid var(--jk-border);
+      border-radius: 16px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .pf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed #e5e7eb;
+      font-size: 13px;
+    }
+
+    .pf-row:last-child {
+      border-bottom: 0;
+    }
+
+    .pf-row span {
+      color: var(--jk-muted);
+      font-size: 12.5px;
+    }
+
+    .pf-row strong {
+      color: var(--jk-text);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .pf-note {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      color: #166534;
+      padding: 11px 12px;
+      line-height: 1.4;
+    }
+
+    .pf-footer {
+      background: #fff;
+      border-top: 1px solid var(--jk-border);
+      padding: 12px 16px 20px;
+      flex: 0 0 auto;
+    }
+
+    .pf-actions {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.8fr;
+      gap: 10px;
+    }
+
+    .btn-cancel-sheet {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      background: #fff;
+      color: #374151;
+      border: 1.5px solid var(--jk-border);
+      padding: 13px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-buy-sheet {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      background: linear-gradient(135deg, var(--jk-maroon) 0%, var(--jk-maroon-dark) 100%);
+      color: #fff;
+      border: 0;
+      padding: 13px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 8px 18px rgba(145, 5, 5, 0.24);
+      font-family: inherit;
+    }
+
+    .btn-buy-sheet:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Modal PIN */
+    #pinOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 9998;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #pinOverlay.open {
+      display: flex;
+    }
+
+    #pinBox {
+      background: #fff;
+      width: 100%;
+      max-width: 340px;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+    }
+
+    #pinBox h3 {
+      margin: 0 0 4px;
+      color: var(--jk-maroon);
+      font-size: 17px;
+    }
+
+    #pinBox p {
+      margin: 0 0 14px;
+      font-size: 12px;
+      color: var(--jk-muted);
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pin-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2px solid var(--jk-maroon);
+      background: #fff;
+    }
+
+    .pin-dot.filled {
+      background: var(--jk-maroon);
+    }
+
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .key-btn {
+      height: 46px;
+      border-radius: 10px;
+      border: 1px solid var(--jk-border);
+      background: #f9fafb;
+      color: var(--jk-text);
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pin-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      background: #4caf50;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 100000;
+      transition: transform 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.error { background: #b91c1c; }
+    .toast.success { background: #15803d; }
+  </style>
+</head>
+<body>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div class="page-header">
+  <a href="index.html" aria-label="Kembali"></a>
+  <span>Pulsa &amp; Paket</span>
+</div>
+
+<div class="pulsa-content">
+  <div class="saldo-banner">
+    <div>
+      <small>Saldo Tabungan Sumber</small>
+      <strong id="saldoDisplay">Rp 0</strong>
+    </div>
+    <div class="provider-pill" id="providerBadge">
+      <i class="fa-solid fa-signal" aria-hidden="true"></i>
+      <span id="providerText">Auto Detect</span>
+    </div>
+  </div>
+
+  <div class="input-card">
+    <input type="tel" id="nomorHP" class="input-box" inputmode="numeric" placeholder="Masukkan nomor HP (contoh: 0838...)">
+    <div class="detect-hint" id="detectHint">
+      <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+      <span>Ketik awalan nomor untuk mendeteksi provider otomatis.</span>
+    </div>
+
+    <select id="operatorSelect" class="input-box" onchange="loadProducts()">
+      <option value="">Pilih Operator</option>
+      <option value="telkomsel">Telkomsel</option>
+      <option value="axis">Axis</option>
+      <option value="indosat">Indosat IM3</option>
+      <option value="tri">Tri (3)</option>
+      <option value="smartfren">Smartfren</option>
+    </select>
+  </div>
+
+  <div class="section-title" id="sectionTitle">Produk Populer</div>
+
+  <div id="defaultProduk">
+    <div class="produk-item promo" onclick="openDetail('Telkomsel 200.000', 36200, 'telkomsel', 'assets/images/tekomsel.jpg')">
+      <div class="badge-promo">PROMO 90%</div>
+      <img src="assets/images/tekomsel.jpg" alt="Telkomsel">
+      <div class="produk-info">
+        <strong>Telkomsel</strong>
+        <small>Pulsa 200.000</small>
+        <div class="harga"><span class="harga-asli">Rp 204.400</span><span class="harga-promo">Rp 36.200</span></div>
+      </div>
+      <span class="produk-price-right">Pilih</span>
+    </div>
+    <div class="produk-item" onclick="openDetail('Axis 90.000', 91000, 'axis', 'assets/images/exis.png')">
+      <img src="assets/images/exis.png" alt="Axis">
+      <div class="produk-info"><strong>Axis</strong><small>Pulsa 90.000</small><span>Rp 91.000</span></div>
+      <span class="produk-price-right">Pilih</span>
+    </div>
+    <div class="produk-item" onclick="openDetail('Axis 31.000', 31000, 'axis', 'assets/images/exis.png')">
+      <img src="assets/images/exis.png" alt="Axis">
+      <div class="produk-info"><strong>Axis</strong><small>Pulsa 31.000</small><span>Rp 31.000</span></div>
+      <span class="produk-price-right">Pilih</span>
+    </div>
+    <div class="produk-item" onclick="openDetail('Telkomsel 50.000', 51000, 'telkomsel', 'assets/images/tekomsel.jpg')">
+      <img src="assets/images/tekomsel.jpg" alt="Telkomsel">
+      <div class="produk-info"><strong>Telkomsel</strong><small>Pulsa 50.000</small><span>Rp 51.000</span></div>
+      <span class="produk-price-right">Pilih</span>
+    </div>
+    <div class="produk-item" onclick="openDetail('Indosat 10.000', 10000, 'indosat', 'assets/images/indosat.webp')">
+      <img src="assets/images/indosat.webp" alt="Indosat">
+      <div class="produk-info"><strong>Indosat</strong><small>Pulsa 10.000</small><span>Rp 10.000</span></div>
+      <span class="produk-price-right">Pilih</span>
+    </div>
+    <div class="produk-item" onclick="openDetail('IM3 80.000', 81000, 'indosat', 'assets/images/im3.webp')">
+      <img src="assets/images/im3.webp" alt="IM3">
+      <div class="produk-info"><strong>IM3</strong><small>Pulsa 80.000</small><span>Rp 81.000</span></div>
+      <span class="produk-price-right">Pilih</span>
+    </div>
+    <div class="produk-item" onclick="openDetail('Smartfren 75.000', 75000, 'smartfren', 'assets/images/smart.webp')">
+      <img src="assets/images/smart.webp" alt="Smartfren">
+      <div class="produk-info"><strong>Smartfren</strong><small>Pulsa 75.000</small><span>Rp 75.000</span></div>
+      <span class="produk-price-right">Pilih</span>
+    </div>
+    <div class="produk-item" onclick="openDetail('Smartfren 100.000', 100000, 'smartfren', 'assets/images/smart.webp')">
+      <img src="assets/images/smart.webp" alt="Smartfren">
+      <div class="produk-info"><strong>Smartfren</strong><small>Pulsa 100.000</small><span>Rp 100.000</span></div>
+      <span class="produk-price-right">Pilih</span>
+    </div>
+  </div>
+
+  <div id="productList" style="display:none;"></div>
+</div>
+
+<!-- Full-Screen Konfirmasi Pembelian -->
+<div id="popupDetail" class="popup-fullscreen" role="dialog" aria-modal="true" aria-labelledby="pfHeading">
+  <div class="pf-topbar">
+    <button type="button" class="pf-back-btn" onclick="closeDetail()" aria-label="Kembali">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+    </button>
+    <div class="pf-title" id="pfHeading">Konfirmasi Pembelian</div>
+  </div>
+
+  <div class="pf-body">
+    <div class="pf-brand-card">
+      <img src="assets/images/tekomsel.jpg" alt="Logo Operator" class="pf-logo" id="detailLogo" onerror="this.src='assets/images/bank.png'">
+      <div style="min-width:0;">
+        <div class="pf-kicker">Pulsa &amp; Paket Data</div>
+        <div class="pf-product-name" id="detailTitle">Konfirmasi Pulsa</div>
+      </div>
+    </div>
+
+    <div class="pf-total-card">
+      <small>Total Pembayaran</small>
+      <strong id="detailTotal">Rp 0</strong>
+    </div>
+
+    <div class="pf-detail-card">
+      <div class="pf-row"><span>Nomor Tujuan</span><strong id="detailHp">-</strong></div>
+      <div class="pf-row"><span>Operator</span><strong id="detailOp">-</strong></div>
+      <div class="pf-row"><span>Harga Produk</span><strong id="detailPrice">Rp 0</strong></div>
+      <div class="pf-row"><span>Biaya Admin</span><strong>Rp 0</strong></div>
+      <div class="pf-row"><span>Est. Saldo Setelah</span><strong id="detailSaldoAfter">Rp 0</strong></div>
+    </div>
+
+    <div class="pf-note">
+      
+      <span>Diproses instan dari Tabungan JakOne</span>
+    </div>
+  </div>
+
+  <div class="pf-footer">
+    <div class="pf-actions">
+      <button type="button" class="btn-cancel-sheet" onclick="closeDetail()">Batal</button>
+      <button type="button" class="btn-buy-sheet" id="btnProceedPin">
+        
+        <span>Bayar Sekarang</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal PIN -->
+<div id="pinOverlay">
+  <div id="pinBox">
+    <h3>Verifikasi PIN JakOne</h3>
+    <p>Masukkan 6 digit PIN untuk membeli pulsa</p>
+    <div class="pin-dots" id="pinDots">
+      <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+      <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+    </div>
+    <div class="pin-keypad" id="pinKeypad">
+      <button type="button" class="key-btn" data-key="1">1</button>
+      <button type="button" class="key-btn" data-key="2">2</button>
+      <button type="button" class="key-btn" data-key="3">3</button>
+      <button type="button" class="key-btn" data-key="4">4</button>
+      <button type="button" class="key-btn" data-key="5">5</button>
+      <button type="button" class="key-btn" data-key="6">6</button>
+      <button type="button" class="key-btn" data-key="7">7</button>
+      <button type="button" class="key-btn" data-key="8">8</button>
+      <button type="button" class="key-btn" data-key="9">9</button>
+      <button type="button" class="key-btn" data-key="clear">C</button>
+      <button type="button" class="key-btn" data-key="0">0</button>
+      <button type="button" class="key-btn" data-key="back">⌫</button>
+    </div>
+    <div class="pin-actions">
+      <button type="button" class="btn-cancel-sheet" id="pinCancel">Batal</button>
+      <button type="button" class="btn-buy-sheet" id="pinSubmit">Konfirmasi</button>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-item ">
+    <img src="assets/images/app.png" class="gray-icon" alt="Beranda">
+    <span>Beranda</span>
+  </a>
+  <a href="mutasi.html" class="nav-item ">
+    <img src="assets/images/order-history.png" class="gray-icon" alt="Mutasi">
+    <span>Mutasi</span>
+  </a>
+  <div class="nav-item qris-btn" onclick="openScanner()">
+    <img src="assets/images/qrssss-removebg-preview.png" alt="QRIS" style="filter: brightness(0) invert(1); width: 25px; height: 25px;">
+  </div>
+  <div class="nav-item">
+    <img src="assets/images/heart.png" class="gray-icon" alt="Favorit">
+    <span>Favorit</span>
+  </div>
+  <a href="akun.html" class="nav-item ">
+    <img src="assets/images/account.png" class="gray-icon" alt="Akun">
+    <span>Akun</span>
+  </a>
+</nav>
+
+<!-- QR Scanner Overlay -->
+<div id="qrisScanner" style="display:none;position:fixed;inset:0;background:black;z-index:9999;overflow:hidden;">
+  <video id="cameraPreview" autoplay playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;"></video>
+  <div onclick="closeScanner()" style="position:absolute;top:55px;left:10px;color:white;font-size:15px;font-weight:bold;z-index:999;cursor:pointer;">← Kembali</div>
+  <img src="assets/images/qr-code.png" style="position:absolute;top:55px;right:10px;width:40px;z-index:999;background:#fff;border-radius:10px;">
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:260px;height:260px;border:3px solid #00ffcc;border-radius:20px;z-index:5;overflow:hidden;">
+    <div class="scan-line"></div>
+  </div>
+  <label style="position:absolute;bottom:25px;left:20px;background:#6f0000;padding:10px 15px;border-radius:10px;color:white;cursor:pointer;z-index:10;">
+    Gambar <input type="file" accept="image/png" style="display:none;">
+  </label>
+</div>
+
+<script src="assets/js/app.js"></script>
+<script>
+  const pulsaData = {
+    telkomsel: [
+      { nama: "Telkomsel 5.000", hargaNum: 6500, harga: "Rp 6.500", img: "assets/images/tekomsel.jpg" },
+      { nama: "Telkomsel 10.000", hargaNum: 11500, harga: "Rp 11.500", img: "assets/images/tekomsel.jpg" },
+      { nama: "Telkomsel 20.000", hargaNum: 21500, harga: "Rp 21.500", img: "assets/images/tekomsel.jpg" },
+      { nama: "Telkomsel 50.000", hargaNum: 51000, harga: "Rp 51.000", img: "assets/images/tekomsel.jpg" },
+      { nama: "Telkomsel 100.000", hargaNum: 100500, harga: "Rp 100.500", img: "assets/images/tekomsel.jpg" }
+    ],
+    axis: [
+      { nama: "Axis 5.000", hargaNum: 6000, harga: "Rp 6.000", img: "assets/images/exis.png" },
+      { nama: "Axis 15.000", hargaNum: 16000, harga: "Rp 16.000", img: "assets/images/exis.png" },
+      { nama: "Axis 31.000", hargaNum: 31000, harga: "Rp 31.000", img: "assets/images/exis.png" },
+      { nama: "Axis 90.000", hargaNum: 91000, harga: "Rp 91.000", img: "assets/images/exis.png" }
+    ],
+    indosat: [
+      { nama: "Indosat IM3 10.000", hargaNum: 11000, harga: "Rp 11.000", img: "assets/images/indosat.webp" },
+      { nama: "Indosat IM3 25.000", hargaNum: 25500, harga: "Rp 25.500", img: "assets/images/indosat.webp" },
+      { nama: "Indosat IM3 50.000", hargaNum: 50500, harga: "Rp 50.500", img: "assets/images/indosat.webp" },
+      { nama: "Indosat IM3 80.000", hargaNum: 81000, harga: "Rp 81.000", img: "assets/images/im3.webp" }
+    ],
+    tri: [
+      { nama: "Tri (3) 5.000", hargaNum: 6000, harga: "Rp 6.000", img: "assets/images/im3.webp" },
+      { nama: "Tri (3) 10.000", hargaNum: 10800, harga: "Rp 10.800", img: "assets/images/im3.webp" },
+      { nama: "Tri (3) 25.000", hargaNum: 25500, harga: "Rp 25.500", img: "assets/images/im3.webp" },
+      { nama: "Tri (3) 50.000", hargaNum: 50000, harga: "Rp 50.000", img: "assets/images/im3.webp" }
+    ],
+    smartfren: [
+      { nama: "Smartfren 10.000", hargaNum: 11000, harga: "Rp 11.000", img: "assets/images/smart.webp" },
+      { nama: "Smartfren 25.000", hargaNum: 25500, harga: "Rp 25.500", img: "assets/images/smart.webp" },
+      { nama: "Smartfren 75.000", hargaNum: 75000, harga: "Rp 75.000", img: "assets/images/smart.webp" },
+      { nama: "Smartfren 100.000", hargaNum: 100000, harga: "Rp 100.000", img: "assets/images/smart.webp" }
+    ]
+  };
+
+  const PREFIX_RULES = [
+    { prefixes: ["0831", "0832", "0833", "0838"], op: "axis", label: "Axis" },
+    { prefixes: ["0895", "0896", "0897", "0898", "0899"], op: "tri", label: "Tri (3)" },
+    { prefixes: ["0881", "0882", "0883", "0884", "0885", "0886", "0887", "0888", "0889"], op: "smartfren", label: "Smartfren" },
+    { prefixes: ["0814", "0815", "0816", "0855", "0856", "0857", "0858"], op: "indosat", label: "Indosat IM3" },
+    { prefixes: ["0811", "0812", "0813", "0821", "0822", "0823", "0851", "0852", "0853"], op: "telkomsel", label: "Telkomsel" }
+  ];
+
+  let selectedProduk = null;
+
+  function formatRp(n) {
+    return "Rp " + Number(n || 0).toLocaleString("id-ID");
+  }
+
+  function normalizePhone(raw) {
+    let d = String(raw || "").replace(/\D/g, "");
+    if (d.startsWith("62")) d = "0" + d.slice(2);
+    return d;
+  }
+
+  function detectProvider(phone) {
+    const clean = normalizePhone(phone);
+    if (clean.length < 4) return null;
+    const p4 = clean.slice(0, 4);
+    return PREFIX_RULES.find((r) => r.prefixes.includes(p4)) || null;
+  }
+
+  function loadProducts() {
+    const op = document.getElementById("operatorSelect").value;
+    const defaultProduk = document.getElementById("defaultProduk");
+    const list = document.getElementById("productList");
+    const title = document.getElementById("sectionTitle");
+
+    if (!op) {
+      defaultProduk.style.display = "block";
+      list.style.display = "none";
+      list.innerHTML = "";
+      title.textContent = "Produk Populer";
+      return;
+    }
+
+    defaultProduk.style.display = "none";
+    list.style.display = "block";
+    list.innerHTML = "";
+    title.textContent = "Produk " + op.toUpperCase();
+
+    (pulsaData[op] || []).forEach((item) => {
+      const div = document.createElement("div");
+      div.className = "produk-item";
+      div.innerHTML = `
+        <img src="${item.img}" alt="${item.nama}">
+        <div class="produk-info"><strong>${item.nama}</strong><span>${item.harga}</span></div>
+        <span class="produk-price-right">Pilih</span>
+      `;
+      div.onclick = () => openDetail(item.nama, item.hargaNum, op, item.img);
+      list.appendChild(div);
+    });
+  }
+
+  function openDetail(nama, hargaNum, op, img) {
+    const hp = normalizePhone(document.getElementById("nomorHP").value);
+    if (hp.length < 10) {
+      window.showPulsaToast?.("Masukkan nomor HP aktif minimal 10 digit.", "error");
+      document.getElementById("nomorHP").focus();
+      return;
+    }
+    const detectedOp = op || document.getElementById("operatorSelect").value || "pulsa";
+    const harga = Number(hargaNum || 0);
+    selectedProduk = { nama, hargaNum: harga, operator: detectedOp, img, hp };
+
+    const saldoRaw = document.getElementById("saldoDisplay")?.textContent || "0";
+    const saldoNum = Number(saldoRaw.replace(/[^\d]/g, "")) || 0;
+    const estAfter = Math.max(0, saldoNum - harga);
+
+    document.getElementById("detailLogo").src = img || "assets/images/bank.png";
+    document.getElementById("detailTitle").textContent = nama;
+    document.getElementById("detailHp").textContent = hp;
+    document.getElementById("detailOp").textContent = detectedOp.toUpperCase();
+    document.getElementById("detailPrice").textContent = formatRp(harga);
+    document.getElementById("detailTotal").textContent = formatRp(harga);
+    document.getElementById("detailSaldoAfter").textContent = formatRp(estAfter);
+    document.body.style.overflow = "hidden";
+    document.getElementById("popupDetail").classList.add("open");
+  }
+
+  function closeDetail() {
+    document.getElementById("popupDetail").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  document.getElementById("nomorHP").addEventListener("input", (e) => {
+    const clean = normalizePhone(e.target.value);
+    const select = document.getElementById("operatorSelect");
+    const hint = document.getElementById("detectHint");
+    const badgeText = document.getElementById("providerText");
+
+    const found = detectProvider(clean);
+    if (found) {
+      if (select.value !== found.op) {
+        select.value = found.op;
+        loadProducts();
+      }
+      badgeText.textContent = found.label;
+      hint.className = "detect-hint ok";
+      hint.innerHTML = `<i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Provider terdeteksi: <strong>${found.label}</strong> (${clean.slice(0, 4)})</span>`;
+    } else {
+      badgeText.textContent = "Auto Detect";
+      hint.className = "detect-hint";
+      hint.innerHTML = `<i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Ketik awalan nomor untuk mendeteksi provider otomatis.</span>`;
+    }
+  });
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+  import { getDatabase, ref, onValue, runTransaction, push, set } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+    authDomain: "jakone2-3427c.firebaseapp.com",
+    databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "jakone2-3427c",
+    storageBucket: "jakone2-3427c.firebasestorage.app",
+    messagingSenderId: "60667149890",
+    appId: "1:60667149890:web:38068cce857f336627f7db"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app, firebaseConfig.databaseURL);
+
+  const toast = document.getElementById("toast");
+  const pinOverlay = document.getElementById("pinOverlay");
+  const pinSubmit = document.getElementById("pinSubmit");
+
+  let currentAccount = null;
+  let pinValue = "";
+
+  window.showPulsaToast = function (msg, type = "") {
+    toast.textContent = msg;
+    toast.className = "toast show " + type;
+    clearTimeout(window.showPulsaToast._t);
+    window.showPulsaToast._t = setTimeout(() => { toast.className = "toast"; }, 2600);
+  };
+
+  function formatRp(n) {
+    return "Rp " + Number(n || 0).toLocaleString("id-ID");
+  }
+
+  async function sha256(text) {
+    const buf = new TextEncoder().encode(String(text));
+    const hash = await crypto.subtle.digest("SHA-256", buf);
+    return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function renderPinDots() {
+    document.querySelectorAll("#pinDots .pin-dot").forEach((d, i) => d.classList.toggle("filled", i < pinValue.length));
+  }
+
+  let cachedAccount = null;
+  try { cachedAccount = JSON.parse(localStorage.getItem("jakone_active_account") || "null"); } catch (_) {}
+  if (cachedAccount) {
+    currentAccount = cachedAccount;
+    document.getElementById("saldoDisplay").textContent = formatRp(cachedAccount.saldoTabungan);
+  }
+
+  const userid = localStorage.getItem("jakone_saved_userid") || cachedAccount?.userid;
+  if (!userid) {
+    window.location.replace("Login-dki.html");
+  } else {
+    onValue(ref(db, `rekening/${userid}`), (snap) => {
+      if (!snap.exists()) return;
+      currentAccount = { userid, ...snap.val() };
+      localStorage.setItem("jakone_active_account", JSON.stringify(currentAccount));
+      document.getElementById("saldoDisplay").textContent = formatRp(currentAccount.saldoTabungan);
+    });
+  }
+
+  document.getElementById("btnProceedPin").addEventListener("click", () => {
+    if (!selectedProduk) return;
+    const saldo = Number(currentAccount?.saldoTabungan ?? 0);
+    if (saldo < selectedProduk.hargaNum) {
+      return window.showPulsaToast("Saldo tabungan tidak mencukupi.", "error");
+    }
+    closeDetail();
+    pinValue = "";
+    renderPinDots();
+    pinOverlay.classList.add("open");
+  });
+
+  document.getElementById("pinKeypad").addEventListener("click", (e) => {
+    const btn = e.target.closest(".key-btn");
+    if (!btn) return;
+    const k = btn.dataset.key;
+    if (k === "clear") pinValue = "";
+    else if (k === "back") pinValue = pinValue.slice(0, -1);
+    else if (pinValue.length < 6) pinValue += k;
+    renderPinDots();
+  });
+
+  document.getElementById("pinCancel").addEventListener("click", () => {
+    pinValue = "";
+    renderPinDots();
+    pinOverlay.classList.remove("open");
+  });
+
+  pinSubmit.addEventListener("click", async () => {
+    if (pinValue.length !== 6) return window.showPulsaToast("PIN harus 6 digit.", "error");
+    if (!userid || !selectedProduk) return;
+
+    pinSubmit.disabled = true;
+    pinSubmit.textContent = "Memproses...";
+
+    try {
+      const storedPinHash = String(currentAccount?.pinHash ?? "").trim().toLowerCase();
+      const inputPinHash = (await sha256(pinValue)).toLowerCase();
+      const isValid = Boolean(storedPinHash) && (inputPinHash === storedPinHash || pinValue === storedPinHash);
+
+      if (!isValid) {
+        window.showPulsaToast("PIN salah!", "error");
+        pinValue = "";
+        renderPinDots();
+        return;
+      }
+
+      let saldoSetelah = 0;
+      const txResult = await runTransaction(ref(db, `rekening/${userid}/saldoTabungan`), (cur) => {
+        const s = Number(cur ?? 0);
+        if (s < selectedProduk.hargaNum) return;
+        saldoSetelah = s - selectedProduk.hargaNum;
+        return saldoSetelah;
+      });
+
+      if (!txResult.committed) {
+        window.showPulsaToast("Saldo tabungan tidak mencukupi.", "error");
+        return;
+      }
+
+      const now = new Date();
+      const refCode = "PLS" + Date.now().toString().slice(-8);
+      const pengirimNama = currentAccount?.namaLengkap || currentAccount?.nama || currentAccount?.email || "Nasabah";
+      const pengirimRek = currentAccount?.noRekening || "-";
+
+      const receipt = {
+        ref: refCode,
+        userid,
+        tipe: "keluar",
+        pengirimNama,
+        pengirimRek,
+        bank: "Pulsa " + selectedProduk.operator.toUpperCase(),
+        kategori: "PULSA",
+        namaPenerima: selectedProduk.nama,
+        nomorRek: selectedProduk.hp,
+        nominal: selectedProduk.hargaNum,
+        adminFee: 0,
+        totalPotong: selectedProduk.hargaNum,
+        saldoSetelah,
+        catatan: `Pembelian ${selectedProduk.nama} ke ${selectedProduk.hp}`,
+        status: "BERHASIL",
+        datetime: now.toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "medium" }) + " WIB",
+        createdAt: now.toISOString()
+      };
+
+      await set(push(ref(db, `mutasi/${userid}`)), receipt);
+      localStorage.setItem("lastTransaction", JSON.stringify(receipt));
+      localStorage.setItem("jakone_active_account", JSON.stringify({ ...currentAccount, saldoTabungan: saldoSetelah }));
+
+      pinOverlay.classList.remove("open");
+      window.showPulsaToast("Pembelian pulsa berhasil!", "success");
+      setTimeout(() => { window.location.href = "bukti-transfer.html"; }, 650);
+    } catch (err) {
+      console.error(err);
+      window.showPulsaToast("Gagal memproses pembelian pulsa.", "error");
+    } finally {
+      pinSubmit.disabled = false;
+      pinSubmit.textContent = "Konfirmasi";
+    }
+  });
+
+
+
+  (() => {
+  const isEditable = (el) =>
+    el && el.closest('input, textarea, [contenteditable="true"], [data-allow-copy="true"]');
+
+  // Blok klik kanan / long-press menu (kecuali di input/textarea)
+  document.addEventListener('contextmenu', (e) => {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+  }, { capture: true });
+
+  // Blok drag gambar
+  document.addEventListener('dragstart', (e) => {
+    if (e.target && e.target.closest('img, svg')) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+
+  // Blok Ctrl+C / Cmd+C / Ctrl+U / Ctrl+S (kecuali di input/textarea)
+  document.addEventListener('keydown', (e) => {
+    if (isEditable(e.target)) return;
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 's', 'u'].includes(key)) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+})();
+
+</script>
+</body>
+</html>

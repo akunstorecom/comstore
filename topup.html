@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Top Up - JakOne Mobile</title>
+
+  <!-- Ikon Tab Browser, Desktop Shortcut & PWA -->
+  <link rel="icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#b11212">
+  <meta name="msapplication-TileImage" content="assets/images/logo-akOne-Mobile.png">
+
+  <!-- Preview Logo saat Link Disalin / Dikirim ke WhatsApp (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile">
+  <meta property="og:title" content="Top Up - JakOne Mobile">
+  <meta property="og:description" content="Top up saldo JakOne Pay dan e-wallet favorit secara instan di JakOne Mobile.">
+  <meta property="og:image" content="assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+
+  <!-- Twitter / Link Card Fallback -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Top Up - JakOne Mobile">
+  <meta name="twitter:description" content="Top up saldo JakOne Pay dan e-wallet favorit secara instan di JakOne Mobile.">
+  <meta name="twitter:image" content="assets/images/logo-akOne-Mobile.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+img,
+svg {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+input,
+textarea,
+[contenteditable="true"],
+[data-allow-copy="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+
+
+    :root {
+      --jk-maroon: #910505;
+      --jk-maroon-dark: #5e0000;
+      --jk-bg: #f3f4f6;
+      --jk-card: #ffffff;
+      --jk-text: #111827;
+      --jk-muted: #6b7280;
+      --jk-border: #e5e7eb;
+      --jk-ok: #15803d;
+      --jk-fail: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Roboto', 'Arial', sans-serif;
+      background: var(--jk-bg);
+      color: var(--jk-text);
+      padding-bottom: 96px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topup-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #b11212;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(145, 5, 5, 0.24);
+    }
+
+    .topup-header a {
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .topup-header-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .topup-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+
+    /* Saldo Hero Card */
+    .saldo-hero {
+      background:
+        radial-gradient(circle at 90% 18%, rgba(255, 255, 255, 0.16), transparent 45%),
+        linear-gradient(135deg, #9d0606 0%, #6d0101 62%, #430000 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 26px rgba(109, 1, 1, 0.24);
+      margin-bottom: 12px;
+    }
+
+    .saldo-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      opacity: 0.9;
+      margin-bottom: 12px;
+    }
+
+    .saldo-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 10.5px;
+    }
+
+    .saldo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .saldo-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 13px;
+      padding: 11px 12px;
+    }
+
+    .saldo-box-label {
+      font-size: 10.5px;
+      opacity: 0.85;
+      margin-bottom: 4px;
+    }
+
+    .saldo-box-val {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--jk-card);
+      border: 1px solid var(--jk-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--jk-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Tujuan Top Up (JakOne Pay / Tabungan / E-Wallet) */
+    .target-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .target-btn {
+      border: 1.5px solid var(--jk-border);
+      background: #fff;
+      border-radius: 13px;
+      padding: 11px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--jk-text);
+      transition: all 0.15s ease;
+    }
+
+    .target-btn i {
+      font-size: 16px;
+      color: var(--jk-maroon);
+    }
+
+    .target-btn span {
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .target-btn.active {
+      border-color: var(--jk-maroon);
+      background: #fef2f2;
+      box-shadow: 0 0 0 3px rgba(145, 5, 5, 0.08);
+    }
+
+    /* Sumber Dana */
+    .source-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .source-btn {
+      border: 1.5px solid var(--jk-border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .source-btn.active {
+      border-color: var(--jk-maroon);
+      background: #fef2f2;
+    }
+
+    .source-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--jk-text);
+    }
+
+    .source-sub {
+      font-size: 10.5px;
+      color: var(--jk-muted);
+      margin-top: 2px;
+    }
+
+    /* Input */
+    .field-group {
+      margin-bottom: 10px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .input-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--jk-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #fff;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--jk-maroon);
+      box-shadow: 0 0 0 3px rgba(145, 5, 5, 0.08);
+    }
+
+    .input-prefix {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--jk-maroon);
+    }
+
+    .input-box input {
+      width: 100%;
+      border: 0;
+      outline: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--jk-text);
+      background: transparent;
+    }
+
+    /* Nominal Chips */
+    .nominal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .nom-chip {
+      border: 1px solid var(--jk-border);
+      background: #f9fafb;
+      color: #1f2937;
+      border-radius: 11px;
+      padding: 9px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nom-chip.active {
+      background: var(--jk-maroon);
+      border-color: var(--jk-maroon);
+      color: #fff;
+    }
+
+    /* Ringkasan Biaya */
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 5px 0;
+      color: #4b5563;
+    }
+
+    .summary-row strong {
+      color: var(--jk-text);
+    }
+
+    .summary-row.total {
+      border-top: 1px dashed var(--jk-border);
+      margin-top: 6px;
+      padding-top: 9px;
+      font-size: 13.5px;
+    }
+
+    .summary-row.total strong {
+      color: var(--jk-maroon);
+      font-size: 14.5px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, var(--jk-maroon) 0%, var(--jk-maroon-dark) 100%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(145, 5, 5, 0.25);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .msg-error {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--jk-fail);
+      display: none;
+    }
+
+    /* Modal PIN */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 9998;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border-radius: 22px 22px 0 0;
+      padding: 18px 18px 26px;
+      box-shadow: 0 -12px 36px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      border: 0;
+      background: #f3f4f6;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .pin-input {
+      width: 100%;
+      border: 1.5px solid var(--jk-border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .pin-input:focus {
+      outline: none;
+      border-color: var(--jk-maroon);
+    }
+
+    /* Skeleton / Fake Card Loading Shimmer ala Shopee */
+    @keyframes shopeeShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .skel-only { display: none; }
+    body.is-loading .skel-only { display: block; }
+    body.is-loading .real-only { display: none !important; }
+
+    .shimmer {
+      background: linear-gradient(90deg, #eceff3 25%, #f7f8fa 37%, #eceff3 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+
+    .shimmer-dark {
+      background: linear-gradient(90deg, rgba(255,255,255,0.14) 25%, rgba(255,255,255,0.34) 37%, rgba(255,255,255,0.14) 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+
+    .skel-saldo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .skel-saldo-box {
+      height: 58px;
+      border-radius: 13px;
+    }
+
+    .skel-line {
+      height: 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .skel-line.lg { height: 42px; border-radius: 12px; }
+    .skel-line.w-45 { width: 45%; }
+    .skel-line.w-75 { width: 75%; }
+  </style>
+</head>
+<body class="is-loading">
+  <header class="topup-header">
+    <a href="index.html">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      <span>Kembali</span>
+    </a>
+    <div class="topup-header-title">Top Up Saldo</div>
+    <span style="width:64px;"></span>
+  </header>
+
+  <main class="topup-wrap">
+    <!-- Saldo Realtime -->
+    <section class="saldo-hero">
+      <div class="saldo-hero-top">
+        <span id="topupAccountName">Nasabah JakOne</span>
+        <span class="saldo-pill" id="topupRekBadge">Rekening -</span>
+      </div>
+
+      <div class="skel-only">
+        <div class="skel-saldo-grid">
+          <div class="skel-saldo-box shimmer-dark"></div>
+          <div class="skel-saldo-box shimmer-dark"></div>
+        </div>
+      </div>
+
+      <div class="saldo-grid real-only">
+        <div class="saldo-box">
+          <div class="saldo-box-label">Saldo Tabungan</div>
+          <div class="saldo-box-val" id="saldoTabunganVal">Rp 0</div>
+        </div>
+        <div class="saldo-box">
+          <div class="saldo-box-label">JakOne Pay</div>
+          <div class="saldo-box-val" id="jakOnePayVal">Rp 0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tujuan Top Up -->
+    <section class="card">
+      <div class="card-title">
+        <span>Pilih Tujuan Top Up</span>
+        <span style="color:var(--jk-maroon);font-weight:700;">Instan</span>
+      </div>
+
+      <div class="skel-only">
+        <div class="skel-line lg shimmer"></div>
+      </div>
+
+      <div class="target-grid real-only" id="targetGrid">
+        <button type="button" class="target-btn active" data-target="JAKONE_PAY">
+          <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+          <span>JakOne Pay</span>
+        </button>
+        <button type="button" class="target-btn" data-target="TABUNGAN">
+          <i class="fa-solid fa-piggy-bank" aria-hidden="true"></i>
+          <span>Tabungan</span>
+        </button>
+        <button type="button" class="target-btn" data-target="EWALLET">
+          <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+          <span>E-Wallet</span>
+        </button>
+      </div>
+
+      <div id="ewalletFields" style="display:none;margin-top:12px;">
+        <div class="field-group">
+          <label class="field-label" for="ewalletProvider">Jenis E-Wallet</label>
+          <div class="input-box">
+            <select id="ewalletProvider" style="width:100%;border:0;outline:none;font-size:13px;font-weight:700;background:transparent;">
+              <option value="GOPAY">GoPay</option>
+              <option value="OVO">OVO</option>
+              <option value="DANA">DANA</option>
+              <option value="SHOPEEPAY">ShopeePay</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="ewalletPhone">Nomor HP Tujuan</label>
+          <div class="input-box">
+            <input id="ewalletPhone" type="tel" inputmode="numeric" placeholder="Contoh: 081234567890">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sumber Dana (khusus Top Up JakOne Pay / E-Wallet) -->
+    <section class="card" id="sourceCard">
+      <div class="card-title">
+        <span>Sumber Dana</span>
+      </div>
+      <div class="source-list">
+        <button type="button" class="source-btn active" data-source="TABUNGAN">
+          <div class="source-name">Rekening Tabungan</div>
+          <div class="source-sub" id="sourceTabunganSub">Saldo tersedia</div>
+        </button>
+        <button type="button" class="source-btn" data-source="VA_BANK">
+          <div class="source-name">Transfer VA / ATM</div>
+          <div class="source-sub">Top up masuk saldo</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Nominal -->
+    <section class="card">
+      <div class="card-title">
+        <span>Nominal Top Up</span>
+      </div>
+
+      <div class="skel-only">
+        <div class="skel-line lg shimmer"></div>
+        <div class="skel-line w-75 shimmer"></div>
+      </div>
+
+      <div class="real-only">
+        <div class="input-box">
+          <span class="input-prefix">Rp</span>
+          <input id="nominalInput" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+        </div>
+
+        <div class="nominal-grid" id="nominalChips">
+          <button type="button" class="nom-chip" data-nom="20000">Rp 20.000</button>
+          <button type="button" class="nom-chip" data-nom="50000">Rp 50.000</button>
+          <button type="button" class="nom-chip" data-nom="100000">Rp 100.000</button>
+          <button type="button" class="nom-chip" data-nom="250000">Rp 250.000</button>
+          <button type="button" class="nom-chip" data-nom="500000">Rp 500.000</button>
+          <button type="button" class="nom-chip" data-nom="1000000">Rp 1.000.000</button>
+        </div>
+
+        <div class="field-group" style="margin-top:12px;margin-bottom:0;">
+          <label class="field-label" for="catatanInput">Catatan (Opsional)</label>
+          <div class="input-box">
+            <input id="catatanInput" type="text" maxlength="60" placeholder="Contoh: Isi saldo harian">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ringkasan -->
+    <section class="card">
+      <div class="summary-row">
+        <span>Nominal Top Up</span>
+        <strong id="sumNominal">Rp 0</strong>
+      </div>
+      <div class="summary-row">
+        <span>Biaya Admin</span>
+        <strong id="sumAdmin">Rp 0</strong>
+      </div>
+      <div class="summary-row total">
+        <span>Total Transaksi</span>
+        <strong id="sumTotal">Rp 0</strong>
+      </div>
+      <div class="msg-error" id="errorMsg"></div>
+    </section>
+
+    <button type="button" class="btn-primary" id="lanjutBtn">Lanjutkan Top Up</button>
+  </main>
+
+  <!-- Modal Konfirmasi PIN -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Konfirmasi PIN JakOne</h3>
+        <button type="button" class="modal-close" id="closePinModal">✕</button>
+      </div>
+      <p style="margin:0 0 12px;font-size:12.5px;color:#4b5563;" id="pinSummaryText">
+        Masukkan PIN 6 digit untuk memproses top up.
+      </p>
+      <input type="password" id="pinInput" class="pin-input" maxlength="6" inputmode="numeric" placeholder="••••••">
+      <div class="msg-error" id="pinError" style="margin-bottom:10px;"></div>
+      <button type="button" class="btn-primary" id="confirmPinBtn">Konfirmasi & Proses</button>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-item">
+      <img src="assets/images/app.png" class="gray-icon" alt="Beranda">
+      <span>Beranda</span>
+    </a>
+    <a href="mutasi.html" class="nav-item">
+      <img src="assets/images/order-history.png" class="gray-icon" alt="Mutasi">
+      <span>Mutasi</span>
+    </a>
+    <div class="nav-item qris-btn" onclick="openScanner()">
+      <img src="assets/images/qrssss-removebg-preview.png" alt="QRIS" style="filter: brightness(0) invert(1); width: 25px; height: 25px;">
+    </div>
+    <div class="nav-item">
+      <img src="assets/images/heart.png" class="gray-icon" alt="Favorit">
+      <span>Favorit</span>
+    </div>
+    <a href="akun.html" class="nav-item">
+      <img src="assets/images/account.png" class="gray-icon" alt="Akun">
+      <span>Akun</span>
+    </a>
+  </nav>
+
+  <script src="assets/js/app.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getDatabase, ref, onValue, runTransaction, push, set } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+      authDomain: "jakone2-3427c.firebaseapp.com",
+      databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "jakone2-3427c",
+      storageBucket: "jakone2-3427c.firebasestorage.app",
+      messagingSenderId: "60667149890",
+      appId: "1:60667149890:web:38068cce857f336627f7db"
+    };
+
+    let accountData = null;
+    let selectedTarget = "JAKONE_PAY";
+    let selectedSource = "TABUNGAN";
+    let isSubmitting = false;
+
+    function hideSkeleton() {
+      document.body.classList.remove("is-loading");
+    }
+
+    function formatRp(n) {
+      return "Rp " + Number(n || 0).toLocaleString("id-ID");
+    }
+
+    function parseNominal() {
+      const raw = document.getElementById("nominalInput").value.replace(/\D/g, "");
+      return Number(raw || 0);
+    }
+
+    function getAdminFee(nominal) {
+      if (!nominal) return 0;
+      if (selectedTarget === "EWALLET") return 2500;
+      return 0;
+    }
+
+    function showError(msg) {
+      const el = document.getElementById("errorMsg");
+      el.textContent = msg;
+      el.style.display = msg ? "block" : "none";
+    }
+
+    function updateSummary() {
+      const nom = parseNominal();
+      const admin = getAdminFee(nom);
+      const total = nom + admin;
+      document.getElementById("sumNominal").textContent = formatRp(nom);
+      document.getElementById("sumAdmin").textContent = formatRp(admin);
+      document.getElementById("sumTotal").textContent = formatRp(total);
+      showError("");
+    }
+
+    function applyAccount(acc) {
+      if (!acc) return;
+      accountData = acc;
+      const nama = acc.namaLengkap || acc.nama || "Nasabah JakOne";
+      document.getElementById("topupAccountName").textContent = nama;
+      document.getElementById("topupRekBadge").textContent = "Rek " + (acc.noRekening || "-");
+      document.getElementById("saldoTabunganVal").textContent = formatRp(acc.saldoTabungan ?? 0);
+      document.getElementById("jakOnePayVal").textContent = formatRp(acc.jakOnePay ?? 0);
+      document.getElementById("sourceTabunganSub").textContent = "Saldo " + formatRp(acc.saldoTabungan ?? 0);
+      localStorage.setItem("jakone_active_account", JSON.stringify(acc));
+    }
+
+    // Target buttons
+    document.querySelectorAll("#targetGrid .target-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#targetGrid .target-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedTarget = btn.dataset.target;
+
+        const ewFields = document.getElementById("ewalletFields");
+        const sourceCard = document.getElementById("sourceCard");
+
+        if (selectedTarget === "EWALLET") {
+          ewFields.style.display = "block";
+          sourceCard.style.display = "block";
+          selectedSource = "TABUNGAN";
+          document.querySelectorAll("#sourceCard .source-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+        } else if (selectedTarget === "TABUNGAN") {
+          ewFields.style.display = "none";
+          sourceCard.style.display = "none";
+          selectedSource = "VA_BANK";
+        } else {
+          ewFields.style.display = "none";
+          sourceCard.style.display = "block";
+        }
+        updateSummary();
+      });
+    });
+
+    // Source buttons
+    document.querySelectorAll("#sourceCard .source-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#sourceCard .source-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedSource = btn.dataset.source;
+        updateSummary();
+      });
+    });
+
+    // Nominal input & chips
+    const nomInput = document.getElementById("nominalInput");
+    nomInput.addEventListener("input", () => {
+      const digits = nomInput.value.replace(/\D/g, "");
+      nomInput.value = digits ? Number(digits).toLocaleString("id-ID") : "";
+      document.querySelectorAll("#nominalChips .nom-chip").forEach((c) => {
+        c.classList.toggle("active", Number(c.dataset.nom) === Number(digits || 0));
+      });
+      updateSummary();
+    });
+
+    document.querySelectorAll("#nominalChips .nom-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const v = Number(chip.dataset.nom);
+        nomInput.value = v.toLocaleString("id-ID");
+        document.querySelectorAll("#nominalChips .nom-chip").forEach((c) => c.classList.toggle("active", c === chip));
+        updateSummary();
+      });
+    });
+
+    // Open PIN modal
+    const pinModal = document.getElementById("pinModal");
+    document.getElementById("lanjutBtn").addEventListener("click", () => {
+      const nom = parseNominal();
+      const admin = getAdminFee(nom);
+      const total = nom + admin;
+
+      if (nom < 10000) {
+        showError("Minimal top up Rp 10.000.");
+        return;
+      }
+
+      if (selectedTarget === "EWALLET") {
+        const hp = document.getElementById("ewalletPhone").value.replace(/\D/g, "");
+        if (hp.length < 9) {
+          showError("Masukkan nomor HP E-Wallet yang valid.");
+          return;
+        }
+      }
+
+      const needsTabungan =
+        (selectedTarget === "JAKONE_PAY" && selectedSource === "TABUNGAN") ||
+        selectedTarget === "EWALLET";
+
+      if (needsTabungan && Number(accountData?.saldoTabungan ?? 0) < total) {
+        showError("Saldo Tabungan tidak mencukupi untuk transaksi ini.");
+        return;
+      }
+
+      document.getElementById("pinSummaryText").textContent =
+        `Top up ${formatRp(nom)} (Total ${formatRp(total)}) ke ${selectedTarget.replace("_", " ")}.`;
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinError").style.display = "none";
+      pinModal.classList.add("open");
+    });
+
+    document.getElementById("closePinModal").addEventListener("click", () => {
+      pinModal.classList.remove("open");
+    });
+
+    let cachedAccount = null;
+    try {
+      cachedAccount = JSON.parse(localStorage.getItem("jakone_active_account") || "null");
+    } catch (_) {}
+    if (cachedAccount) applyAccount(cachedAccount);
+
+    const userid = localStorage.getItem("jakone_saved_userid") || cachedAccount?.userid;
+    if (!userid) {
+      window.location.replace("Login-dki.html");
+    } else {
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app, firebaseConfig.databaseURL);
+      const rekRef = ref(db, `rekening/${userid}`);
+      const fallbackTimer = setTimeout(hideSkeleton, 8000);
+
+      onValue(rekRef, (snap) => {
+        if (snap.exists()) {
+          applyAccount({ userid, ...snap.val() });
+        }
+        clearTimeout(fallbackTimer);
+        hideSkeleton();
+      }, () => {
+        clearTimeout(fallbackTimer);
+        hideSkeleton();
+      });
+
+      document.getElementById("confirmPinBtn").addEventListener("click", async () => {
+        if (isSubmitting) return;
+        const pin = document.getElementById("pinInput").value.trim();
+        const pinErr = document.getElementById("pinError");
+
+        if (pin.length < 4) {
+          pinErr.textContent = "Masukkan PIN minimal 4-6 digit.";
+          pinErr.style.display = "block";
+          return;
+        }
+
+        if (accountData?.pin && String(accountData.pin) !== pin) {
+          pinErr.textContent = "PIN JakOne tidak sesuai.";
+          pinErr.style.display = "block";
+          return;
+        }
+
+        const nom = parseNominal();
+        const admin = getAdminFee(nom);
+        const total = nom + admin;
+
+        isSubmitting = true;
+        const confirmBtn = document.getElementById("confirmPinBtn");
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = "Memproses...";
+
+        try {
+          const txResult = await runTransaction(rekRef, (curr) => {
+            if (!curr) return curr;
+            const saldoTab = Number(curr.saldoTabungan ?? 0);
+            const saldoPay = Number(curr.jakOnePay ?? 0);
+
+            if (selectedTarget === "TABUNGAN") {
+              curr.saldoTabungan = saldoTab + nom;
+            } else if (selectedTarget === "JAKONE_PAY") {
+              if (selectedSource === "TABUNGAN") {
+                if (saldoTab < total) return;
+                curr.saldoTabungan = saldoTab - total;
+                curr.jakOnePay = saldoPay + nom;
+              } else {
+                curr.jakOnePay = saldoPay + nom;
+              }
+            } else if (selectedTarget === "EWALLET") {
+              if (saldoTab < total) return;
+              curr.saldoTabungan = saldoTab - total;
+            }
+            return curr;
+          });
+
+          if (!txResult.committed) {
+            pinErr.textContent = "Saldo tidak mencukupi atau transaksi gagal.";
+            pinErr.style.display = "block";
+            isSubmitting = false;
+            confirmBtn.disabled = false;
+            confirmBtn.textContent = "Konfirmasi & Proses";
+            return;
+          }
+
+          const refCode = "TOP" + Date.now().toString().slice(-8);
+          const provider = document.getElementById("ewalletProvider")?.value || "JakOne";
+          const hpTujuan = document.getElementById("ewalletPhone")?.value.trim() || accountData?.noHp || "-";
+          const catatan = document.getElementById("catatanInput").value.trim() || "Top Up Saldo";
+
+          const txRecord = {
+            userid,
+            ref: refCode,
+            kategori: "TOPUP",
+            tipe: selectedTarget === "EWALLET" || selectedSource === "TABUNGAN" ? "keluar" : "masuk",
+            status: "BERHASIL",
+            bank: selectedTarget === "EWALLET" ? provider : "Bank DKI (JakOne)",
+            namaPenerima: selectedTarget === "EWALLET" ? `${provider} (${hpTujuan})` : selectedTarget.replace("_", " "),
+            nomorRek: selectedTarget === "EWALLET" ? hpTujuan : (accountData?.noRekening || "-"),
+            nominal: nom,
+            biayaAdmin: admin,
+            totalPotong: total,
+            catatan,
+            createdAt: new Date().toISOString()
+          };
+
+          const mutasiRef = push(ref(db, `mutasi/${userid}`));
+          await set(mutasiRef, txRecord);
+
+          localStorage.setItem("lastTransaction", JSON.stringify(txRecord));
+          window.location.href = "bukti-transfer.html";
+        } catch (err) {
+          console.error("Top up gagal:", err);
+          pinErr.textContent = "Terjadi kesalahan jaringan saat memproses top up.";
+          pinErr.style.display = "block";
+          isSubmitting = false;
+          confirmBtn.disabled = false;
+          confirmBtn.textContent = "Konfirmasi & Proses";
+        }
+      });
+    }
+
+
+
+    (() => {
+  const isEditable = (el) =>
+    el && el.closest('input, textarea, [contenteditable="true"], [data-allow-copy="true"]');
+
+  // Blok klik kanan / long-press menu (kecuali di input/textarea)
+  document.addEventListener('contextmenu', (e) => {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+  }, { capture: true });
+
+  // Blok drag gambar
+  document.addEventListener('dragstart', (e) => {
+    if (e.target && e.target.closest('img, svg')) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+
+  // Blok Ctrl+C / Cmd+C / Ctrl+U / Ctrl+S (kecuali di input/textarea)
+  document.addEventListener('keydown', (e) => {
+    if (isEditable(e.target)) return;
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 's', 'u'].includes(key)) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+})();
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Buka Rekening Baru - JakOne Mobile (Bank DKI)</title>
+
+  <!-- Ikon Tab Browser, Desktop Shortcut & PWA -->
+  <link rel="icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#910505">
+  <meta name="msapplication-TileImage" content="assets/images/logo-akOne-Mobile.png">
+
+  <!-- Preview Logo saat Link Disalin / Dikirim ke WhatsApp (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile">
+  <meta property="og:title" content="Buka Rekening Baru - JakOne Mobile (Bank DKI)">
+  <meta property="og:description" content="Ajukan pembukaan rekening tabungan Bank DKI secara online dengan cepat di JakOne Mobile.">
+  <meta property="og:image" content="assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+
+  <!-- Twitter / Link Card Fallback -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Buka Rekening Baru - JakOne Mobile (Bank DKI)">
+  <meta name="twitter:description" content="Ajukan pembukaan rekening tabungan Bank DKI secara online dengan cepat di JakOne Mobile.">
+  <meta name="twitter:image" content="assets/images/logo-akOne-Mobile.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+
+
+
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+img,
+svg {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+input,
+textarea,
+[contenteditable="true"],
+[data-allow-copy="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+
+
+    * { box-sizing: border-box; }
+    :root {
+      --maroon: #910505;
+      --maroon-dark: #6f0000;
+      --success: #15803d;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --bg: #e5e7eb;
+      --card: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Roboto', 'Arial', sans-serif;
+      background: var(--bg);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.14);
+    }
+
+    .page-header {
+      background: var(--maroon);
+      color: #fff;
+      padding: 15px 16px;
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .page-header a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .content {
+      padding: 16px 18px 24px;
+      flex: 1;
+    }
+
+    .title {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .subtitle {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .photo-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      background: #fafafa;
+    }
+
+    .avatar-preview {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e5e7eb;
+      border: 2px solid var(--maroon);
+      flex-shrink: 0;
+    }
+
+    .photo-url-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .photo-url-wrap label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+
+    .photo-url-wrap input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+      background: #fff;
+    }
+
+    .photo-url-wrap input:focus {
+      border-color: var(--maroon);
+    }
+
+    .field-group {
+      margin-bottom: 13px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    .field-group input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 14px;
+      color: #111827;
+      background: #fff;
+      outline: none;
+    }
+
+    .field-group input:focus {
+      border-color: var(--maroon);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      height: 50px;
+      margin-top: 8px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--maroon);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .result-card {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--success);
+      background: #f0fdf4;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .result-card strong { color: var(--success); }
+
+    .result-link {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--maroon);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 9999;
+      transition: transform 0.25s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.error { background: #b91c1c; }
+    .toast.success { background: #15803d; }
+
+    .footer-info {
+      text-align: center;
+      padding: 8px 16px 18px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="phone-frame">
+    <div class="page-header">
+      <a href="Login-dki.html">←</a>
+      <span>Buka Rekening Baru</span>
+    </div>
+
+    <div class="content">
+      <h1 class="title">Registrasi JakOne Mobile</h1>
+      <p class="subtitle">Data yang berhasil disimpan otomatis masuk ke JakOne Realtime Database.</p>
+
+      <form id="bukaRekeningForm" autocomplete="off">
+        <div class="photo-box">
+          <img id="avatarPreview" class="avatar-preview" src="assets/images/account.png" alt="Foto Profil" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2258%22 height=%2258%22><rect width=%2258%22 height=%2258%22 fill=%22%23e5e7eb%22/></svg>'">
+          <div class="photo-url-wrap">
+            <label for="fotoProfilUrl">URL Foto Profil (opsional)</label>
+            <input type="url" id="fotoProfilUrl" placeholder="https://contoh.com/foto.jpg">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="namaLengkap">Nama Lengkap</label>
+          <input type="text" id="namaLengkap" placeholder="Contoh: IZUNA WINATTA" required>
+        </div>
+
+        <div class="field-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="nama@email.com" required>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" minlength="6" placeholder="Minimal 6 karakter" required>
+        </div>
+
+        <div class="field-group">
+          <label for="ulangPassword">Ulang Password</label>
+          <input type="password" id="ulangPassword" minlength="6" placeholder="Ketik ulang password" required>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="pin">PIN (6 Digit)</label>
+            <input type="password" id="pin" maxlength="6" minlength="6" inputmode="numeric" pattern="\d{6}" placeholder="••••••" required>
+          </div>
+
+          <div class="field-group">
+            <label for="noHp">Nomor Hp</label>
+            <input type="tel" id="noHp" placeholder="0852xxxxxxxx" required>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="tglLahir">Tanggal lahir</label>
+          <input type="date" id="tglLahir" required>
+        </div>
+
+        <div class="field-group">
+          <label for="idLogin">IDLOGIN</label>
+          <input type="text" id="idLogin" placeholder="Contoh: JAK123456" required>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Buka Rekening Sekarang</button>
+      </form>
+
+      <div class="result-card" id="resultCard">
+        <strong>Rekening Berhasil Dibuat!</strong><br>
+        Nama: <span id="resNama"></span><br>
+        Userid (dari JakOne): <span id="resUserid"></span><br>
+        IDLOGIN: <span id="resIdLogin"></span><br>
+        No. Rekening: <span id="resNoRek"></span><br>
+        <a href="Login-dki.html" class="result-link">Lanjut ke Login-dki.html</a>
+      </div>
+    </div>
+
+    <div class="footer-info">
+      Bank DKI Hak Cipta ©2026 • JakOne Mobile
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getDatabase, ref, set, get, push } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+      authDomain: "jakone2-3427c.firebaseapp.com",
+      databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "jakone2-3427c",
+      storageBucket: "jakone2-3427c.firebasestorage.app",
+      messagingSenderId: "60667149890",
+      appId: "1:60667149890:web:38068cce857f336627f7db"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app, firebaseConfig.databaseURL);
+
+    const form = document.getElementById("bukaRekeningForm");
+    const fotoUrlInput = document.getElementById("fotoProfilUrl");
+    const avatarPreview = document.getElementById("avatarPreview");
+    const idLoginInput = document.getElementById("idLogin");
+    const submitBtn = document.getElementById("submitBtn");
+    const toast = document.getElementById("toast");
+
+    let toastTimer = null;
+
+    function showToast(msg, type = "") {
+      toast.textContent = msg;
+      toast.className = "toast show " + type;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.className = "toast"; }, 2600);
+    }
+
+    async function sha256(text) {
+      const buf = new TextEncoder().encode(text);
+      const hash = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    // Isi default IDLOGIN (tetap bisa diedit)
+    idLoginInput.value = "JAK" + Math.floor(100000 + Math.random() * 899999);
+
+    // Preview otomatis saat URL foto diisi
+    fotoUrlInput.addEventListener("input", () => {
+      const url = fotoUrlInput.value.trim();
+      avatarPreview.src = url || "assets/images/account.png";
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const namaLengkap = document.getElementById("namaLengkap").value.trim().toUpperCase();
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const password = document.getElementById("password").value;
+      const ulangPassword = document.getElementById("ulangPassword").value;
+      const pin = document.getElementById("pin").value.trim();
+      const noHp = document.getElementById("noHp").value.trim();
+      const tglLahir = document.getElementById("tglLahir").value;
+      const fotoProfil = fotoUrlInput.value.trim();
+      const idLogin = idLoginInput.value.trim().toUpperCase();
+
+      if (!namaLengkap) {
+        return showToast("Nama lengkap wajib diisi", "error");
+      }
+      if (password !== ulangPassword) {
+        return showToast("Password dan Ulang Password tidak sama", "error");
+      }
+      if (!/^\d{6}$/.test(pin)) {
+        return showToast("PIN harus 6 digit angka", "error");
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Menyimpan ke JakOne...";
+
+      try {
+        // Cek apakah IDLOGIN sudah dipakai
+        const checkSnap = await get(ref(db, "loginIndex/" + idLogin));
+        if (checkSnap.exists()) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Buka Rekening Sekarang";
+          return showToast("IDLOGIN sudah digunakan, ganti yang lain", "error");
+        }
+
+        // Userid otomatis dari JakOne Realtime Database
+        const newRekRef = push(ref(db, "rekening"));
+        const userid = newRekRef.key;
+
+        const passwordHash = await sha256(password);
+        const pinHash = await sha256(pin);
+        const noRekening = "820" + Math.floor(1000000 + Math.random() * 8999999);
+        const now = new Date().toISOString();
+
+        const rekeningData = {
+          nama: namaLengkap,
+          namaLengkap,
+          email,
+          passwordHash,
+          pinHash,
+          noHp,
+          tglLahir,
+          saldoTabungan: 50000, // default otomatis
+          jakOnePay: 25000,     // default otomatis
+          fotoProfil,
+          userid,
+          idLogin,
+          noRekening,
+          createdAt: now
+        };
+
+        await Promise.all([
+          set(newRekRef, rekeningData),
+          set(ref(db, "loginIndex/" + idLogin), {
+            userid,
+            nama: namaLengkap,
+            email,
+            passwordHash
+          })
+        ]);
+
+        localStorage.setItem("jakone_saved_email", email);
+        localStorage.setItem("jakone_saved_userid", userid);
+
+        document.getElementById("resNama").textContent = namaLengkap;
+        document.getElementById("resUserid").textContent = userid;
+        document.getElementById("resIdLogin").textContent = idLogin;
+        document.getElementById("resNoRek").textContent = noRekening;
+        document.getElementById("resultCard").style.display = "block";
+        form.style.display = "none";
+
+        showToast("Rekening berhasil masuk ke JakOne!", "success");
+      } catch (err) {
+        console.error(err);
+        showToast("Gagal simpan ke JakOne: " + (err.message || err), "error");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Buka Rekening Sekarang";
+      }
+    });
+
+
+    (() => {
+  const isEditable = (el) =>
+    el && el.closest('input, textarea, [contenteditable="true"], [data-allow-copy="true"]');
+
+  // Blok klik kanan / long-press menu (kecuali di input/textarea)
+  document.addEventListener('contextmenu', (e) => {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+  }, { capture: true });
+
+  // Blok drag gambar
+  document.addEventListener('dragstart', (e) => {
+    if (e.target && e.target.closest('img, svg')) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+
+  // Blok Ctrl+C / Cmd+C / Ctrl+U / Ctrl+S (kecuali di input/textarea)
+  document.addEventListener('keydown', (e) => {
+    if (isEditable(e.target)) return;
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 's', 'u'].includes(key)) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+})();
+
+  </script>
+</body>
+</html>

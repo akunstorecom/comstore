@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>E-Statement - JakOne Mobile</title>
+
+  <!-- Ikon Tab Browser, Desktop Shortcut & PWA -->
+  <link rel="icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#b11212">
+  <meta name="msapplication-TileImage" content="assets/images/logo-akOne-Mobile.png">
+
+  <!-- Preview Logo saat Link Disalin / Dikirim ke WhatsApp (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile">
+  <meta property="og:title" content="E-Statement - JakOne Mobile">
+  <meta property="og:description" content="Unduh dan pantau laporan rekening bulanan (e-statement) secara resmi di JakOne Mobile.">
+  <meta property="og:image" content="assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+
+  <!-- Twitter / Link Card Fallback -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="E-Statement - JakOne Mobile">
+  <meta name="twitter:description" content="Unduh dan pantau laporan rekening bulanan (e-statement) secara resmi di JakOne Mobile.">
+  <meta name="twitter:image" content="assets/images/logo-akOne-Mobile.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+
+
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+img,
+svg {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+input,
+textarea,
+[contenteditable="true"],
+[data-allow-copy="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+
+
+    :root {
+      --jk-maroon: #910505;
+      --jk-maroon-dark: #5e0000;
+      --jk-bg: #f3f4f6;
+      --jk-card: #ffffff;
+      --jk-text: #111827;
+      --jk-muted: #6b7280;
+      --jk-border: #e5e7eb;
+      --jk-ok: #15803d;
+      --jk-fail: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Roboto', 'Arial', sans-serif;
+      background: var(--jk-bg);
+      color: var(--jk-text);
+      padding-bottom: 96px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .est-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #b11212;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(145, 5, 5, 0.24);
+    }
+
+    .est-header a {
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .est-header-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .est-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 4px 24px;
+    }
+
+    .controls-card {
+      background: var(--jk-card);
+      border: 1px solid var(--jk-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .period-select {
+      width: 100%;
+      border: 1.5px solid var(--jk-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--jk-text);
+      background: #fff;
+      outline: none;
+    }
+
+    .period-select:focus {
+      border-color: var(--jk-maroon);
+    }
+
+    .btn-action {
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-pdf {
+      background: var(--jk-maroon);
+      color: #fff;
+    }
+
+    .btn-csv {
+      background: #fff;
+      color: var(--jk-maroon);
+      border: 1.5px solid var(--jk-maroon);
+    }
+
+    .doc-card {
+      position: relative;
+      background: var(--jk-card);
+      border: 1px solid var(--jk-border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+    }
+
+    .doc-banner {
+      background:
+        radial-gradient(circle at 90% 15%, rgba(255, 255, 255, 0.16), transparent 45%),
+        linear-gradient(135deg, #9d0606 0%, #6d0101 65%, #430000 100%);
+      color: #fff;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .doc-banner img {
+      height: 24px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .doc-title {
+      font-size: 13px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .doc-sub {
+      font-size: 11.5px;
+      opacity: 0.9;
+      margin-top: 3px;
+    }
+
+    .doc-period-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .doc-body {
+      padding: 16px 18px 18px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--jk-border);
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+
+    .info-label {
+      color: var(--jk-muted);
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    .info-val {
+      font-weight: 700;
+      color: var(--jk-text);
+      word-break: break-word;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sum-box {
+      background: #f9fafb;
+      border: 1px solid var(--jk-border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .sum-label {
+      font-size: 10px;
+      color: var(--jk-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .sum-val {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--jk-text);
+    }
+
+    .sum-val.in { color: var(--jk-ok); }
+    .sum-val.out { color: var(--jk-maroon); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--jk-border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      min-width: 560px;
+    }
+
+    th {
+      background: #fef2f2;
+      color: var(--jk-maroon);
+      font-weight: 800;
+      text-align: left;
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--jk-border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 11px;
+      border-bottom: 1px dashed #eef0f3;
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .amt-in { color: var(--jk-ok); font-weight: 800; text-align: right; white-space: nowrap; }
+    .amt-out { color: var(--jk-maroon); font-weight: 800; text-align: right; white-space: nowrap; }
+    .amt-fail { color: var(--jk-fail); font-weight: 800; text-align: right; white-space: nowrap; }
+
+    .doc-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--jk-border);
+      font-size: 11px;
+      color: var(--jk-muted);
+      line-height: 1.5;
+    }
+
+    .empty-row {
+      text-align: center;
+      color: var(--jk-muted);
+      padding: 20px 12px;
+    }
+
+    /* Skeleton / Fake Card Loading Shimmer ala Shopee */
+    @keyframes shopeeShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .skel-only { display: none; }
+    body.is-loading .skel-only { display: block; }
+    body.is-loading .real-only { display: none !important; }
+
+    .shimmer {
+      background: linear-gradient(90deg, #eceff3 25%, #f7f8fa 37%, #eceff3 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+
+    .skel-sum-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .skel-box { height: 54px; border-radius: 12px; }
+    .skel-line { height: 12px; border-radius: 999px; margin-bottom: 8px; }
+    .skel-line.w-40 { width: 40%; }
+    .skel-line.w-70 { width: 70%; }
+    .skel-line.w-full { width: 100%; }
+
+    @media (max-width: 560px) {
+      .controls-row { grid-template-columns: 1fr 1fr; }
+      .period-select { grid-column: 1 / -1; }
+      .summary-grid, .skel-sum-grid { grid-template-columns: 1fr 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .est-header, .controls-card, .navbar, #qrisScanner { display: none !important; }
+      body { background: #fff; padding-bottom: 0; }
+      .est-wrap { max-width: 100%; padding: 0; }
+      .doc-card { box-shadow: none; border: 0; border-radius: 0; }
+    }
+  </style>
+</head>
+<body class="is-loading">
+  <header class="est-header">
+    <a href="index.html">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      <span>Kembali</span>
+    </a>
+    <div class="est-header-title">E-Statement Rekening</div>
+    <span style="width:64px;"></span>
+  </header>
+
+  <main class="est-wrap">
+    <section class="controls-card">
+      <div class="controls-row">
+        <select id="periodSelect" class="period-select" aria-label="Pilih periode e-statement"></select>
+        <button type="button" class="btn-action btn-csv" id="exportCsvBtn">
+          <i class="fa-solid fa-file-csv" aria-hidden="true"></i>
+          <span>CSV</span>
+        </button>
+        <button type="button" class="btn-action btn-pdf" id="printPdfBtn">
+          <i class="fa-solid fa-print" aria-hidden="true"></i>
+          <span>Cetak / PDF</span>
+        </button>
+      </div>
+    </section>
+
+    <article class="doc-card">
+      <div class="doc-banner">
+        <div>
+          <img src="assets/images/logobankdki.png" alt="Bank DKI" style="filter: brightness(0) invert(1);" onerror="this.style.display='none'">
+
+          <h1 class="doc-title">Laporan Mutasi Rekening (E-Statement)</h1>
+          <div class="doc-sub">PT Bank DKI • JakOne Mobile Banking</div>
+        </div>
+        <div class="doc-period-badge" id="docPeriodBadge">Memuat...</div>
+      </div>
+
+      <div class="doc-body">
+        <div class="info-grid">
+          <div>
+            <div class="info-label">Nama Pemilik Rekening</div>
+            <div class="info-val" id="estNama"></div>
+          </div>
+          <div>
+            <div class="info-label">Nomor Rekening</div>
+            <div class="info-val" id="estRek"></div>
+          </div>
+          <div>
+            <div class="info-label">Tanggal Cetak</div>
+            <div class="info-val" id="estPrintedAt"></div>
+          </div>
+          <div>
+            <div class="info-label">Mata Uang</div>
+            <div class="info-val">IDR (Rupiah)</div>
+          </div>
+        </div>
+
+        <div class="skel-only">
+          <div class="skel-sum-grid">
+            <div class="skel-box shimmer"></div>
+            <div class="skel-box shimmer"></div>
+            <div class="skel-box shimmer"></div>
+            <div class="skel-box shimmer"></div>
+          </div>
+          <div class="skel-line w-40 shimmer"></div>
+          <div class="skel-line w-full shimmer"></div>
+          <div class="skel-line w-70 shimmer"></div>
+          <div class="skel-line w-full shimmer"></div>
+        </div>
+
+        <div class="real-only">
+          <div class="summary-grid">
+            <div class="sum-box">
+              <div class="sum-label">Saldo Tabungan</div>
+              <div class="sum-val" id="sumSaldo">Rp 0</div>
+            </div>
+            <div class="sum-box">
+              <div class="sum-label">Total Masuk</div>
+              <div class="sum-val in" id="sumMasuk">Rp 0</div>
+            </div>
+            <div class="sum-box">
+              <div class="sum-label">Total Keluar</div>
+              <div class="sum-val out" id="sumKeluar">Rp 0</div>
+            </div>
+            <div class="sum-box">
+              <div class="sum-label">Biaya Admin</div>
+              <div class="sum-val" id="sumAdmin">Rp 0</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal & Jam</th>
+                  <th>No. Ref</th>
+                  <th>Keterangan</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Nominal</th>
+                </tr>
+              </thead>
+              <tbody id="statementBody">
+                <tr><td colspan="5" class="empty-row">Memuat data mutasi...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="doc-footer">
+          <strong>Catatan:</strong> Dokumen elektronik ini dihasilkan secara otomatis dari riwayat transaksi akun yang tercatat di sistem. Harap simpan atau periksa kembali nominal, nomor referensi, dan periode sebelum digunakan sebagai arsip.
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <nav class="navbar">
+    <div class="nav-item" onclick="window.location.href='index.html'" style="cursor:pointer;">
+      <img src="assets/images/app.png" class="gray-icon" alt="Beranda">
+      <span>Beranda</span>
+    </div>
+    <div class="nav-item" onclick="window.location.href='mutasi.html'" style="cursor:pointer;">
+      <img src="assets/images/order-history.png" class="gray-icon" alt="Mutasi">
+      <span>Mutasi</span>
+    </div>
+    <div class="nav-item qris-btn" onclick="window.location.href='qris-scan.html'" style="cursor:pointer;">
+      <img src="assets/images/qrssss-removebg-preview.png" alt="QRIS" style="filter: brightness(0) invert(1); width: 25px; height: 25px;">
+    </div>
+
+    <div class="nav-item" onclick="window.location.href='favorit.html'" style="cursor:pointer;">
+      <img src="assets/images/heart.png" class="gray-icon" alt="Favorit">
+      <span>Favorit</span>
+    </div>
+    <div class="nav-item" onclick="window.location.href='akun.html'" style="cursor:pointer;">
+      <img src="assets/images/account.png" class="gray-icon" alt="Akun">
+      <span>Akun</span>
+    </div>
+  </nav>
+
+  <script src="assets/js/app.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+      authDomain: "jakone2-3427c.firebaseapp.com",
+      databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "jakone2-3427c",
+      storageBucket: "jakone2-3427c.firebasestorage.app",
+      messagingSenderId: "60667149890",
+      appId: "1:60667149890:web:38068cce857f336627f7db"
+    };
+
+    const BULAN_ID = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    let allTx = [];
+    let selectedPeriod = "ALL";
+    let accountObj = null;
+
+    function hideSkeleton() {
+      document.body.classList.remove("is-loading");
+    }
+
+    function formatRp(n) {
+      return "Rp " + Number(n || 0).toLocaleString("id-ID");
+    }
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function parseTxDate(tx) {
+      const d = tx.createdAt ? new Date(tx.createdAt) : null;
+      if (d && !Number.isNaN(d.getTime())) {
+        return {
+          ts: d.getTime(),
+          period: `${BULAN_ID[d.getMonth()]} ${d.getFullYear()}`,
+          sortKey: d.getFullYear() * 100 + d.getMonth(),
+          display: d.toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }) + " WIB"
+        };
+      }
+      return { ts: 0, period: "Lainnya", sortKey: -1, display: tx.datetime || "-" };
+    }
+
+    function classify(tx) {
+      const isFail = String(tx.status || "").toUpperCase() === "GAGAL";
+      const isPulsa =
+        String(tx.kategori || "").toUpperCase() === "PULSA" ||
+        /^PLS/i.test(String(tx.ref || "")) ||
+        /^PULSA\b/i.test(String(tx.bank || ""));
+      const isIn =
+        !isPulsa &&
+        (
+          String(tx.tipe || "").toLowerCase() === "masuk" ||
+          (
+            String(tx.tipe || "").toLowerCase() !== "keluar" &&
+            Boolean(tx.pengirimNama) &&
+            tx.pengirimUserid &&
+            tx.userid &&
+            tx.pengirimUserid !== tx.userid
+          )
+        );
+      return { isFail, isPulsa, isIn };
+    }
+
+    function rebuildPeriodSelect() {
+      const sel = document.getElementById("periodSelect");
+      const map = new Map();
+      allTx.forEach((t) => {
+        if (t._d.sortKey >= 0) map.set(t._d.period, t._d.sortKey);
+      });
+      const periods = Array.from(map.entries()).sort((a, b) => b[1] - a[1]).map(([p]) => p);
+      const current = selectedPeriod;
+
+      sel.innerHTML = `<option value="ALL">Semua Periode</option>` +
+        periods.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
+
+      if (current !== "ALL" && periods.includes(current)) {
+        sel.value = current;
+      } else {
+        selectedPeriod = periods[0] || "ALL";
+        sel.value = selectedPeriod;
+      }
+    }
+
+    function renderStatement() {
+      const periodLabel = selectedPeriod === "ALL" ? "Semua Periode" : selectedPeriod;
+      document.getElementById("docPeriodBadge").textContent = periodLabel;
+      document.getElementById("estPrintedAt").textContent =
+        new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }) + " WIB";
+
+      const items = selectedPeriod === "ALL"
+        ? allTx
+        : allTx.filter((t) => t._d.period === selectedPeriod);
+
+      let masuk = 0;
+      let keluar = 0;
+      let admin = 0;
+
+      const tbody = document.getElementById("statementBody");
+      if (!items.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-row">Tidak ada transaksi pada periode ini.</td></tr>`;
+      } else {
+        tbody.innerHTML = items.map((tx) => {
+          const { isFail, isPulsa, isIn } = classify(tx);
+          const nom = Number(tx.nominal ?? tx.nom ?? 0);
+          const fee = Number(tx.biayaAdmin ?? tx.adminFee ?? 0);
+          const total = Number(tx.totalPotong ?? (nom + fee));
+
+          if (!isFail) {
+            admin += fee;
+            if (isIn) masuk += total;
+            else keluar += total;
+          }
+
+          const ket = isIn
+            ? `Uang Masuk dari ${tx.pengirimNama || tx.dari || tx.nama || "-"}`
+            : isPulsa
+              ? `Pulsa ${tx.nomorRek || tx.no || "-"} (${tx.namaPenerima || tx.nama || "Produk"})`
+              : `Transfer ke ${tx.namaPenerima || tx.nama || "-"} (${tx.bank || "Bank DKI"})`;
+
+          const amtClass = isFail ? "amt-fail" : isIn ? "amt-in" : "amt-out";
+          const sign = isFail ? "" : isIn ? "+" : "-";
+          const statusText = isFail ? "GAGAL" : "BERHASIL";
+
+          return `
+            <tr>
+              <td>${escapeHtml(tx._d.display)}</td>
+              <td>${escapeHtml(tx.ref || "-")}</td>
+              <td><strong>${escapeHtml(ket)}</strong><div style="color:#6b7280;font-size:11px;">${escapeHtml(tx.catatan || tx.note || "-")}</div></td>
+              <td>${statusText}</td>
+              <td class="${amtClass}">${sign}${formatRp(total)}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("sumSaldo").textContent = formatRp(accountObj?.saldoTabungan ?? 0);
+      document.getElementById("sumMasuk").textContent = formatRp(masuk);
+      document.getElementById("sumKeluar").textContent = formatRp(keluar);
+      document.getElementById("sumAdmin").textContent = formatRp(admin);
+    }
+
+    function applyAccount(acc) {
+      if (!acc) return;
+      accountObj = acc;
+      document.getElementById("estNama").textContent = acc.namaLengkap || acc.nama || "Nasabah JakOne";
+      document.getElementById("estRek").textContent = acc.noRekening || "-";
+      document.getElementById("sumSaldo").textContent = formatRp(acc.saldoTabungan ?? 0);
+    }
+
+    document.getElementById("periodSelect").addEventListener("change", (e) => {
+      selectedPeriod = e.target.value;
+      renderStatement();
+    });
+
+    document.getElementById("printPdfBtn").addEventListener("click", () => window.print());
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const items = selectedPeriod === "ALL" ? allTx : allTx.filter((t) => t._d.period === selectedPeriod);
+      const rows = [["Tanggal", "No Ref", "Bank", "Tujuan/Pengirim", "Status", "Nominal", "Biaya Admin", "Total"]];
+      items.forEach((tx) => {
+        rows.push([
+          tx._d.display,
+          tx.ref || "-",
+          tx.bank || "Bank DKI",
+          tx.namaPenerima || tx.pengirimNama || "-",
+          tx.status || "BERHASIL",
+          Number(tx.nominal ?? 0),
+          Number(tx.biayaAdmin ?? tx.adminFee ?? 0),
+          Number(tx.totalPotong ?? tx.nominal ?? 0)
+        ]);
+      });
+      const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `estatement-jakone-${selectedPeriod.toLowerCase().replace(/\s+/g, "-")}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    let cachedAccount = null;
+    try { cachedAccount = JSON.parse(localStorage.getItem("jakone_active_account") || "null"); } catch (_) {}
+    if (cachedAccount) applyAccount(cachedAccount);
+
+    const userid = localStorage.getItem("jakone_saved_userid") || cachedAccount?.userid;
+    if (!userid) {
+      window.location.replace("Login-dki.html");
+    } else {
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app, firebaseConfig.databaseURL);
+      const fallbackTimer = setTimeout(hideSkeleton, 7000);
+
+      onValue(ref(db, `rekening/${userid}`), (snap) => {
+        if (snap.exists()) {
+          applyAccount({ userid, ...snap.val() });
+          renderStatement();
+        }
+      });
+
+      onValue(ref(db, `mutasi/${userid}`), (snap) => {
+        const raw = snap.val() || {};
+        allTx = Object.entries(raw)
+          .map(([id, tx]) => {
+            const item = { id, userid, ...tx };
+            item._d = parseTxDate(item);
+            return item;
+          })
+          .sort((a, b) => b._d.ts - a._d.ts);
+        rebuildPeriodSelect();
+        renderStatement();
+        clearTimeout(fallbackTimer);
+        hideSkeleton();
+      }, () => {
+        rebuildPeriodSelect();
+        renderStatement();
+        clearTimeout(fallbackTimer);
+        hideSkeleton();
+      });
+    }
+
+
+    (() => {
+  const isEditable = (el) =>
+    el && el.closest('input, textarea, [contenteditable="true"], [data-allow-copy="true"]');
+
+  // Blok klik kanan / long-press menu (kecuali di input/textarea)
+  document.addEventListener('contextmenu', (e) => {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+  }, { capture: true });
+
+  // Blok drag gambar
+  document.addEventListener('dragstart', (e) => {
+    if (e.target && e.target.closest('img, svg')) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+
+  // Blok Ctrl+C / Cmd+C / Ctrl+U / Ctrl+S (kecuali di input/textarea)
+  document.addEventListener('keydown', (e) => {
+    if (isEditable(e.target)) return;
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 's', 'u'].includes(key)) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+})();
+
+  </script>
+</body>
+</html>

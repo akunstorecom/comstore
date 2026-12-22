@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Claim Reward - JakOne Mobile</title>
+
+  <!-- Ikon Tab Browser, Desktop Shortcut & PWA -->
+  <link rel="icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#910505">
+  <meta name="msapplication-TileImage" content="assets/images/logo-akOne-Mobile.png">
+
+  <!-- Preview Logo saat Link Disalin / Dikirim ke WhatsApp (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile">
+  <meta property="og:title" content="Claim Reward - JakOne Mobile">
+  <meta property="og:description" content="Klaim hadiah, poin, dan promo menarik langsung di JakOne Mobile.">
+  <meta property="og:image" content="assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+
+  <!-- Twitter / Link Card Fallback -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claim Reward - JakOne Mobile">
+  <meta name="twitter:description" content="Klaim hadiah, poin, dan promo menarik langsung di JakOne Mobile.">
+  <meta name="twitter:image" content="assets/images/logo-akOne-Mobile.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+img,
+svg {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+input,
+textarea,
+[contenteditable="true"],
+[data-allow-copy="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+
+    :root {
+      --jk-maroon: #910505;
+      --jk-maroon-dark: #5e0000;
+      --jk-bg: #f3f4f6;
+      --jk-card: #ffffff;
+      --jk-text: #111827;
+      --jk-muted: #6b7280;
+      --jk-border: #e5e7eb;
+      --jk-ok: #15803d;
+      --jk-fail: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Roboto', 'Arial', sans-serif;
+      background: var(--jk-bg);
+      color: var(--jk-text);
+      padding-bottom: 96px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .rw-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--jk-maroon) 0%, var(--jk-maroon-dark) 100%);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(145, 5, 5, 0.24);
+    }
+
+    .rw-header a {
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .rw-header-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .rw-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 14px 22px;
+    }
+
+    .point-hero {
+      background:
+        radial-gradient(circle at 90% 18%, rgba(255, 255, 255, 0.18), transparent 45%),
+        linear-gradient(135deg, #a60707 0%, #710101 62%, #430000 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 26px rgba(109, 1, 1, 0.24);
+      margin-bottom: 12px;
+    }
+
+    .point-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .point-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .point-big {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .point-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #fde047;
+    }
+
+    .point-label { font-size: 11px; opacity: 0.86; }
+    .point-val { font-size: 22px; font-weight: 800; letter-spacing: 0.3px; }
+
+    .point-hero-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      opacity: 0.94;
+    }
+
+    .cat-tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .cat-tabs::-webkit-scrollbar { display: none; }
+
+    .cat-tab {
+      border: 1px solid var(--jk-border);
+      background: #fff;
+      color: #374151;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-tab.active {
+      background: var(--jk-maroon);
+      border-color: var(--jk-maroon);
+      color: #fff;
+    }
+
+    .reward-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .reward-card {
+      background: var(--jk-card);
+      border: 1px solid var(--jk-border);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .reward-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .reward-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--r-bg, #fef2f2);
+      color: var(--r-color, #910505);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .reward-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .reward-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--jk-text);
+      line-height: 1.25;
+    }
+
+    .reward-sub {
+      font-size: 11px;
+      color: var(--jk-muted);
+      margin-top: 2px;
+    }
+
+    .reward-pts {
+      margin-top: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--jk-maroon);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-claim {
+      border: 0;
+      border-radius: 12px;
+      padding: 9px 13px;
+      background: linear-gradient(135deg, var(--jk-maroon) 0%, var(--jk-maroon-dark) 100%);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-claim:disabled {
+      background: #d1d5db;
+      color: #6b7280;
+      cursor: not-allowed;
+    }
+
+    .card {
+      background: var(--jk-card);
+      border: 1px solid var(--jk-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--jk-muted);
+      margin-bottom: 8px;
+    }
+
+    .history-empty {
+      font-size: 12px;
+      color: var(--jk-muted);
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px dashed #eef0f3;
+      font-size: 12px;
+    }
+    .history-item:last-child { border-bottom: 0; }
+
+    .voucher-code {
+      display: inline-block;
+      margin-top: 3px;
+      background: #fef2f2;
+      color: var(--jk-maroon);
+      border: 1px dashed #fca5a5;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    /* Modal PIN */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 9998;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border-radius: 22px 22px 0 0;
+      padding: 18px 18px 26px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .modal-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
+
+    .pin-input {
+      width: 100%;
+      border: 1.5px solid var(--jk-border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .err-text {
+      color: var(--jk-fail);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, var(--jk-maroon) 0%, var(--jk-maroon-dark) 100%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Skeleton shimmer ala Shopee */
+    @keyframes shopeeShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .skel-only { display: none; }
+    body.is-loading .skel-only { display: block; }
+    body.is-loading .real-only { display: none !important; }
+    .shimmer {
+      background: linear-gradient(90deg, #eceff3 25%, #f7f8fa 37%, #eceff3 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+    .shimmer-dark {
+      background: linear-gradient(90deg, rgba(255,255,255,0.14) 25%, rgba(255,255,255,0.34) 37%, rgba(255,255,255,0.14) 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+    .skel-line { height: 14px; border-radius: 999px; margin-bottom: 8px; }
+    .skel-card { height: 82px; border-radius: 16px; margin-bottom: 10px; }
+  </style>
+</head>
+<body class="is-loading">
+  <header class="rw-header">
+    <a href="index.html">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      <span></span>
+    </a>
+    <div class="rw-header-title">JakOne Points & Reward</div>
+    <span style="width:64px;"></span>
+  </header>
+
+  <main class="rw-wrap">
+    <section class="point-hero">
+      <div class="point-hero-top">
+        <span class="point-badge">
+          <i class="fa-solid fa-crown" aria-hidden="true"></i>
+          <span id="rwAccountName">Nasabah JakOne</span>
+        </span>
+        <span class="point-badge">Aktif</span>
+      </div>
+
+      <div class="point-big">
+        <div class="point-icon-box">
+          <i class="fa-solid fa-star" aria-hidden="true"></i>
+        </div>
+        <div>
+          <div class="point-label">Poin Anda Saat Ini</div>
+          <div class="skel-only"><div class="skel-line shimmer-dark" style="width:130px;height:22px;margin:0;"></div></div>
+          <div class="point-val real-only" id="pointVal">0</div>
+        </div>
+      </div>
+
+      <div class="point-hero-foot">
+        <span>Saldo JakOne Pay: <strong id="jakOnePayVal">Rp 0</strong></span>
+        <span>Tukarkan poin sebelum kadaluarsa</span>
+      </div>
+    </section>
+
+    <div class="cat-tabs" id="catTabs">
+      <button type="button" class="cat-tab active" data-cat="ALL">Semua Reward</button>
+      <button type="button" class="cat-tab" data-cat="SALDO">Saldo JakOne Pay</button>
+      <button type="button" class="cat-tab" data-cat="VOUCHER">Voucher & Kuliner</button>
+      <button type="button" class="cat-tab" data-cat="TRAVEL">Transportasi & DKI</button>
+    </div>
+
+    <section class="skel-only">
+      <div class="skel-card shimmer"></div>
+      <div class="skel-card shimmer"></div>
+      <div class="skel-card shimmer"></div>
+    </section>
+
+    <section class="reward-list real-only" id="rewardList"></section>
+
+    <section class="card">
+      <div class="card-title">Riwayat Klaim Reward</div>
+      <div id="claimHistory">
+        <div class="history-empty">Belum ada reward yang diklaim.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal PIN -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Konfirmasi PIN JakOne</h3>
+        <button type="button" id="closePinBtn" style="border:0;background:#f3f4f6;width:32px;height:32px;border-radius:999px;cursor:pointer;">✕</button>
+      </div>
+      <p id="pinDesc" style="margin:0 0 10px;font-size:12.5px;color:#4b5563;"></p>
+      <input type="password" id="pinInput" class="pin-input" maxlength="6" inputmode="numeric" placeholder="••••••">
+      <div class="err-text" id="pinErr"></div>
+      <button type="button" class="btn-primary" id="confirmClaimBtn">Konfirmasi & Klaim</button>
+    </div>
+  </div>
+
+  <!-- Modal Sukses Klaim -->
+  <div class="modal-backdrop" id="successModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 style="color:var(--jk-ok);">Reward Berhasil Diklaim!</h3>
+        <button type="button" id="closeSuccessBtn" style="border:0;background:#f3f4f6;width:32px;height:32px;border-radius:999px;cursor:pointer;">✕</button>
+      </div>
+      <p id="successDesc" style="margin:0 0 8px;font-size:13px;color:#374151;"></p>
+      <div style="margin-bottom:14px;">
+        <span class="voucher-code" id="successCode">JK-XXXX</span>
+      </div>
+      <button type="button" class="btn-primary" id="viewReceiptBtn">Lihat Bukti di Mutasi</button>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-item" onclick="window.location.href='index.html'" style="cursor:pointer;">
+      <img src="assets/images/app.png" class="gray-icon" alt="Beranda">
+      <span>Beranda</span>
+    </div>
+    <div class="nav-item" onclick="window.location.href='mutasi.html'" style="cursor:pointer;">
+      <img src="assets/images/order-history.png" class="gray-icon" alt="Mutasi">
+      <span>Mutasi</span>
+    </div>
+    <div class="nav-item qris-btn" onclick="window.location.href='qris-scan.html'" style="cursor:pointer;">
+      <img src="assets/images/qrssss-removebg-preview.png" alt="QRIS" style="filter: brightness(0) invert(1); width: 25px; height: 25px;">
+    </div>
+    <div class="nav-item" onclick="window.location.href='favorit.html'" style="cursor:pointer;">
+      <img src="assets/images/heart.png" class="gray-icon" alt="Favorit">
+      <span>Favorit</span>
+    </div>
+    <div class="nav-item" onclick="window.location.href='akun.html'" style="cursor:pointer;">
+      <img src="assets/images/account.png" class="gray-icon" alt="Akun">
+      <span>Akun</span>
+    </div>
+  </nav>
+
+  <script src="assets/js/app.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getDatabase, ref, onValue, runTransaction, push, set } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+      authDomain: "jakone2-3427c.firebaseapp.com",
+      databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "jakone2-3427c",
+      storageBucket: "jakone2-3427c.firebasestorage.app",
+      messagingSenderId: "60667149890",
+      appId: "1:60667149890:web:38068cce857f336627f7db"
+    };
+
+    const REWARDS = [
+      { id: "rw-saldo-10", cat: "SALDO", title: "Saldo JakOne Pay Rp 10.000", sub: "Langsung masuk ke saldo JakOne Pay", points: 2500, bonusSaldo: 10000, icon: "fa-wallet", bg: "#fef2f2", color: "#910505" },
+      { id: "rw-saldo-25", cat: "SALDO", title: "Saldo JakOne Pay Rp 25.000", sub: "Langsung masuk ke saldo JakOne Pay", points: 5500, bonusSaldo: 25000, icon: "fa-wallet", bg: "#fef2f2", color: "#910505" },
+      { id: "rw-saldo-50", cat: "SALDO", title: "Saldo JakOne Pay Rp 50.000", sub: "Langsung masuk ke saldo JakOne Pay", points: 10000, bonusSaldo: 50000, icon: "fa-wallet", bg: "#fef2f2", color: "#910505" },
+      { id: "rw-kopi", cat: "VOUCHER", title: "Voucher Kopi & Bakery Rp 20.000", sub: "Berlaku di merchant rekanan DKI", points: 4000, bonusSaldo: 0, icon: "fa-mug-hot", bg: "#fff7ed", color: "#c2410c" },
+      { id: "rw-minimarket", cat: "VOUCHER", title: "Voucher Belanja Rp 35.000", sub: "Potongan belanja QRIS minimal Rp 75.000", points: 7000, bonusSaldo: 0, icon: "fa-bag-shopping", bg: "#eff6ff", color: "#1d4ed8" },
+      { id: "rw-tj", cat: "TRAVEL", title: "E-Ticket Transjakarta & MRT Rp 15.000", sub: "Voucher perjalanan transportasi publik", points: 3200, bonusSaldo: 0, icon: "fa-bus", bg: "#ecfdf5", color: "#047857" },
+      { id: "rw-ancol", cat: "TRAVEL", title: "Voucher Tiket Masuk Wisata DKI", sub: "Kode redeem partner wisata Jakarta", points: 8500, bonusSaldo: 0, icon: "fa-ticket", bg: "#fdf2f8", color: "#be185d" }
+    ];
+
+    let accountObj = null;
+    let selectedCat = "ALL";
+    let selectedReward = null;
+    let isClaiming = false;
+    let lastClaimTx = null;
+
+    function hideSkeleton() {
+      document.body.classList.remove("is-loading");
+    }
+
+    function formatNum(n) {
+      return Number(n || 0).toLocaleString("id-ID");
+    }
+
+    function formatRp(n) {
+      return "Rp " + Number(n || 0).toLocaleString("id-ID");
+    }
+
+    function getUserPoints() {
+      if (accountObj?.poin !== undefined && accountObj?.poin !== null) {
+        return Number(accountObj.poin);
+      }
+      return 19162;
+    }
+
+    function applyAccount(acc) {
+      if (!acc) return;
+      accountObj = acc;
+      const pts = getUserPoints();
+      document.getElementById("pointVal").textContent = formatNum(pts);
+      document.getElementById("jakOnePayVal").textContent = formatRp(accountObj.jakOnePay ?? 0);
+      document.getElementById("rwAccountName").textContent = acc.namaLengkap || acc.nama || "Nasabah JakOne";
+      localStorage.setItem("jakone_active_account", JSON.stringify(acc));
+      renderRewards();
+    }
+
+    function renderRewards() {
+      const listEl = document.getElementById("rewardList");
+      const pts = getUserPoints();
+      const items = selectedCat === "ALL"
+        ? REWARDS
+        : REWARDS.filter((r) => r.cat === selectedCat);
+
+      listEl.innerHTML = "";
+      items.forEach((rw) => {
+        const canClaim = pts >= rw.points;
+        const card = document.createElement("div");
+        card.className = "reward-card";
+        card.innerHTML = `
+          <div class="reward-left">
+            <div class="reward-thumb" style="--r-bg:${rw.bg};--r-color:${rw.color};">
+              <i class="fa-solid ${rw.icon}" aria-hidden="true"></i>
+            </div>
+            <div>
+              <div class="reward-title">${rw.title}</div>
+              <div class="reward-sub">${rw.sub}</div>
+              <div class="reward-pts">
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                <span>${formatNum(rw.points)} Poin</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-claim" ${canClaim ? "" : "disabled"}>
+            ${canClaim ? "Klaim" : "Kurang"}
+          </button>
+        `;
+
+        card.querySelector(".btn-claim").addEventListener("click", () => {
+          selectedReward = rw;
+          document.getElementById("pinDesc").textContent =
+            `Tukarkan ${formatNum(rw.points)} Poin untuk "${rw.title}".`;
+          document.getElementById("pinInput").value = "";
+          document.getElementById("pinErr").style.display = "none";
+          document.getElementById("pinModal").classList.add("open");
+        });
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderHistory(claims) {
+      const box = document.getElementById("claimHistory");
+      if (!claims || claims.length === 0) {
+        box.innerHTML = `<div class="history-empty">Belum ada reward yang diklaim.</div>`;
+        return;
+      }
+      box.innerHTML = claims.slice(0, 6).map((c) => `
+        <div class="history-item">
+          <div>
+            <div style="font-weight:700;color:#111827;">${c.title}</div>
+            <span class="voucher-code">${c.voucherCode}</span>
+          </div>
+          <div style="text-align:right;font-weight:800;color:#910505;">-${formatNum(c.points)} pts</div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll("#catTabs .cat-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#catTabs .cat-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        selectedCat = tab.dataset.cat;
+        renderRewards();
+      });
+    });
+
+    document.getElementById("closePinBtn").addEventListener("click", () => {
+      document.getElementById("pinModal").classList.remove("open");
+    });
+
+    document.getElementById("closeSuccessBtn").addEventListener("click", () => {
+      document.getElementById("successModal").classList.remove("open");
+    });
+
+    document.getElementById("viewReceiptBtn").addEventListener("click", () => {
+      if (lastClaimTx) {
+        localStorage.setItem("lastTransaction", JSON.stringify(lastClaimTx));
+      }
+      window.location.href = "mutasi.html";
+    });
+
+    renderRewards();
+
+    let cachedAccount = null;
+    try { cachedAccount = JSON.parse(localStorage.getItem("jakone_active_account") || "null"); } catch (_) {}
+    if (cachedAccount) applyAccount(cachedAccount);
+
+    const userid = localStorage.getItem("jakone_saved_userid") || cachedAccount?.userid;
+    if (!userid) {
+      window.location.replace("Login-dki.html");
+    } else {
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app, firebaseConfig.databaseURL);
+      const rekRef = ref(db, `rekening/${userid}`);
+      const claimsRef = ref(db, `reward_claims/${userid}`);
+      const fallbackTimer = setTimeout(hideSkeleton, 7000);
+
+      onValue(rekRef, (snap) => {
+        if (snap.exists()) {
+          const val = snap.val();
+          applyAccount({
+            userid,
+            ...val,
+            poin: val.poin !== undefined ? val.poin : 19162
+          });
+        }
+        clearTimeout(fallbackTimer);
+        hideSkeleton();
+      }, () => {
+        clearTimeout(fallbackTimer);
+        hideSkeleton();
+      });
+
+      onValue(claimsRef, (snap) => {
+        if (!snap.exists()) {
+          renderHistory([]);
+          return;
+        }
+        const arr = Object.values(snap.val()).sort(
+          (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
+        );
+        renderHistory(arr);
+      });
+
+      document.getElementById("confirmClaimBtn").addEventListener("click", async () => {
+        if (isClaiming || !selectedReward) return;
+        const pin = document.getElementById("pinInput").value.trim();
+        const pinErr = document.getElementById("pinErr");
+
+        if (pin.length < 4) {
+          pinErr.textContent = "Masukkan PIN minimal 4-6 digit.";
+          pinErr.style.display = "block";
+          return;
+        }
+        if (accountObj?.pin && String(accountObj.pin) !== pin) {
+          pinErr.textContent = "PIN JakOne tidak sesuai.";
+          pinErr.style.display = "block";
+          return;
+        }
+
+        isClaiming = true;
+        const btn = document.getElementById("confirmClaimBtn");
+        btn.disabled = true;
+        btn.textContent = "Memproses...";
+
+        try {
+          const res = await runTransaction(rekRef, (curr) => {
+            const base = curr || { jakOnePay: 0, saldoTabungan: 0, poin: 19162 };
+            const currentPoin = base.poin !== undefined ? Number(base.poin) : 19162;
+            if (currentPoin < selectedReward.points) return;
+            base.poin = currentPoin - selectedReward.points;
+            if (selectedReward.bonusSaldo > 0) {
+              base.jakOnePay = Number(base.jakOnePay ?? 0) + selectedReward.bonusSaldo;
+            }
+            return base;
+          });
+
+          if (!res.committed) {
+            pinErr.textContent = "Poin tidak mencukupi atau klaim gagal.";
+            pinErr.style.display = "block";
+            isClaiming = false;
+            btn.disabled = false;
+            btn.textContent = "Konfirmasi & Klaim";
+            return;
+          }
+
+          const voucherCode = "JK-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+          const refCode = "RWD" + Date.now().toString().slice(-8);
+          const createdAt = new Date().toISOString();
+
+          const claimRecord = {
+            userid,
+            rewardId: selectedReward.id,
+            title: selectedReward.title,
+            points: selectedReward.points,
+            bonusSaldo: selectedReward.bonusSaldo,
+            voucherCode,
+            createdAt
+          };
+          await set(push(claimsRef), claimRecord);
+
+          const txRecord = {
+            userid,
+            ref: refCode,
+            kategori: "REWARD",
+            tipe: selectedReward.bonusSaldo > 0 ? "masuk" : "info",
+            status: "BERHASIL",
+            bank: "JakOne Points",
+            namaPenerima: selectedReward.title,
+            nomorRek: voucherCode,
+            nominal: selectedReward.bonusSaldo || 0,
+            biayaAdmin: 0,
+            totalPotong: 0,
+            catatan: `Tukar ${formatNum(selectedReward.points)} Poin • Kode ${voucherCode}`,
+            createdAt
+          };
+          await set(push(ref(db, `mutasi/${userid}`)), txRecord);
+
+          lastClaimTx = txRecord;
+          localStorage.setItem("lastTransaction", JSON.stringify(txRecord));
+
+          document.getElementById("pinModal").classList.remove("open");
+          document.getElementById("successDesc").textContent =
+            `Kamu berhasil menukarkan ${formatNum(selectedReward.points)} Poin untuk ${selectedReward.title}.`;
+          document.getElementById("successCode").textContent = voucherCode;
+          document.getElementById("successModal").classList.add("open");
+        } catch (err) {
+          console.error("Klaim reward gagal:", err);
+          pinErr.textContent = "Terjadi kesalahan saat memproses klaim.";
+          pinErr.style.display = "block";
+        } finally {
+          isClaiming = false;
+          btn.disabled = false;
+          btn.textContent = "Konfirmasi & Klaim";
+        }
+      });
+    }
+
+
+    (() => {
+  const isEditable = (el) =>
+    el && el.closest('input, textarea, [contenteditable="true"], [data-allow-copy="true"]');
+
+  // Blok klik kanan / long-press menu (kecuali di input/textarea)
+  document.addEventListener('contextmenu', (e) => {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+  }, { capture: true });
+
+  // Blok drag gambar
+  document.addEventListener('dragstart', (e) => {
+    if (e.target && e.target.closest('img, svg')) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+
+  // Blok Ctrl+C / Cmd+C / Ctrl+U / Ctrl+S (kecuali di input/textarea)
+  document.addEventListener('keydown', (e) => {
+    if (isEditable(e.target)) return;
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 's', 'u'].includes(key)) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+})();
+
+
+
+  </script>
+</body>
+</html>

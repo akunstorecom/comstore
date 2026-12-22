@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Favorit - JakOne Mobile</title>
+
+  <!-- Ikon Tab Browser, Desktop Shortcut & PWA -->
+  <link rel="icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#a22026">
+  <meta name="msapplication-TileImage" content="assets/images/logo-akOne-Mobile.png">
+
+  <!-- Preview Logo saat Link Disalin / Dikirim ke WhatsApp (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile">
+  <meta property="og:title" content="Favorit - JakOne Mobile">
+  <meta property="og:description" content="Akses cepat daftar rekening, nomor tujuan, dan layanan favorit di JakOne Mobile.">
+  <meta property="og:image" content="assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+
+  <!-- Twitter / Link Card Fallback -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Favorit - JakOne Mobile">
+  <meta name="twitter:description" content="Akses cepat daftar rekening, nomor tujuan, dan layanan favorit di JakOne Mobile.">
+  <meta name="twitter:image" content="assets/images/logo-akOne-Mobile.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+
+
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+img,
+svg {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+input,
+textarea,
+[contenteditable="true"],
+[data-allow-copy="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+
+    :root {
+      --jk-maroon: #910505;
+      --jk-maroon-dark: #5e0000;
+      --jk-bg: #f3f4f6;
+      --jk-card: #ffffff;
+      --jk-text: #111827;
+      --jk-muted: #6b7280;
+      --jk-border: #e5e7eb;
+      --jk-ok: #15803d;
+      --jk-fail: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Roboto', 'Arial', sans-serif;
+      background: var(--jk-bg);
+      color: var(--jk-text);
+      padding-bottom: 96px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .fav-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #a22026;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(145, 5, 5, 0.24);
+    }
+
+    .fav-header a {
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .fav-header-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .fav-add-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .fav-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+
+    .fav-hero {
+      background:
+        radial-gradient(circle at 90% 18%, rgba(255, 255, 255, 0.16), transparent 45%),
+        linear-gradient(135deg, #9d0606 0%, #6d0101 62%, #430000 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 15px 16px;
+      box-shadow: 0 12px 26px rgba(109, 1, 1, 0.22);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .fav-hero-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .fav-hero-sub {
+      font-size: 11.5px;
+      opacity: 0.9;
+    }
+
+    .fav-count-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .search-input {
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--jk-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--jk-text);
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .search-input:focus {
+      border-color: var(--jk-maroon);
+      box-shadow: 0 0 0 3px rgba(145, 5, 5, 0.08);
+    }
+
+    .cat-chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .cat-chips::-webkit-scrollbar { display: none; }
+
+    .cat-chip {
+      border: 1px solid var(--jk-border);
+      background: #fff;
+      color: #374151;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-chip.active {
+      background: var(--jk-maroon);
+      border-color: var(--jk-maroon);
+      color: #fff;
+    }
+
+    .fav-card {
+      background: var(--jk-card);
+      border: 1px solid var(--jk-border);
+      border-radius: 15px;
+      padding: 12px 13px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .fav-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .fav-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 15px;
+      background: #fef2f2;
+      color: var(--jk-maroon);
+      border: 1px solid #fee2e2;
+    }
+
+    .fav-icon.ewallet {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #dbeafe;
+    }
+
+    .fav-icon.tagihan {
+      background: #f0fdf4;
+      color: var(--jk-ok);
+      border-color: #dcfce7;
+    }
+
+    .fav-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--jk-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fav-detail {
+      font-size: 11.5px;
+      color: var(--jk-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fav-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--jk-maroon);
+      background: #fef2f2;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .fav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-pay {
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 11px;
+      background: var(--jk-maroon);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-del {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid #fee2e2;
+      background: #fff;
+      color: var(--jk-fail);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-box {
+      background: #fff;
+      border: 1px dashed #d1d5db;
+      border-radius: 16px;
+      padding: 26px 16px;
+      text-align: center;
+      color: var(--jk-muted);
+      font-size: 12.5px;
+    }
+
+    /* Modal Tambah Favorit */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 9998;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border-radius: 22px 22px 0 0;
+      padding: 18px 18px 26px;
+      box-shadow: 0 -12px 36px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      border: 0;
+      background: #f3f4f6;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .field-group { margin-bottom: 10px; }
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+    .field-control {
+      width: 100%;
+      border: 1.5px solid var(--jk-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+      background: #fff;
+    }
+    .field-control:focus { border-color: var(--jk-maroon); }
+
+    .btn-save {
+      width: 100%;
+      border: 0;
+      border-radius: 13px;
+      padding: 12px;
+      background: linear-gradient(135deg, var(--jk-maroon) 0%, var(--jk-maroon-dark) 100%);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Skeleton / Fake Card Loading Shimmer ala Shopee */
+    @keyframes shopeeShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .skel-only { display: none; }
+    body.is-loading .skel-only { display: block; }
+    body.is-loading .real-only { display: none !important; }
+
+    .shimmer {
+      background: linear-gradient(90deg, #eceff3 25%, #f7f8fa 37%, #eceff3 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+
+    .skel-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 12px 13px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .skel-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .skel-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .skel-line { height: 11px; border-radius: 999px; }
+    .skel-line.w-60 { width: 60%; }
+    .skel-line.w-40 { width: 40%; }
+  </style>
+</head>
+<body class="is-loading">
+  <header class="fav-header">
+    <a href="index.html">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      <span>Kembali</span>
+    </a>
+    <div class="fav-header-title">Daftar Favorit</div>
+    <button type="button" class="fav-add-btn" id="openAddFavBtn" title="Tambah Favorit" aria-label="Tambah Favorit">
+      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+    </button>
+  </header>
+
+  <main class="fav-wrap">
+    <section class="fav-hero">
+      <div>
+        <div class="fav-hero-title">Transaksi Tersimpan</div>
+        <div class="fav-hero-sub">Transfer cepat, e-wallet, dan tagihan rutin</div>
+      </div>
+      <div class="fav-count-pill" id="favCountPill">0 Tersimpan</div>
+    </section>
+
+    <input id="searchFav" class="search-input" type="search" placeholder="Cari nama, bank, atau nomor tujuan...">
+
+    <div class="cat-chips" id="catChips">
+      <button type="button" class="cat-chip active" data-cat="ALL">Semua</button>
+      <button type="button" class="cat-chip" data-cat="TRANSFER">Transfer Bank</button>
+      <button type="button" class="cat-chip" data-cat="EWALLET">E-Wallet</button>
+      <button type="button" class="cat-chip" data-cat="TAGIHAN">Tagihan & Pulsa</button>
+    </div>
+
+    <div class="skel-only">
+      <div class="skel-card"><div class="skel-icon shimmer"></div><div class="skel-lines"><div class="skel-line w-60 shimmer"></div><div class="skel-line w-40 shimmer"></div></div></div>
+      <div class="skel-card"><div class="skel-icon shimmer"></div><div class="skel-lines"><div class="skel-line w-60 shimmer"></div><div class="skel-line w-40 shimmer"></div></div></div>
+      <div class="skel-card"><div class="skel-icon shimmer"></div><div class="skel-lines"><div class="skel-line w-60 shimmer"></div><div class="skel-line w-40 shimmer"></div></div></div>
+    </div>
+
+    <div id="favList" class="real-only"></div>
+  </main>
+
+  <!-- Modal Tambah Favorit -->
+  <div class="modal-backdrop" id="addFavModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Tambah Tujuan Favorit</h3>
+        <button type="button" class="modal-close" id="closeAddFavModal">✕</button>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="favKategori">Kategori</label>
+        <select id="favKategori" class="field-control">
+          <option value="TRANSFER">Transfer Bank</option>
+          <option value="EWALLET">E-Wallet</option>
+          <option value="TAGIHAN">Tagihan & Pulsa</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="favNama">Nama / Alias</label>
+        <input id="favNama" class="field-control" type="text" placeholder="Contoh: Ibu / Listrik Rumah">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="favProvider">Bank / Penyedia</label>
+        <input id="favProvider" class="field-control" type="text" placeholder="Contoh: Bank DKI / GoPay / PLN">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="favNomor">Nomor Rekening / HP / ID Pelanggan</label>
+        <input id="favNomor" class="field-control" type="text" inputmode="numeric" placeholder="Contoh: 12023456789">
+      </div>
+      <button type="button" class="btn-save" id="saveFavBtn">Simpan Favorit</button>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-item" onclick="window.location.href='index.html'" style="cursor:pointer;">
+      <img src="assets/images/app.png" class="gray-icon" alt="Beranda">
+      <span>Beranda</span>
+    </div>
+    <div class="nav-item" onclick="window.location.href='mutasi.html'" style="cursor:pointer;">
+      <img src="assets/images/order-history.png" class="gray-icon" alt="Mutasi">
+      <span>Mutasi</span>
+    </div>
+    <div class="nav-item qris-btn" onclick="window.location.href='qris-scan.html'" style="cursor:pointer;">
+      <img src="assets/images/qrssss-removebg-preview.png" alt="QRIS" style="filter: brightness(0) invert(1); width: 25px; height: 25px;">
+    </div>
+
+    <div class="nav-item active" onclick="window.location.href='favorit.html'" style="cursor:pointer;">
+      <img src="assets/images/heart.png" class="gray-icon" alt="Favorit">
+      <span>Favorit</span>
+    </div>
+    <div class="nav-item" onclick="window.location.href='akun.html'" style="cursor:pointer;">
+      <img src="assets/images/account.png" class="gray-icon" alt="Akun">
+      <span>Akun</span>
+    </div>
+  </nav>
+
+  <script src="assets/js/app.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getDatabase, ref, onValue, push, set, remove } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+      authDomain: "jakone2-3427c.firebaseapp.com",
+      databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "jakone2-3427c",
+      storageBucket: "jakone2-3427c.firebasestorage.app",
+      messagingSenderId: "60667149890",
+      appId: "1:60667149890:web:38068cce857f336627f7db"
+    };
+
+    const STARTER_FAVS = [
+      { id: "d1", kategori: "TRANSFER", nama: "Rekening Utama DKI", provider: "Bank DKI", nomor: "10123456789" },
+      { id: "d2", kategori: "EWALLET", nama: "Dompet Harian", provider: "GoPay", nomor: "081234567890" },
+      { id: "d3", kategori: "TAGIHAN", nama: "Listrik Rumah", provider: "PLN Prabayar", nomor: "52109876543" }
+    ];
+
+    let favItems = [];
+    let selectedCat = "ALL";
+    let searchText = "";
+    let db = null;
+    let userid = "";
+
+    function hideSkeleton() {
+      document.body.classList.remove("is-loading");
+    }
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function catLabel(cat) {
+      if (cat === "EWALLET") return "E-Wallet";
+      if (cat === "TAGIHAN") return "Tagihan & Pulsa";
+      return "Transfer Bank";
+    }
+
+    function goTransaksi(item) {
+      localStorage.setItem("jakone_selected_favorite", JSON.stringify(item));
+      if (item.kategori === "EWALLET") {
+        window.location.href = "topup.html";
+      } else if (item.kategori === "TAGIHAN") {
+        window.location.href = "pulsa.html";
+      } else {
+        window.location.href = "transfer.html";
+      }
+    }
+
+    function renderFavorit() {
+      const listEl = document.getElementById("favList");
+      const pillEl = document.getElementById("favCountPill");
+      const q = searchText.trim().toLowerCase();
+
+      const filtered = favItems.filter((item) => {
+        if (selectedCat !== "ALL" && item.kategori !== selectedCat) return false;
+        if (!q) return true;
+        return [item.nama, item.provider, item.nomor].join(" ").toLowerCase().includes(q);
+      });
+
+      pillEl.textContent = `${filtered.length} Tersimpan`;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-box">Belum ada daftar favorit pada kategori ini.<br>Tekan tombol <b>+</b> di pojok kanan atas untuk menambah.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      filtered.forEach((item) => {
+        const iconClass = item.kategori === "EWALLET" ? "ewallet" : item.kategori === "TAGIHAN" ? "tagihan" : "";
+        const iconFa = item.kategori === "EWALLET" ? "fa-wallet" : item.kategori === "TAGIHAN" ? "fa-bolt" : "fa-building-columns";
+
+        const card = document.createElement("div");
+        card.className = "fav-card";
+        card.innerHTML = `
+          <div class="fav-left">
+            <div class="fav-icon ${iconClass}"><i class="fa-solid ${iconFa}" aria-hidden="true"></i></div>
+            <div style="min-width:0;">
+              <div class="fav-name">${escapeHtml(item.nama)}</div>
+              <div class="fav-detail">${escapeHtml(item.provider)} • ${escapeHtml(item.nomor)}</div>
+              <span class="fav-tag">${escapeHtml(catLabel(item.kategori))}</span>
+            </div>
+          </div>
+          <div class="fav-actions">
+            <button type="button" class="btn-pay">Bayar</button>
+            <button type="button" class="btn-del" title="Hapus" aria-label="Hapus favorit">
+              <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+            </button>
+          </div>
+        `;
+
+        card.querySelector(".fav-left").addEventListener("click", () => goTransaksi(item));
+        card.querySelector(".btn-pay").addEventListener("click", () => goTransaksi(item));
+        card.querySelector(".btn-del").addEventListener("click", async () => {
+          if (db && userid && !String(item.id).startsWith("d")) {
+            try { await remove(ref(db, `favorit/${userid}/${item.id}`)); } catch (_) {}
+          }
+          favItems = favItems.filter((x) => x.id !== item.id);
+          localStorage.setItem("jakone_favorit_cache", JSON.stringify(favItems));
+          renderFavorit();
+        });
+
+        listEl.appendChild(card);
+      });
+    }
+
+    document.getElementById("searchFav").addEventListener("input", (e) => {
+      searchText = e.target.value || "";
+      renderFavorit();
+    });
+
+    document.getElementById("catChips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-chip");
+      if (!btn) return;
+      selectedCat = btn.dataset.cat || "ALL";
+      document.querySelectorAll("#catChips .cat-chip").forEach((c) => c.classList.toggle("active", c === btn));
+      renderFavorit();
+    });
+
+    const addModal = document.getElementById("addFavModal");
+    document.getElementById("openAddFavBtn").addEventListener("click", () => addModal.classList.add("open"));
+    document.getElementById("closeAddFavModal").addEventListener("click", () => addModal.classList.remove("open"));
+    addModal.addEventListener("click", (e) => { if (e.target === addModal) addModal.classList.remove("open"); });
+
+    document.getElementById("saveFavBtn").addEventListener("click", async () => {
+      const kategori = document.getElementById("favKategori").value;
+      const nama = document.getElementById("favNama").value.trim();
+      const provider = document.getElementById("favProvider").value.trim() || "Bank DKI";
+      const nomor = document.getElementById("favNomor").value.trim();
+
+      if (!nama || !nomor) {
+        alert("Nama dan nomor tujuan wajib diisi.");
+        return;
+      }
+
+      const payload = { kategori, nama, provider, nomor, createdAt: Date.now() };
+      if (db && userid) {
+        try {
+          const newRef = push(ref(db, `favorit/${userid}`));
+          await set(newRef, payload);
+        } catch (_) {}
+      } else {
+        favItems.unshift({ id: "local_" + Date.now(), ...payload });
+        localStorage.setItem("jakone_favorit_cache", JSON.stringify(favItems));
+        renderFavorit();
+      }
+
+      document.getElementById("favNama").value = "";
+      document.getElementById("favProvider").value = "";
+      document.getElementById("favNomor").value = "";
+      addModal.classList.remove("open");
+    });
+
+    let cachedAccount = null;
+    try { cachedAccount = JSON.parse(localStorage.getItem("jakone_active_account") || "null"); } catch (_) {}
+    userid = localStorage.getItem("jakone_saved_userid") || cachedAccount?.userid || "";
+
+    try {
+      const localFav = JSON.parse(localStorage.getItem("jakone_favorit_cache") || "null");
+      favItems = Array.isArray(localFav) && localFav.length ? localFav : STARTER_FAVS;
+    } catch (_) {
+      favItems = STARTER_FAVS;
+    }
+
+    const fallbackTimer = setTimeout(() => {
+      renderFavorit();
+      hideSkeleton();
+    }, 5000);
+
+    if (!userid) {
+      renderFavorit();
+      clearTimeout(fallbackTimer);
+      hideSkeleton();
+    } else {
+      const app = initializeApp(firebaseConfig);
+      db = getDatabase(app, firebaseConfig.databaseURL);
+
+      onValue(ref(db, `favorit/${userid}`), (snap) => {
+        if (snap.exists()) {
+          const raw = snap.val() || {};
+          favItems = Object.entries(raw)
+            .map(([id, v]) => ({ id, ...v }))
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          localStorage.setItem("jakone_favorit_cache", JSON.stringify(favItems));
+        }
+        renderFavorit();
+        clearTimeout(fallbackTimer);
+        hideSkeleton();
+      }, () => {
+        renderFavorit();
+        clearTimeout(fallbackTimer);
+        hideSkeleton();
+      });
+    }
+
+
+    (() => {
+  const isEditable = (el) =>
+    el && el.closest('input, textarea, [contenteditable="true"], [data-allow-copy="true"]');
+
+  // Blok klik kanan / long-press menu (kecuali di input/textarea)
+  document.addEventListener('contextmenu', (e) => {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+  }, { capture: true });
+
+  // Blok drag gambar
+  document.addEventListener('dragstart', (e) => {
+    if (e.target && e.target.closest('img, svg')) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+
+  // Blok Ctrl+C / Cmd+C / Ctrl+U / Ctrl+S (kecuali di input/textarea)
+  document.addEventListener('keydown', (e) => {
+    if (isEditable(e.target)) return;
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 's', 'u'].includes(key)) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+})();
+
+  </script>
+</body>
+</html>

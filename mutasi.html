@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mutasi - JakOne Mobile</title>
+
+  <!-- Ikon Tab Browser, Desktop Shortcut & PWA -->
+  <link rel="icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#b11212">
+  <meta name="msapplication-TileImage" content="assets/images/logo-akOne-Mobile.png">
+
+  <!-- Preview Logo saat Link Disalin / Dikirim ke WhatsApp (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile">
+  <meta property="og:title" content="Mutasi - JakOne Mobile">
+  <meta property="og:description" content="Pantau riwayat transaksi masuk dan keluar, mutasi rekening, serta bukti pembayaran di JakOne Mobile.">
+  <meta property="og:image" content="assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+
+  <!-- Twitter / Link Card Fallback -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mutasi - JakOne Mobile">
+  <meta name="twitter:description" content="Pantau riwayat transaksi masuk dan keluar, mutasi rekening, serta bukti pembayaran di JakOne Mobile.">
+  <meta name="twitter:image" content="assets/images/logo-akOne-Mobile.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/mutasi.css">
+  <style>
+
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+img,
+svg {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+input,
+textarea,
+[contenteditable="true"],
+[data-allow-copy="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+
+
+    :root {
+      --jk-maroon: #910505;
+      --jk-maroon-dark: #630000;
+      --jk-bg: #f3f4f6;
+      --jk-card: #ffffff;
+      --jk-text: #111827;
+      --jk-muted: #6b7280;
+      --jk-border: #e5e7eb;
+      --jk-ok: #15803d;
+      --jk-ok-bg: #dcfce7;
+      --jk-pulsa: #1d4ed8;
+      --jk-pulsa-bg: #dbeafe;
+      --jk-fail: #b91c1c;
+      --jk-fail-bg: #fee2e2;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--jk-bg);
+      color: var(--jk-text);
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-header {
+      background:#b11212;
+      box-shadow: 0 4px 14px rgba(145, 5, 5, 0.22);
+    }
+
+    .mutasi-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+
+    /* Ringkasan Mutasi ala JakOne */
+    .summary-card {
+      background: linear-gradient(135deg, #9d0606 0%, #6d0101 65%, #460000 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 15px 16px;
+      box-shadow: 0 10px 24px rgba(109, 1, 1, 0.24);
+      margin-bottom: 12px;
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      opacity: 0.92;
+      margin-bottom: 10px;
+      letter-spacing: 0.2px;
+    }
+
+    .summary-rek {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.72fr;
+      gap: 10px;
+    }
+
+    .summary-item {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 9px 10px;
+    }
+
+    .summary-label {
+      font-size: 10px;
+      opacity: 0.85;
+      margin-bottom: 3px;
+    }
+
+    .summary-val {
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Filter Bar */
+    .mutasi-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .month-badge {
+      background: #fff;
+      border: 1px solid var(--jk-border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--jk-maroon);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-bulan-btn {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 6px 10px;
+      background: #fff;
+      cursor: pointer;
+      position: relative;
+      z-index: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #374151;
+    }
+
+    .filter-dropdown {
+      display: none;
+      position: absolute;
+      top: 40px;
+      right: 0;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      min-width: 175px;
+      max-height: 260px;
+      overflow-y: auto;
+      z-index: 6000;
+    }
+
+    .filter-dropdown.open {
+      display: block;
+    }
+
+    .filter-opt {
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1f2937;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-opt:hover {
+      background: #fef2f2;
+      color: var(--jk-maroon);
+    }
+
+    .filter-opt.active {
+      background: #fef2f2;
+      color: var(--jk-maroon);
+      font-weight: 800;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      box-sizing: border-box;
+      background: #fff;
+      border: 1px solid var(--jk-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--jk-text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--jk-maroon);
+      box-shadow: 0 0 0 3px rgba(145, 5, 5, 0.08);
+    }
+
+    .type-chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .type-chips::-webkit-scrollbar { display: none; }
+
+    .type-chip {
+      border: 1px solid var(--jk-border);
+      background: #fff;
+      color: #374151;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .type-chip.active {
+      background: var(--jk-maroon);
+      border-color: var(--jk-maroon);
+      color: #fff;
+    }
+
+    .date-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--jk-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 12px 2px 6px;
+    }
+
+    .mutasi-row {
+      background: var(--jk-card);
+      border: 1px solid #ffffff;
+      border-radius: 13px;
+      padding: 12px 13px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .mutasi-row:active {
+      transform: scale(0.99);
+      border-color: rgba(145, 5, 5, 0.35);
+    }
+
+    .tx-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .tx-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #fafafa;
+      color: var(--jk-maroon);
+      font-size: 14px;
+      overflow: hidden;
+    }
+
+    .tx-avatar img.tx-logo-img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .tx-avatar.in {
+      background: #fafafa;
+      border-color: #fafafa;
+      color: var(--jk-ok);
+    }
+
+    .tx-avatar.pulsa {
+      background: #fafafa;
+      border-color: #bfdbfe;
+      color: var(--jk-pulsa);
+    }
+
+    .tx-avatar.fail {
+      background: var(--jk-fail-bg);
+      border-color: #fecaca;
+      color: var(--jk-fail);
+    }
+
+    .tx-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--jk-text);
+      margin-bottom: 2px;
+    }
+
+    .tx-sub {
+      font-size: 11.5px;
+      color: #4b5563;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 215px;
+    }
+
+    .tx-meta {
+      font-size: 10px;
+      color: var(--jk-muted);
+      margin-top: 2px;
+    }
+
+    .tx-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .tx-amount {
+      font-weight: 800;
+      font-size: 12.5px;
+      letter-spacing: -0.1px;
+    }
+
+    .tx-time {
+      font-size: 10px;
+      color: var(--jk-muted);
+      margin-top: 2px;
+    }
+
+    .badge-ok, .badge-pulsa, .badge-fail {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+
+    .badge-ok {
+      background: var(--jk-ok-bg);
+      color: var(--jk-ok);
+    }
+
+    .badge-pulsa {
+      background: var(--jk-ok-bg);
+      color: var(--jk-ok);
+    }
+
+    .badge-fail {
+      background: var(--jk-fail-bg);
+      color: var(--jk-fail);
+    }
+
+    .empty-box {
+      background: #fff;
+      border: 1px dashed #d1d5db;
+      border-radius: 14px;
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--jk-muted);
+      font-size: 12.5px;
+    }
+
+    /* Skeleton / Fake Card Loading Shimmer ala Shopee */
+    @keyframes shopeeShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .skel-only {
+      display: none;
+    }
+
+    body.is-loading .skel-only {
+      display: block;
+    }
+
+    body.is-loading .real-only {
+      display: none !important;
+    }
+
+    .shimmer {
+      background: linear-gradient(90deg, #eceff3 25%, #f7f8fa 37%, #eceff3 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+
+    .shimmer-dark {
+      background: linear-gradient(90deg, rgba(255,255,255,0.14) 25%, rgba(255,255,255,0.34) 37%, rgba(255,255,255,0.14) 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+
+    .skel-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.72fr;
+      gap: 10px;
+    }
+
+    .skel-summary-box {
+      height: 48px;
+      border-radius: 11px;
+    }
+
+    .skel-tx-card {
+      background: #fff;
+      border-radius: 13px;
+      padding: 12px 13px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035);
+    }
+
+    .skel-tx-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .skel-tx-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      flex-shrink: 0;
+    }
+
+    .skel-lines {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .skel-line {
+      height: 11px;
+      border-radius: 999px;
+    }
+
+    .skel-line.w-60 { width: 60%; }
+    .skel-line.w-40 { width: 40%; }
+    .skel-line.w-80 { width: 80px; }
+
+
+
+    .tx-avatar img.tx-logo-red {
+  filter: brightness(0) saturate(100%) invert(10%) sepia(92%) saturate(5884%) hue-rotate(356deg) brightness(62%) contrast(116%);
+}
+
+.tx-avatar img.tx-logo-green {
+  filter: brightness(0) saturate(100%) invert(35%) sepia(79%) saturate(653%) hue-rotate(103deg) brightness(94%) contrast(94%);
+}
+
+
+  </style>
+</head>
+<body class="is-loading">
+<div class="page-header">
+  <a href="index.html"></a>
+  <span>Mutasi Rekening</span>
+</div>
+
+<div class="mutasi-wrap" id="mutasiWrap">
+  <div class="summary-card">
+    <div class="summary-top">
+      <span id="summaryAccountName">Rekening JakOne</span>
+      <span class="summary-rek" id="summaryPeriod">Bulan Terbaru</span>
+    </div>
+
+    <div class="skel-only">
+      <div class="skel-summary-grid">
+        <div class="skel-summary-box shimmer-dark"></div>
+        <div class="skel-summary-box shimmer-dark"></div>
+        <div class="skel-summary-box shimmer-dark"></div>
+      </div>
+    </div>
+
+    <div class="summary-grid real-only">
+      <div class="summary-item">
+        <div class="summary-label">Uang Masuk</div>
+        <div class="summary-val" id="sumMasuk">Rp 0</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-label">Uang Keluar</div>
+        <div class="summary-val" id="sumKeluar">Rp 0</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-label">Transaksi</div>
+        <div class="summary-val" id="sumCount">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mutasi-filter-bar">
+    <div class="month-badge">
+      <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+      <span id="currentMonth">Memuat...</span>
+    </div>
+    <button type="button" id="filterBulan" class="filter-bulan-btn" aria-expanded="false">
+      <img src="assets/images/filter.png" alt="Filter" style="height:17px;width:auto;" onerror="this.style.display='none'">
+      <span>Periode</span>
+      <div id="filterDropdownBulan" class="filter-dropdown" role="menu"></div>
+    </button>
+  </div>
+
+  <div class="search-input-wrap">
+    <input id="searchMutasi" class="search-input" type="search" placeholder="Cari transaksi disini">
+  </div>
+
+  <div class="type-chips" id="typeChips">
+    <button type="button" class="type-chip active" data-type="ALL">Semua</button>
+    <button type="button" class="type-chip" data-type="IN">Uang Masuk</button>
+    <button type="button" class="type-chip" data-type="OUT">Transfer Keluar</button>
+    <button type="button" class="type-chip" data-type="PULSA">Pulsa</button>
+    <button type="button" class="type-chip" data-type="FAIL">Gagal</button>
+  </div>
+
+  <div class="skel-only">
+    <div class="skel-tx-card">
+      <div class="skel-tx-left">
+        <div class="skel-tx-icon shimmer"></div>
+        <div class="skel-lines">
+          <div class="skel-line w-60 shimmer"></div>
+          <div class="skel-line w-40 shimmer"></div>
+        </div>
+      </div>
+      <div class="skel-line w-80 shimmer"></div>
+    </div>
+    <div class="skel-tx-card">
+      <div class="skel-tx-left">
+        <div class="skel-tx-icon shimmer"></div>
+        <div class="skel-lines">
+          <div class="skel-line w-60 shimmer"></div>
+          <div class="skel-line w-40 shimmer"></div>
+        </div>
+      </div>
+      <div class="skel-line w-80 shimmer"></div>
+    </div>
+    <div class="skel-tx-card">
+      <div class="skel-tx-left">
+        <div class="skel-tx-icon shimmer"></div>
+        <div class="skel-lines">
+          <div class="skel-line w-60 shimmer"></div>
+          <div class="skel-line w-40 shimmer"></div>
+        </div>
+      </div>
+      <div class="skel-line w-80 shimmer"></div>
+    </div>
+  </div>
+
+  <div id="mutasiList" class="real-only">
+    <div class="empty-box">Memuat mutasi akun...</div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-item ">
+    <img src="assets/images/app.png" class="gray-icon" alt="Beranda">
+    <span>Beranda</span>
+  </a>
+  <a href="mutasi.html" class="nav-item active">
+    <img src="assets/images/order-history.png" class="gray-icon" alt="Mutasi">
+    <span>Mutasi</span>
+  </a>
+    <div class="nav-item qris-btn" onclick="window.location.href='qris-scan.html'" style="cursor:pointer;">
+      <img src="assets/images/qrssss-removebg-preview.png" alt="QRIS" style="filter: brightness(0) invert(1); width: 25px; height: 25px;">
+    </div>
+
+  <div class="nav-item" onclick="window.location.href='favorit.html'" style="cursor:pointer;">
+    <img src="assets/images/heart.png" class="gray-icon" alt="Favorit">
+    <span>Favorit</span>
+  </div>
+
+  <a href="akun.html" class="nav-item ">
+    <img src="assets/images/account.png" class="gray-icon" alt="Akun">
+    <span>Akun</span>
+  </a>
+</nav>
+
+<!-- QR Scanner Overlay -->
+<div id="qrisScanner" style="display:none;position:fixed;inset:0;background:black;z-index:9999;overflow:hidden;">
+  <video id="cameraPreview" autoplay playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;"></video>
+  <div onclick="closeScanner()" style="position:absolute;top:55px;left:10px;color:white;font-size:15px;font-weight:bold;z-index:999;cursor:pointer;">← Kembali</div>
+  <img src="assets/images/qr-code.png" style="position:absolute;top:55px;right:10px;width:40px;z-index:999;background:#fff;border-radius:10px;">
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:260px;height:260px;border:3px solid #00ffcc;border-radius:20px;z-index:5;overflow:hidden;">
+    <div class="scan-line"></div>
+  </div>
+  <label style="position:absolute;bottom:25px;left:20px;background:#6f0000;padding:10px 15px;border-radius:10px;color:white;cursor:pointer;z-index:10;">
+    Gambar <input type="file" accept="image/png" style="display:none;">
+  </label>
+</div>
+
+<script src="assets/js/app.js"></script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+  import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+    authDomain: "jakone2-3427c.firebaseapp.com",
+    databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "jakone2-3427c",
+    storageBucket: "jakone2-3427c.firebasestorage.app",
+    messagingSenderId: "60667149890",
+    appId: "1:60667149890:web:38068cce857f336627f7db"
+  };
+
+  const BULAN_ID = [
+    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+    "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+  ];
+
+  const DEFAULT_MONTHS = [
+    "Desember 2026", "November 2026", "Oktober 2026", "September 2026",
+    "Agustus 2026", "Juli 2026", "Juni 2026", "Desember 2025"
+  ];
+
+  let allMutasi = [];
+  let selectedMonth = null; // null = otomatis ikuti bulan terbaru
+  let userPickedMonth = false;
+  let selectedType = "ALL";
+  let searchQuery = "";
+
+  function hideSkeleton() {
+    document.body.classList.remove("is-loading");
+  }
+
+  function formatRupiah(n) {
+    return "Rp " + Number(n || 0).toLocaleString("id-ID");
+  }
+
+  function maskPhone(raw) {
+    const s = String(raw || "").trim();
+    if (!s || s === "-") return "-";
+    if (s.length <= 4) return s[0] + "***";
+    if (s.length <= 7) return s.slice(0, 2) + "***" + s.slice(-2);
+    return s.slice(0, 4) + "***" + s.slice(-3);
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function getDateInfo(tx) {
+    const rawDate = tx.createdAt ? new Date(tx.createdAt) : null;
+    if (rawDate && !Number.isNaN(rawDate.getTime())) {
+      const tgl = String(rawDate.getDate()).padStart(2, "0");
+      const bulanIdx = rawDate.getMonth();
+      const bulanNama = BULAN_ID[bulanIdx];
+      const tahun = rawDate.getFullYear();
+      const jam = String(rawDate.getHours()).padStart(2, "0") + ":" + String(rawDate.getMinutes()).padStart(2, "0");
+      return {
+        label: `${bulanNama} ${tahun}`,
+        sortKey: tahun * 100 + bulanIdx,
+        groupKey: `${tgl} ${bulanNama} ${tahun}`,
+        jamWib: `${jam} WIB`,
+        ts: rawDate.getTime()
+      };
+    }
+    return {
+      label: "Semua Bulan",
+      sortKey: -1,
+      groupKey: "Riwayat Transaksi",
+      jamWib: "WIB",
+      ts: 0
+    };
+  }
+
+  function classifyTx(tx) {
+    const statusUpper = String(tx.status || "").toUpperCase();
+    const isFail = statusUpper === "GAGAL";
+
+    const isPulsa =
+      String(tx.kategori || "").toUpperCase() === "PULSA" ||
+      /^PLS/i.test(String(tx.ref || "")) ||
+      /^PULSA\b/i.test(String(tx.bank || ""));
+
+    const isIncoming =
+      !isPulsa &&
+      (
+        String(tx.tipe || "").toLowerCase() === "masuk" ||
+        (
+          String(tx.tipe || "").toLowerCase() !== "keluar" &&
+          Boolean(tx.pengirimNama) &&
+          tx.pengirimUserid &&
+          tx.userid &&
+          tx.pengirimUserid !== tx.userid
+        )
+      );
+
+    let kind = "OUT";
+    if (isFail) kind = "FAIL";
+    else if (isPulsa) kind = "PULSA";
+    else if (isIncoming) kind = "IN";
+
+    return { kind, isFail, isPulsa, isIncoming };
+  }
+
+  function bukaBukti(tx) {
+    localStorage.setItem("lastTransaction", JSON.stringify(tx));
+    window.location.href = "bukti-transfer.html";
+  }
+
+  function buildMonthDropdown() {
+    const dd = document.getElementById("filterDropdownBulan");
+    if (!dd) return;
+
+    const map = new Map();
+    allMutasi.forEach((tx) => {
+      if (tx._meta.sortKey >= 0) {
+        map.set(tx._meta.label, tx._meta.sortKey);
+      }
+    });
+
+    const dataMonths = Array.from(map.entries())
+      .sort((a, b) => b[1] - a[1])
+      .map(([label]) => label);
+
+    const months = ["Semua Bulan", ...new Set([...dataMonths, ...DEFAULT_MONTHS])];
+    const active = selectedMonth || "Semua Bulan";
+
+    dd.innerHTML = months.map((m) => `
+      <div class="filter-opt ${m === active ? "active" : ""}" data-month="${escapeHtml(m)}">
+        <span>${escapeHtml(m)}</span>
+        ${m === active ? '<i class="fa-solid fa-check" aria-hidden="true"></i>' : ""}
+      </div>
+    `).join("");
+
+    dd.querySelectorAll(".filter-opt").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const m = el.dataset.month;
+        userPickedMonth = true;
+        selectedMonth = m;
+        dd.classList.remove("open");
+        document.getElementById("filterBulan")?.setAttribute("aria-expanded", "false");
+        renderMutasi();
+      });
+    });
+  }
+
+  function syncLatestMonth() {
+    if (userPickedMonth) return;
+    const latestTx = allMutasi.find((tx) => tx._meta.sortKey >= 0);
+    selectedMonth = latestTx ? latestTx._meta.label : "Semua Bulan";
+  }
+
+  function updateSummary(items, activeMonthLabel) {
+    let masuk = 0;
+    let keluar = 0;
+
+    items.forEach((tx) => {
+      const { kind } = classifyTx(tx);
+      if (kind === "FAIL") return;
+      const nominal = Number(tx.totalPotong ?? tx.nominal ?? tx.nom ?? 0);
+      if (kind === "IN") masuk += nominal;
+      else keluar += nominal; // OUT + PULSA
+    });
+
+    document.getElementById("sumMasuk").textContent = formatRupiah(masuk);
+    document.getElementById("sumKeluar").textContent = formatRupiah(keluar);
+    document.getElementById("sumCount").textContent = String(items.length);
+    document.getElementById("summaryPeriod").textContent = activeMonthLabel;
+  }
+
+  function renderMutasi() {
+    const listEl = document.getElementById("mutasiList");
+    if (!listEl) return;
+
+    const activeMonth = selectedMonth || "Semua Bulan";
+    document.getElementById("currentMonth").textContent = activeMonth;
+    buildMonthDropdown();
+
+    const q = searchQuery.trim().toLowerCase();
+
+    const filtered = allMutasi.filter((tx) => {
+      if (activeMonth !== "Semua Bulan" && tx._meta.label !== activeMonth) return false;
+
+      const { kind } = classifyTx(tx);
+      if (selectedType === "IN" && kind !== "IN") return false;
+      if (selectedType === "OUT" && kind !== "OUT") return false;
+      if (selectedType === "PULSA" && kind !== "PULSA") return false;
+      if (selectedType === "FAIL" && kind !== "FAIL") return false;
+
+      if (q) {
+        const hay = [
+          tx.namaPenerima, tx.pengirimNama, tx.nama, tx.bank, tx.nomorRek, tx.no, tx.ref, tx.catatan, tx.note
+        ].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+
+      return true;
+    });
+
+    updateSummary(filtered, activeMonth);
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="empty-box">Belum ada mutasi pada periode/filter ini.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = "";
+    let lastGroup = "";
+
+    filtered.forEach((tx) => {
+      if (tx._meta.groupKey !== lastGroup) {
+        lastGroup = tx._meta.groupKey;
+        const groupEl = document.createElement("div");
+        groupEl.className = "date-group-title";
+        groupEl.textContent = lastGroup;
+        listEl.appendChild(groupEl);
+      }
+
+      const { kind } = classifyTx(tx);
+      const nominal = Number(tx.totalPotong ?? tx.nominal ?? tx.nom ?? 0);
+      const isQris = /qris/i.test(String(tx.kategori || tx.bank || tx.catatan || tx.note || ""));
+
+      let judul = isQris ? "Pembayaran QRIS" : "Transfer Keluar";
+      let subText = `Ke <strong>${escapeHtml(tx.namaPenerima || tx.nama || "-")}</strong>`;
+      let metaText = `${escapeHtml(tx.bank || "Bank DKI")} • ${escapeHtml(tx.ref || "")}`;
+      let sign = "-";
+      let amountColor = "#910505";
+      let avatarClass = isQris ? "qris" : "";
+      let iconHtml = isQris
+        ? '<img src="assets/images/qrssss.jpg" class="tx-logo-img" alt="Pembayaran QRIS" onerror="this.style.display=\'none\'">'
+        : '<img src="assets/images/kaluar.png" class="tx-logo-img tx-logo-red" alt="Transfer Keluar" onerror="this.style.display=\'none\'">';
+
+      let badgeClass = "badge-ok";
+      let badgeText = "Berhasil";
+
+
+      if (kind === "IN") {
+        const pengirim = tx.pengirimNama || tx.dari || tx.nama || "-";
+        judul = "Uang Masuk";
+        subText = `Dari <strong>${escapeHtml(pengirim)}</strong>`;
+        metaText = `${escapeHtml(tx.bank || "Bank DKI (JakOne)")} • ${escapeHtml(tx.ref || "")}`;
+        sign = "+";
+        amountColor = "#15803d";
+        avatarClass = "in";
+        iconHtml = '<img src="assets/images/keluar.png" class="tx-logo-img tx-logo-green" alt="Uang Masuk" onerror="this.style.display=\'none\'">';
+
+      } else if (kind === "PULSA") {
+        const hpMasked = maskPhone(tx.nomorRek || tx.no || "-");
+        const produk = tx.namaPenerima || tx.nama || "Pembelian Pulsa";
+        judul = "Pembelian Pulsa";
+        subText = `<strong>${escapeHtml(hpMasked)}</strong> • ${escapeHtml(produk)}`;
+        metaText = `${escapeHtml(tx.bank || "Pulsa")} • ${escapeHtml(tx.ref || "")}`;
+        sign = "-";
+        amountColor = "#910505";
+        avatarClass = "pulsa";
+        iconHtml = '<img src="assets/images/pasca.png" class="tx-logo-img" alt="Pembelian Pulsa" onerror="this.style.display=\'none\'">';
+        badgeClass = "badge-pulsa";
+        badgeText = "Berhasil";
+      } else if (kind === "FAIL") {
+        const tujuan = tx.namaPenerima || tx.nama || "-";
+        judul = isQris ? "Pembayaran QRIS Gagal" : "Transfer Gagal";
+        subText = `Ke <strong>${escapeHtml(tujuan)}</strong>`;
+        metaText = `${escapeHtml(tx.bank || "Bank DKI")} • ${escapeHtml(tx.ref || "")}`;
+        sign = "-";
+        amountColor = "#b91c1c";
+        avatarClass = "fail";
+        iconHtml = '<img src="assets/images/gambar.png" class="tx-logo-img" alt="Transaksi Gagal" onerror="this.style.display=\'none\'">';
+        badgeClass = "badge-fail";
+        badgeText = "Gagal";
+      }
+
+      const row = document.createElement("div");
+      row.className = "mutasi-row";
+      row.style.cursor = "pointer";
+      row.innerHTML = `
+        <div class="tx-left">
+          <div class="tx-avatar ${avatarClass}">${iconHtml}</div>
+          <div style="min-width:0;">
+            <div class="tx-title">${judul}</div>
+            <div class="tx-sub">${subText}</div>
+            <div class="tx-meta">${metaText}</div>
+          </div>
+        </div>
+        <div class="tx-right">
+          <div class="tx-amount" style="color:${amountColor};">${sign}${formatRupiah(nominal)}</div>
+          <div class="tx-time">${escapeHtml(tx._meta.jamWib)}</div>
+          <div class="${badgeClass}">${badgeText}</div>
+        </div>
+      `;
+      row.addEventListener("click", () => bukaBukti(tx));
+      listEl.appendChild(row);
+    });
+  }
+
+  const filterBtn = document.getElementById("filterBulan");
+  const filterDd = document.getElementById("filterDropdownBulan");
+
+  filterBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = filterDd?.classList.toggle("open");
+    filterBtn.setAttribute("aria-expanded", String(Boolean(open)));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (filterBtn && !filterBtn.contains(e.target)) {
+      filterDd?.classList.remove("open");
+      filterBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  document.getElementById("searchMutasi")?.addEventListener("input", (e) => {
+    searchQuery = e.target.value || "";
+    renderMutasi();
+  });
+
+  document.getElementById("typeChips")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".type-chip");
+    if (!btn) return;
+    selectedType = btn.dataset.type || "ALL";
+    document.querySelectorAll("#typeChips .type-chip").forEach((c) => {
+      c.classList.toggle("active", c === btn);
+    });
+    renderMutasi();
+  });
+
+  let cachedAccount = null;
+  try {
+    cachedAccount = JSON.parse(localStorage.getItem("jakone_active_account") || "null");
+  } catch (_) {}
+
+  if (cachedAccount) {
+    const nama = cachedAccount.namaLengkap || cachedAccount.nama || cachedAccount.email || "Rekening JakOne";
+    document.getElementById("summaryAccountName").textContent = String(nama);
+  }
+
+  const userid = localStorage.getItem("jakone_saved_userid") || cachedAccount?.userid;
+  if (!userid) {
+    window.location.href = "Login-dki.html";
+  } else {
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app, firebaseConfig.databaseURL);
+    const fallbackTimer = setTimeout(hideSkeleton, 8000);
+
+    onValue(ref(db, `rekening/${userid}`), (snap) => {
+      if (!snap.exists()) return;
+      const acc = snap.val();
+      const nama = acc.namaLengkap || acc.nama || acc.email || "Rekening JakOne";
+      document.getElementById("summaryAccountName").textContent = String(nama);
+    });
+
+    onValue(ref(db, `mutasi/${userid}`), (snap) => {
+      const val = snap.val() || {};
+      const entries = Object.entries(val).map(([key, tx]) => {
+        const item = { id: key, userid, ...tx };
+        item._meta = getDateInfo(item);
+        return item;
+      });
+      entries.sort((a, b) => b._meta.ts - a._meta.ts);
+      allMutasi = entries;
+      syncLatestMonth();
+      renderMutasi();
+      clearTimeout(fallbackTimer);
+      hideSkeleton();
+    }, (err) => {
+      console.error("Gagal memuat mutasi:", err);
+      const listEl = document.getElementById("mutasiList");
+      if (listEl) {
+        listEl.innerHTML = `<div class="empty-box" style="color:#b91c1c;">Gagal memuat mutasi dari Firebase.</div>`;
+      }
+      clearTimeout(fallbackTimer);
+      hideSkeleton();
+    });
+  }
+
+
+  (() => {
+  const isEditable = (el) =>
+    el && el.closest('input, textarea, [contenteditable="true"], [data-allow-copy="true"]');
+
+  // Blok klik kanan / long-press menu (kecuali di input/textarea)
+  document.addEventListener('contextmenu', (e) => {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+  }, { capture: true });
+
+  // Blok drag gambar
+  document.addEventListener('dragstart', (e) => {
+    if (e.target && e.target.closest('img, svg')) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+
+  // Blok Ctrl+C / Cmd+C / Ctrl+U / Ctrl+S (kecuali di input/textarea)
+  document.addEventListener('keydown', (e) => {
+    if (isEditable(e.target)) return;
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 's', 'u'].includes(key)) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+})();
+
+</script>
+</body>
+</html>

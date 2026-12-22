@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Detail Notifikasi - JakOne Mobile</title>
+  <link rel="icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#910505">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+img,
+svg {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+input,
+textarea,
+[contenteditable="true"],
+[data-allow-copy="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+
+    :root {
+      --jk-maroon: #910505;
+      --jk-maroon-dark: #5e0000;
+      --jk-bg: #f3f4f6;
+      --jk-card: #ffffff;
+      --jk-text: #111827;
+      --jk-muted: #6b7280;
+      --jk-border: #e5e7eb;
+      --jk-ok: #15803d;
+      --jk-ok-bg: #ecfdf5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+      background: var(--jk-bg);
+      color: var(--jk-text);
+      padding-bottom: 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top {
+      position: sticky; top: 0; z-index: 20;
+      background: linear-gradient(135deg, var(--jk-maroon) 0%, var(--jk-maroon-dark) 100%);
+      color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 6px 20px rgba(94, 0, 0, 0.22);
+    }
+    .back {
+      color: #fff; text-decoration: none; font-size: 13px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,0.14);
+    }
+    .back::before { content: "←"; font-weight: 800; }
+    .top-title { font-size: 15px; font-weight: 800; letter-spacing: 0.2px; }
+    .wrap { max-width: 480px; margin: 0 auto; padding: 16px; }
+    .card {
+      background: var(--jk-card); border: 1px solid var(--jk-border);
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 10px 28px rgba(15,23,42,.06);
+    }
+    .card-accent {
+      height: 5px;
+      background: linear-gradient(90deg, var(--jk-maroon) 0%, #c81e1e 55%, #f59e0b 100%);
+    }
+    .card-body { padding: 18px; }
+    .card-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 800; padding: 5px 11px;
+      border-radius: 999px; background: #fee2e2; color: var(--jk-maroon);
+      letter-spacing: 0.3px;
+    }
+    .badge.reward { background: #dcfce7; color: #15803d; }
+    .badge.iklan { background: #fce7f3; color: #9d174d; }
+    .badge.maintenance { background: #fef3c7; color: #b45309; }
+    .badge.info { background: #dbeafe; color: #1d4ed8; }
+    .status-chip {
+      font-size: 10.5px; font-weight: 700; color: var(--jk-ok);
+      background: var(--jk-ok-bg); padding: 4px 9px; border-radius: 999px;
+    }
+    h1 {
+      font-size: 19px; font-weight: 800; margin: 0 0 10px;
+      line-height: 1.35; letter-spacing: -0.2px;
+    }
+    .amount-box {
+      background: var(--jk-ok-bg); border: 1px solid #bbf7d0;
+      border-radius: 14px; padding: 12px 14px; margin: 10px 0 14px;
+      display: none; align-items: baseline; justify-content: space-between; gap: 8px;
+    }
+    .amount-label { font-size: 11px; font-weight: 700; color: #166534; text-transform: uppercase; }
+    .amount { font-size: 21px; font-weight: 800; color: var(--jk-ok); letter-spacing: -0.3px; }
+    .banner {
+      width: 100%; max-height: 210px; object-fit: cover;
+      border-radius: 14px; margin: 10px 0 16px; border: 1px solid var(--jk-border); display: none;
+    }
+    .msg {
+      font-size: 13.5px; color: #374151; line-height: 1.72;
+      margin-bottom: 18px; word-break: break-word;
+    }
+    .msg p { margin: 0 0 11px; }
+    .msg p:last-child { margin-bottom: 0; }
+
+    .meta-section-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #6b7280;
+      margin: 4px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .meta-section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e5e7eb;
+    }
+    .meta-list {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 4px 14px;
+      display: flex;
+      flex-direction: column;
+      font-size: 12.5px;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .meta-row:last-child {
+      padding-bottom: 11px;
+      border-bottom: none;
+    }
+    .meta-k {
+      color: #64748b;
+      font-weight: 600;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .meta-v {
+      font-weight: 700;
+      color: #0f172a;
+      text-align: right;
+      word-break: break-word;
+      font-variant-numeric: tabular-nums;
+    }
+    .meta-v.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+    .promo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff1f2;
+      color: #9f1239;
+      border: 1px dashed #fda4af;
+      padding: 4px 10px;
+      border-radius: 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+    .promo-chip:active { transform: scale(0.97); }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #dcfce7;
+      color: #15803d;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .status-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #16a34a;
+    }
+
+    .cta {
+      display: none; width: 100%; text-align: center; margin-top: 16px;
+      background: linear-gradient(135deg, var(--jk-maroon) 0%, var(--jk-maroon-dark) 100%);
+      color: #fff; text-decoration: none;
+      padding: 13px 16px; border-radius: 14px; font-size: 13.5px; font-weight: 800;
+      box-shadow: 0 8px 18px rgba(145, 5, 5, 0.22);
+    }
+    .监管-footer {
+      margin-top: 14px;
+      background: linear-gradient(135deg, var(--jk-maroon) 0%, var(--jk-maroon-dark) 100%);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 11.5px;
+      color: #ffffff;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(94, 0, 0, 0.16);
+    }
+    .监管-footer img {
+      height: 24px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="Notifikasi-Jakone.html"></a>
+    <div class="top-title">Detail Notifikasi</div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="badge" id="nBadge">NOTIFIKASI</span>
+          <span class="status-chip" id="nStatusChip">RESMI</span>
+        </div>
+        <h1 id="nTitle">Memuat...</h1>
+
+        <div class="amount-box" id="nAmountBox">
+          <span class="amount-label">Nominal</span>
+          <div class="amount" id="nAmount"></div>
+        </div>
+
+        <img class="banner" id="nBanner" alt="Banner">
+        <div class="msg" id="nMsg"></div>
+
+        <div class="meta-section-title">Informasi Rinci</div>
+        <div class="meta-list" id="nMeta"></div>
+        <a class="cta" id="nCta" href="#" target="_blank" rel="noopener">Buka Tautan</a>
+      </div>
+    </section>
+
+    <footer class="监管-footer" id="adGuardFooter">
+      <span>Pesan ini dilindungi dan diawasi oleh</span>
+      <img src="assets/images/logo-bi.png" alt="Logo Pengawas">
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+      authDomain: "jakone2-3427c.firebaseapp.com",
+      databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "jakone2-3427c",
+      storageBucket: "jakone2-3427c.firebasestorage.app",
+      messagingSenderId: "60667149890",
+      appId: "1:60667149890:web:38068cce857f336627f7db"
+    };
+
+    const fmtIDR = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+
+    function escapeHtml(v) {
+      return String(v ?? "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function formatDateId(val) {
+      if (!val) return "-";
+      const d = new Date(val);
+      if (Number.isNaN(d.getTime())) return String(val);
+      return d.toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" });
+    }
+
+    function formatReadableParagraphs(rawText) {
+      const clean = String(rawText || "-").replace(/\r\n/g, "\n").trim();
+      if (!clean || clean === "-") return "<p>-</p>";
+
+      let parts = clean.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+      if (parts.length === 1 && clean.length > 165) {
+        const sentences = clean.match(/[^.!?]+[.!?]+(?:\s|$)/g) || [clean];
+        parts = [];
+        for (let i = 0; i < sentences.length; i += 2) {
+          parts.push(sentences.slice(i, i + 2).join(" ").trim());
+        }
+      }
+      return parts.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+    }
+
+    function renderDetail(item) {
+      if (!item) {
+        document.getElementById("nTitle").textContent = "Notifikasi tidak ditemukan";
+        document.getElementById("nMsg").innerHTML = "<p>Data notifikasi tidak tersedia atau sudah kedaluwarsa.</p>";
+        return;
+      }
+
+      const kind = String(item.kind || item.jenis || item.kategori || "INFO").toUpperCase();
+      const meta = item.meta || {};
+      const badge = document.getElementById("nBadge");
+      badge.textContent = kind;
+      badge.className = "badge " + (
+        kind.includes("REWARD") ? "reward" :
+        kind.includes("IKLAN") ? "iklan" :
+        kind.includes("MAINT") ? "maintenance" : "info"
+      );
+
+      document.getElementById("nStatusChip").textContent = item.status || "TERKIRIM";
+      document.getElementById("nTitle").textContent = item.judul || "Notifikasi JakOne";
+      document.getElementById("nMsg").innerHTML = formatReadableParagraphs(item.pesan || item.catatan || "-");
+
+      const amtBox = document.getElementById("nAmountBox");
+      const amtEl = document.getElementById("nAmount");
+      if (Number(item.nominal || 0) > 0) {
+        amtEl.textContent = "+" + fmtIDR(item.nominal);
+        amtBox.style.display = "flex";
+      }
+
+      if (meta.bannerUrl) {
+        const banner = document.getElementById("nBanner");
+        banner.src = meta.bannerUrl;
+        banner.style.display = "block";
+        banner.onerror = () => { banner.style.display = "none"; };
+      }
+
+      const rows = [
+        { k: "Referensi", v: item.ref || item._id || "-", cls: "mono" },
+        { k: "Waktu", v: item.datetime || item.createdAt || "-", cls: "" },
+        { k: "Status", v: item.status || "TERKIRIM", cls: "status" }
+      ];
+      if (meta.kodePromo) rows.push({ k: "Kode Promo", v: meta.kodePromo, cls: "promo" });
+      if (meta.berlakuSampai) rows.push({ k: "Berlaku Sampai", v: formatDateId(meta.berlakuSampai), cls: "" });
+      if (meta.program) rows.push({ k: "Program", v: meta.program, cls: "" });
+      if (meta.layanan) rows.push({ k: "Layanan Terdampak", v: meta.layanan, cls: "" });
+      if (meta.mulai) rows.push({ k: "Mulai Maintenance", v: meta.mulai, cls: "" });
+      if (meta.selesai) rows.push({ k: "Selesai Maintenance", v: meta.selesai, cls: "" });
+      if (meta.prioritas) rows.push({ k: "Prioritas", v: meta.prioritas, cls: "" });
+
+      const metaEl = document.getElementById("nMeta");
+      metaEl.innerHTML = rows.map((row) => {
+        let valHtml = `<span class="meta-v">${escapeHtml(row.v)}</span>`;
+        if (row.cls === "mono") {
+          valHtml = `<span class="meta-v mono">${escapeHtml(row.v)}</span>`;
+        } else if (row.cls === "status") {
+          valHtml = `<span class="status-pill">${escapeHtml(row.v)}</span>`;
+        } else if (row.cls === "promo") {
+          valHtml = `<button type="button" class="promo-chip" data-promo="${escapeHtml(row.v)}" title="Salin kode promo">${escapeHtml(row.v)} <span style="font-family:Inter,sans-serif;font-size:10px;opacity:.8;">Salin</span></button>`;
+        }
+        return `<div class="meta-row"><span class="meta-k">${escapeHtml(row.k)}</span>${valHtml}</div>`;
+      }).join("");
+
+      const promoBtn = metaEl.querySelector(".promo-chip");
+      if (promoBtn) {
+        promoBtn.addEventListener("click", async () => {
+          const code = promoBtn.dataset.promo || "";
+          try { await navigator.clipboard.writeText(code); } catch (_) {}
+          promoBtn.innerHTML = `${escapeHtml(code)} <span style="font-family:Inter,sans-serif;font-size:10px;">Tersalin</span>`;
+        });
+      }
+
+      const link = meta.ctaLink || meta.link || "";
+      if (link) {
+        const cta = document.getElementById("nCta");
+        cta.href = link;
+        cta.textContent = kind.includes("IKLAN") ? "Gunakan Promo Sekarang" : "Buka Tautan";
+        cta.style.display = "block";
+      }
+    }
+
+    let item = null;
+    try {
+      item = JSON.parse(localStorage.getItem("jakone_active_notif_detail") || "null");
+    } catch (_) {}
+
+    const params = new URLSearchParams(location.search);
+    const id = params.get("id");
+    const userid = item?.userid || localStorage.getItem("jakone_saved_userid");
+
+    if (item) {
+      renderDetail(item);
+    } else if (id && userid) {
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app, firebaseConfig.databaseURL);
+      const snap = await get(ref(db, `notifikasi/${userid}/${id}`));
+      renderDetail(snap.exists() ? { _id: id, ...snap.val() } : null);
+    } else {
+      renderDetail(null);
+    }
+
+    (() => {
+  const isEditable = (el) =>
+    el && el.closest('input, textarea, [contenteditable="true"], [data-allow-copy="true"]');
+
+  // Blok klik kanan / long-press menu (kecuali di input/textarea)
+  document.addEventListener('contextmenu', (e) => {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+  }, { capture: true });
+
+  // Blok drag gambar
+  document.addEventListener('dragstart', (e) => {
+    if (e.target && e.target.closest('img, svg')) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+
+  // Blok Ctrl+C / Cmd+C / Ctrl+U / Ctrl+S (kecuali di input/textarea)
+  document.addEventListener('keydown', (e) => {
+    if (isEditable(e.target)) return;
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 's', 'u'].includes(key)) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+})();
+
+  </script>
+</body>
+</html>

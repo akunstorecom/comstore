@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Bukti Transaksi - JakOne Bank</title>
+
+  <!-- Ikon Tab Browser, Desktop Shortcut & PWA -->
+  <link rel="icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#910505">
+  <meta name="msapplication-TileImage" content="assets/images/logo-akOne-Mobile.png">
+
+  <!-- Preview Logo saat Link Disalin / Dikirim ke WhatsApp (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile">
+  <meta property="og:title" content="Bukti Transaksi - JakOne Bank">
+  <meta property="og:description" content="Rincian dan bukti transaksi resmi di JakOne Mobile.">
+  <meta property="og:image" content="assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+
+  <!-- Twitter / Link Card Fallback -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bukti Transaksi - JakOne Bank">
+  <meta name="twitter:description" content="Rincian dan bukti transaksi resmi di JakOne Mobile.">
+  <meta name="twitter:image" content="assets/images/logo-akOne-Mobile.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    /* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+    img,
+    svg {
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+    input,
+    textarea,
+    [contenteditable="true"],
+    [data-allow-copy="true"] {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+
+    body { margin: 0; font-family: 'Inter', 'Roboto', 'Arial', sans-serif; background: #f3f4f6; padding-bottom: 32px; -webkit-font-smoothing: antialiased; }
+    :root {
+      --card: #fff;
+      --muted: #6b7280;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --pulsa: #1d4ed8;
+      --maroon: #910505;
+      --radius: 12px;
+      --box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+    }
+    .page-header {
+      background: #910505; color: #fff; padding: 15px; font-size: 18px; font-weight: bold;
+      display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 100; border-radius: 0 0 10px 10px;
+    }
+    .page-header a { color: #fff; text-decoration: none; font-size: 20px; line-height: 1; }
+    .receipt {
+      position: relative; max-width: 720px; margin: 16px 5px; background: var(--card);
+      border-radius: var(--radius); box-shadow: var(--box-shadow); overflow: hidden;
+    }
+
+    .receipt .head { padding: 18px; border-bottom: 1px solid #f0f0f0; text-align: center; position: relative; z-index: 1; }
+    .receipt .head img { height: 24px; display: block; margin: 0 auto 6px; }
+    .receipt .head .kind-pill img,
+    .receipt .head #r_kind_icon {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .flip-status-logo {
+      display: none;
+      height: 36px !important;
+      width: auto;
+      object-fit: contain;
+      margin: 2px auto 8px !important;
+    }
+    .kind-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      margin-bottom: 8px; letter-spacing: 0.3px; text-transform: uppercase;
+    }
+    .kind-pill.out { background: #fef2f2; color: var(--maroon); border: 1px solid #fecaca; }
+    .kind-pill.in { background: #f0fdf4; color: var(--success); border: 1px solid #bbf7d000; }
+    .kind-pill.pulsa { background: #eff6ff; color: var(--pulsa); border: 1px solid #bfdbfe; }
+    .kind-pill.fail { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .receipt h2 { margin: 0; font-size: 18px; color: var(--success); }
+    .receipt h2.fail { color: var(--danger); }
+    .receipt h2.pulsa { color: var(--pulsa); }
+    .receipt p.subtitle { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    .receipt .body { padding: 18px; position: relative; z-index: 1; }
+    .receipt .line { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px dashed #f1f1f1; font-size: 14px; }
+    .receipt .small { font-size: 12px; color: var(--muted); }
+    .tx-id-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-align: right;
+    }
+    .tx-id-2lines {
+      white-space: pre-line;
+      line-height: 1.35;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+    .copy-id-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .copy-id-btn:hover {
+      background: #f3f4f6;
+      color: var(--maroon);
+    }
+    .party-name {
+      font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: #1f2937;
+      letter-spacing: 0.15px;
+      line-height: 1.3;
+    }
+    .initial-circle {
+      width: 34px; height: 34px; background: var(--maroon); color: #fff;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-size: 14px; overflow: hidden;
+    }
+    .initial-circle.in { background: var(--success); }
+    .initial-circle.pulsa { background: var(--pulsa); }
+    .initial-circle.fail { background: var(--danger); }
+    .initial-circle img.avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      margin: 0;
+    }
+    .watermark {
+      position: absolute; top: 0; left: 0; width: 120%; height: 100%;
+      pointer-events: none; display: flex; flex-wrap: wrap; align-content: flex-start;
+      overflow: hidden; opacity: 0.08; transform: rotate(-45deg); gap: 20px; z-index: 0;
+    }
+    .watermark img { width: 80px; height: auto; }
+    .btn { display: inline-block; padding: 12px 20px; border-radius: var(--radius); border: 0; cursor: pointer; font-weight: 700; font-size: 13px; text-decoration: none; }
+    .btn-primary { background: #a50021; color: #fff; }
+    .btn-ghost { background: transparent; border: 1px solid #2563eb; color: #2563eb; }
+    .actions { padding: 16px; display: flex; justify-content: space-between; gap: 8px; position: relative; z-index: 1; }
+    .supervised-by {
+      max-width: 720px;
+      margin: 14px 5px 0;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #ffffff;
+      text-align: center;
+      flex-wrap: wrap;
+      background: #910505;
+      border-radius: 5px;
+    }
+    .supervised-by img { height: 22px; width: auto; vertical-align: middle; }
+    .copy-toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      background: #910505;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 10000;
+      transition: transform 0.22s ease;
+    }
+
+    .copy-id-btn i.fa-copy {
+      color: #065db7;
+    }
+
+    .copy-toast.show { transform: translateX(-50%) translateY(0); }
+    @media print { .page-header, .actions, .copy-id-btn, .copy-toast { display: none !important; } body { background: #fff; padding-bottom: 0; } }
+  </style>
+</head>
+<body>
+<div id="copyToast" class="copy-toast" role="status" aria-live="polite">ID Transaksi disalin</div>
+
+<div class="page-header">
+  <a href="index.html" id="backLink">&#8249;</a>
+  <span>Bukti Transaksi</span>
+</div>
+
+<div class="receipt" id="receiptTemplate">
+  <div class="watermark">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+    <img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt=""><img src="assets/images/bankjakarta.svg" alt="">
+  </div>
+
+  <div class="head">
+    <img src="assets/images/logobankdki.png" alt="Logo Bank" id="r_logo" onerror="this.style.display='none'">
+    <div class="kind-pill out" id="r_kind_pill">
+      <i class="fa-solid fa-arrow-up-right-from-square" id="r_kind_icon" aria-hidden="true"></i>
+      <span id="r_kind_label">Transfer Keluar</span>
+    </div>
+    <img src="assets/images/flip.png" alt="Logo Flip" class="flip-status-logo" id="r_flip_logo" onerror="this.style.display='none'">
+    <h2 id="r_status">Transaksi Berhasil</h2>
+    <p class="subtitle" id="r_datetime">-</p>
+  </div>
+
+  <div class="body">
+    <div class="line"><span id="r_total_label">Total Transaksi</span><span id="r_total" style="color:var(--success);font-weight:700">Rp 0</span></div>
+    <div class="line small"><span>No. Ref</span><span id="r_ref">-</span></div>
+    <div class="line small">
+      <span>ID Transaksi</span>
+      <span class="tx-id-wrap">
+        <button type="button" class="copy-id-btn" id="copyTxIdBtn" title="Salin ID Transaksi" aria-label="Salin ID Transaksi">
+          <i class="fa-regular fa-copy" aria-hidden="true"></i>
+        </button>
+        <span class="tx-id-2lines" id="r_tx_id">-</span>
+      </span>
+    </div>
+
+    <div style="padding-top:10px;">
+      <div class="small" id="r_sumber_label">Sumber Dana</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:12px;margin-bottom:8px;">
+        <div class="initial-circle" id="r_sumber_circle"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></div>
+        <div class="party-name" id="r_sumber"></div>
+      </div>
+      <div class="small" id="r_sumber_acc"></div>
+    </div>
+
+    <div style="padding-top:18px;">
+      <div class="small" id="r_tujuan_label">Tujuan</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:12px;margin-bottom:8px;">
+        <div class="initial-circle" id="r_tujuan_circle"><i class="fa-solid fa-user" aria-hidden="true"></i></div>
+        <div class="party-name" id="r_tujuan_nama"></div>
+      </div>
+      <div class="small" id="r_tujuan_acc"></div>
+    </div>
+
+    <div style="padding-top:10px;">
+      <div class="line"><span id="r_nominal_label">Nominal</span><span id="r_nominal">Rp 0</span></div>
+      <div class="line" id="r_fee_row"><span id="r_fee_label">Biaya Admin</span><span id="r_fee">Rp 0</span></div>
+      <div class="line"><span>Catatan</span><span id="r_note"></span></div>
+    </div>
+
+    <div class="small" style="padding-top:12px;color:#9aa3ad">
+      INFORMASI:<br>
+      Biaya Termasuk PPN (Apabila Dikenakan/Apabila Ada)<br>
+      Gedung Bank DKI Juanda Lt 3 Jl. Ir. H. Juanda 3 No.7, Gambir, Jakarta Pusat 10120<br>
+      NPWP : 01.000.515.5-073.000
+    </div>
+  </div>
+
+  <div class="actions">
+    <button onclick="window.print()" class="btn btn-ghost" type="button">Cetak</button>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-ghost" id="shareBtn" type="button">Bagikan</button>
+      <a href="index.html" class="btn btn-primary" id="doneLink">Selesai</a>
+    </div>
+  </div>
+</div>
+
+<div class="supervised-by">
+  <span>BANK DKI diawasi oleh</span>
+  <img src="assets/images/logo-bi.png" alt="Logo Bank Indonesia" onerror="this.style.display='none'">
+  <img src="assets/images/wadawdaw.jpg" alt="Logo QRIS" onerror="this.style.display='none'">
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+  import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+    authDomain: "jakone2-3427c.firebaseapp.com",
+    databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "jakone2-3427c",
+    storageBucket: "jakone2-3427c.firebasestorage.app",
+    messagingSenderId: "60667149890",
+    appId: "1:60667149890:web:38068cce857f336627f7db"
+  };
+
+  function formatRupiah(num) {
+    return "Rp " + Number(num || 0).toLocaleString("id-ID");
+  }
+  function maskAccount(acc) {
+    const s = String(acc || "");
+    if (!s) return "-";
+    if (s.length <= 6) return s;
+    return s.slice(0, 3) + "****" + s.slice(-3);
+  }
+  function formatPartyName(raw) {
+    const clean = String(raw || "").trim().replace(/\s+/g, " ");
+    if (!clean) return "-";
+    if (clean.includes("@")) return clean.toLowerCase();
+    return clean
+      .toLowerCase()
+      .split(" ")
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+  }
+  function formatReceiptDateTime(raw) {
+    if (!raw) {
+      const nowFormatted = new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Jakarta",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      }).format(new Date()).replace(/\./g, ":");
+      return `${nowFormatted} WIB`;
+    }
+
+    const str = String(raw).trim();
+    if (/WIB$/i.test(str) && !/^\d{4}-\d{2}-\d{2}T/.test(str)) {
+      return str;
+    }
+
+    const parsed = new Date(str);
+    if (Number.isNaN(parsed.getTime())) {
+      return str;
+    }
+
+    const formatted = new Intl.DateTimeFormat("id-ID", {
+      timeZone: "Asia/Jakarta",
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false
+    }).format(parsed).replace(/\./g, ":");
+
+    return `${formatted} WIB`;
+  }
+  function detectKind(data, cachedAccount) {
+    const isFail = String(data.status || "").toUpperCase() === "GAGAL";
+    if (isFail) return "FAIL";
+
+    const isPulsa =
+      String(data.kategori || "").toUpperCase() === "PULSA" ||
+      /^PLS/i.test(String(data.ref || data.noReferensi || "")) ||
+      /^PULSA\b/i.test(String(data.bank || data.bankTujuan || ""));
+    if (isPulsa) return "PULSA";
+
+    const isIncoming =
+      String(data.tipe || "").toLowerCase() === "masuk" ||
+      (
+        String(data.tipe || "").toLowerCase() !== "keluar" &&
+        Boolean(data.pengirimNama) &&
+        data.pengirimUserid &&
+        (data.userid || cachedAccount?.userid) &&
+        data.pengirimUserid !== (data.userid || cachedAccount?.userid)
+      );
+    if (isIncoming) return "IN";
+
+    return "OUT";
+  }
+  function isFlipName(val) {
+    return /\bflip\b/i.test(String(val || "").trim());
+  }
+  function generateOrderId13(seed) {
+    const digitsOnly = String(seed || "").replace(/\D/g, "");
+    if (digitsOnly.length >= 13) return digitsOnly.slice(0, 13);
+    let out = digitsOnly;
+    while (out.length < 13) {
+      out += Math.floor(Math.random() * 10);
+    }
+    return out.slice(0, 13);
+  }
+  function generateIdTransaksi30(seed) {
+    const digitsOnly = String(seed || "").replace(/\D/g, "");
+    if (digitsOnly.length >= 30) return digitsOnly.slice(0, 30);
+    let out = digitsOnly;
+    while (out.length < 30) {
+      out += Math.floor(Math.random() * 10);
+    }
+    return out.slice(0, 30);
+  }
+  function generateQrisMerchantId16(seedKey) {
+    const storageKey = `jakone_qris_merchant_${String(seedKey || "default")}`;
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved && /^\d{16}$/.test(saved)) return saved;
+    } catch (_) {}
+
+    let out = "";
+    if (window.crypto && window.crypto.getRandomValues) {
+      const buf = new Uint32Array(4);
+      window.crypto.getRandomValues(buf);
+      for (let i = 0; i < buf.length; i++) {
+        out += String(buf[i] % 10000).padStart(4, "0");
+      }
+    } else {
+      while (out.length < 16) {
+        out += Math.floor(Math.random() * 10);
+      }
+    }
+    const id16 = out.slice(0, 16);
+
+    try {
+      localStorage.setItem(storageKey, id16);
+    } catch (_) {}
+    return id16;
+  }
+  function formatIdTransaksi2Lines(id30) {
+    const digits = String(id30 || "").replace(/\D/g, "").slice(0, 30);
+    if (digits.length <= 15) return digits || "-";
+    return digits.slice(0, 15) + "\n" + digits.slice(15, 30);
+  }
+  function showCopyToast(message = "ID Transaksi disalin") {
+    const toast = document.getElementById("copyToast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(showCopyToast._t);
+    showCopyToast._t = setTimeout(() => toast.classList.remove("show"), 1800);
+  }
+  function setKindIcon(el, { imageSrc, faClass, alt = "" }) {
+    const parent = el?.parentNode;
+    if (!parent) return el;
+
+    if (imageSrc) {
+      const img = document.createElement("img");
+      img.id = "r_kind_icon";
+      img.src = imageSrc;
+      img.alt = alt;
+      img.setAttribute("aria-hidden", "true");
+      img.style.width = "14px";
+      img.style.height = "14px";
+      img.style.objectFit = "contain";
+      img.style.display = "inline-block";
+      parent.replaceChild(img, el);
+      return img;
+    }
+
+    const i = document.createElement("i");
+    i.id = "r_kind_icon";
+    i.className = faClass;
+    i.setAttribute("aria-hidden", "true");
+    parent.replaceChild(i, el);
+    return i;
+  }
+  function renderSenderAvatar(circleEl, photoUrl, fallbackIconClass) {
+    const cleanUrl = String(photoUrl || "").trim();
+    if (cleanUrl) {
+      const img = document.createElement("img");
+      img.className = "avatar-img";
+      img.src = cleanUrl;
+      img.alt = "Foto Profil Pengirim";
+      img.onerror = () => {
+        circleEl.innerHTML = `<i class="${fallbackIconClass}" aria-hidden="true"></i>`;
+      };
+      circleEl.innerHTML = "";
+      circleEl.appendChild(img);
+      return;
+    }
+    circleEl.innerHTML = `<i class="${fallbackIconClass}" aria-hidden="true"></i>`;
+  }
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    if (document.referrer && document.referrer.includes("mutasi.html")) {
+      document.getElementById("backLink").href = "mutasi.html";
+      document.getElementById("doneLink").href = "mutasi.html";
+    }
+
+    const raw =
+      localStorage.getItem("lastTransaction") ||
+      localStorage.getItem("jakone_last_transfer") ||
+      localStorage.getItem("bukti_transfer");
+    let data = null;
+    if (raw) {
+      try { data = JSON.parse(raw); } catch (_) { data = null; }
+    }
+
+    if (!data) {
+      document.getElementById("r_status").textContent = "Belum Ada Bukti Transaksi";
+      return;
+    }
+
+    let cachedAccount = null;
+    try { cachedAccount = JSON.parse(localStorage.getItem("jakone_active_account") || "null"); } catch (_) {}
+
+    const kind = detectKind(data, cachedAccount);
+    const isFail = kind === "FAIL";
+    const isPulsa = kind === "PULSA";
+    const isIncoming = kind === "IN";
+
+    const bankTujuanRaw = data.bankTujuan || data.bank || "";
+    const bankPengirimRaw = data.bankPengirim || data.namaBankPengirim || data.sumberBank || "";
+    const isFlipTx =
+      !isPulsa &&
+      (isIncoming ? isFlipName(bankPengirimRaw || bankTujuanRaw) : isFlipName(bankTujuanRaw || bankPengirimRaw));
+    const isQrisTx =
+      !isPulsa &&
+      !isFlipTx &&
+      /qris/i.test([
+        data.kategori,
+        data.bank,
+        bankTujuanRaw,
+        data.ref,
+        data.noReferensi,
+        data.catatan,
+        data.note
+      ].filter(Boolean).join(" "));
+
+    const nominal = Number(data.nominal ?? data.nom ?? 0);
+    const adminFee = Number(data.adminFee ?? (isIncoming || isPulsa ? 0 : 2500));
+    const totalTampil = Number(data.totalPotong ?? data.total ?? (nominal + adminFee));
+    const tujuanNama = data.namaPenerima || data.nama || "-";
+    const tujuanRek = data.nomorRek || data.no || "";
+    const refCode = String(data.ref || data.noReferensi || "REF000000").replace(/^#/, "");
+    const orderIdMerchant = generateOrderId13(data.orderIdMerchant || data.merchantOrderId || refCode);
+    const idTransaksi30 = generateIdTransaksi30(data.idTransaksi || data.transactionId || refCode);
+    const qrisMerchantId = isQrisTx
+      ? generateQrisMerchantId16(data.idTransaksi || data.transactionId || refCode)
+      : "";
+
+    const pillEl = document.getElementById("r_kind_pill");
+    let kindIconEl = document.getElementById("r_kind_icon");
+    const pillLabel = document.getElementById("r_kind_label");
+    const flipLogoEl = document.getElementById("r_flip_logo");
+    const statusEl = document.getElementById("r_status");
+    const totalEl = document.getElementById("r_total");
+    const sumberCircle = document.getElementById("r_sumber_circle");
+    const tujuanCircle = document.getElementById("r_tujuan_circle");
+
+    statusEl.className = "";
+    document.getElementById("r_datetime").textContent = formatReceiptDateTime(data.datetime || data.createdAt);
+    document.getElementById("r_ref").textContent = "#" + refCode;
+
+    const txIdEl = document.getElementById("r_tx_id");
+    txIdEl.textContent = formatIdTransaksi2Lines(idTransaksi30);
+
+    document.getElementById("copyTxIdBtn").addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(idTransaksi30);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = idTransaksi30;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showCopyToast("ID Transaksi disalin");
+      } catch (_) {
+        showCopyToast("Gagal menyalin ID Transaksi");
+      }
+    });
+
+    let senderFallbackIcon = "fa-solid fa-building-columns";
+
+    if (isFail) {
+      pillEl.className = "kind-pill fail";
+      kindIconEl = setKindIcon(kindIconEl, { faClass: "fa-solid fa-xmark" });
+      pillLabel.textContent = isQrisTx ? "QRIS Gagal" : "Transaksi Gagal";
+      statusEl.textContent = isQrisTx ? "Pembayaran QRIS Gagal" : "Transaksi Gagal";
+      statusEl.className = "fail";
+      document.getElementById("r_total_label").textContent = "Nominal Gagal";
+      totalEl.style.color = "var(--danger)";
+      sumberCircle.className = "initial-circle fail";
+      tujuanCircle.className = "initial-circle fail";
+      senderFallbackIcon = "fa-solid fa-xmark";
+    } else if (isPulsa) {
+      pillEl.className = "kind-pill pulsa";
+      kindIconEl = setKindIcon(kindIconEl, { faClass: "fa-solid fa-mobile-screen-button" });
+      pillLabel.textContent = "Pembelian Pulsa";
+      statusEl.textContent = "Pembelian Pulsa Berhasil";
+      statusEl.className = "pulsa";
+      document.getElementById("r_total_label").textContent = "Total Pembayaran Pulsa";
+      document.getElementById("r_nominal_label").textContent = "Harga Produk";
+      document.getElementById("r_sumber_label").textContent = "Sumber Dana (Tabungan)";
+      document.getElementById("r_tujuan_label").textContent = "Produk & Nomor Tujuan";
+      totalEl.style.color = "var(--pulsa)";
+      sumberCircle.className = "initial-circle pulsa";
+      tujuanCircle.className = "initial-circle pulsa";
+      tujuanCircle.innerHTML = '<i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>';
+    } else if (isIncoming) {
+      pillEl.className = "kind-pill in";
+      kindIconEl = setKindIcon(kindIconEl, {
+        imageSrc: "assets/images/donne.png",
+        alt: "Uang Masuk"
+      });
+      pillLabel.textContent = "Uang Masuk";
+      statusEl.textContent = "Uang Masuk Berhasil";
+      document.getElementById("r_total_label").textContent = "Total Diterima";
+      document.getElementById("r_nominal_label").textContent = "Nominal Masuk";
+      document.getElementById("r_sumber_label").textContent = "Pengirim";
+      document.getElementById("r_tujuan_label").textContent = "Rekening Penerima";
+      totalEl.style.color = "var(--success)";
+      sumberCircle.className = "initial-circle in";
+      tujuanCircle.className = "initial-circle in";
+      tujuanCircle.innerHTML = '<i class="fa-solid fa-building-columns" aria-hidden="true"></i>';
+      senderFallbackIcon = "fa-solid fa-user";
+    } else {
+      pillEl.className = "kind-pill out";
+      kindIconEl = setKindIcon(kindIconEl, { faClass: "fa-solid fa-arrow-up-right-from-square" });
+      pillLabel.textContent = isQrisTx ? "Pembayaran QRIS" : "Transfer Keluar";
+      statusEl.textContent = isQrisTx ? "Pembayaran QRIS Berhasil" : "Transfer Berhasil";
+      document.getElementById("r_total_label").textContent = "Total Transaksi";
+      document.getElementById("r_nominal_label").textContent = isQrisTx ? "Nominal QRIS" : "Nominal Transfer";
+      document.getElementById("r_sumber_label").textContent = "Sumber Dana";
+      document.getElementById("r_tujuan_label").textContent = isQrisTx ? "Merchant Penerima" : "Tujuan Transfer";
+      totalEl.style.color = "var(--maroon)";
+      sumberCircle.className = "initial-circle";
+      tujuanCircle.className = "initial-circle";
+    }
+
+    // Logo Flip / QRIS di atas teks status
+    if (isFlipTx) {
+      flipLogoEl.src = "assets/images/flip.png";
+      flipLogoEl.alt = "Logo Flip";
+      flipLogoEl.style.display = "block";
+    } else if (isQrisTx) {
+      flipLogoEl.src = "assets/images/qrssss.jpg";
+      flipLogoEl.alt = "Logo QRIS";
+      flipLogoEl.style.display = "block";
+    } else {
+      flipLogoEl.style.display = "none";
+    }
+
+    if (isQrisTx) {
+      tujuanCircle.innerHTML = '<img src="assets/images/shop.png" class="avatar-img" alt="Logo QRIS" style="object-fit:contain;background:#fff;padding:4px;box-sizing:border-box;" onerror="this.remove()">';
+    }
+
+    totalEl.textContent = (isIncoming ? "+" : "") + formatRupiah(totalTampil);
+
+    let sumberNama = data.pengirimNama || data.dari || "";
+    let sumberRek = data.pengirimRek || "";
+    let sumberFoto = data.pengirimFoto || data.fotoProfil || data.fotoPengirim || "";
+
+    if (!isIncoming) {
+      sumberNama = sumberNama || cachedAccount?.namaLengkap || cachedAccount?.nama || cachedAccount?.email || "Nasabah";
+      sumberRek = sumberRek || cachedAccount?.noRekening || "";
+      sumberFoto = sumberFoto || cachedAccount?.fotoProfil || "";
+    }
+
+    // Sisi pengirim: Flip jika Flip, selain itu tetap normal
+    const bankLabelSumber = isFlipTx && isIncoming ? "Flip" : (bankPengirimRaw || "BANK DKI");
+    // Sisi penerima: jika terima uang (IN) tetap BANK DKI (bukan Flip); jika transfer keluar (OUT) tetap normal sesuai tujuan
+    const bankLabelTujuan = isIncoming
+      ? "BANK DKI"
+      : (isQrisTx ? "QRIS" : (bankTujuanRaw || "Bank DKI (JakOne)"));
+
+    document.getElementById("r_sumber").textContent = formatPartyName(sumberNama || "Nasabah");
+    document.getElementById("r_sumber_acc").textContent = bankLabelSumber + " - " + maskAccount(sumberRek);
+    renderSenderAvatar(sumberCircle, sumberFoto, senderFallbackIcon);
+
+    document.getElementById("r_tujuan_nama").textContent = formatPartyName(tujuanNama);
+    document.getElementById("r_tujuan_acc").textContent = isPulsa
+      ? ((data.bank || "Pulsa") + " • No. HP " + (tujuanRek || "-"))
+      : (isQrisTx ? (bankLabelTujuan + " • " + qrisMerchantId) : (bankLabelTujuan + " - " + maskAccount(tujuanRek)));
+
+    document.getElementById("r_nominal").textContent = formatRupiah(nominal);
+
+    // ID Order Merchant (13 digit) untuk sisi penerima maupun pengirim; penerima tanpa Biaya Admin
+    const feeLabelEl = document.getElementById("r_fee_label");
+    const feeValueEl = document.getElementById("r_fee");
+    if (isIncoming) {
+      feeLabelEl.textContent = "ID Order Merchant";
+      feeValueEl.textContent = orderIdMerchant;
+    } else {
+      feeLabelEl.textContent = "Biaya Admin";
+      feeValueEl.textContent = formatRupiah(adminFee);
+      const bodySection = feeLabelEl.closest(".line").parentElement;
+      if (bodySection && !document.getElementById("r_order_id_row")) {
+        const orderRow = document.createElement("div");
+        orderRow.className = "line";
+        orderRow.id = "r_order_id_row";
+        orderRow.innerHTML = `<span>ID Order Merchant</span><span id="r_order_id">${orderIdMerchant}</span>`;
+        feeLabelEl.closest(".line").insertAdjacentElement("afterend", orderRow);
+      }
+    }
+
+    document.getElementById("r_note").textContent = data.catatan || data.note || "---";
+
+    const senderUid = data.pengirimUserid || (!isIncoming ? (data.userid || cachedAccount?.userid) : null);
+    const senderRekDigits = String(sumberRek || "").replace(/\D/g, "").trim();
+    const senderNamaNorm = String(sumberNama || "").trim().toLowerCase();
+
+    if (!sumberFoto || !sumberNama || !sumberRek) {
+      try {
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app, firebaseConfig.databaseURL);
+        let acc = null;
+
+        if (senderUid) {
+          const snap = await get(ref(db, "rekening/" + senderUid));
+          if (snap.exists()) acc = snap.val();
+        }
+
+        if (!acc && (senderRekDigits || senderNamaNorm)) {
+          const allSnap = await get(ref(db, "rekening"));
+          if (allSnap.exists()) {
+            const entries = Object.values(allSnap.val() || {});
+            acc = entries.find((item) => {
+              const itemRek = String(item?.noRekening || "").replace(/\D/g, "").trim();
+              const itemNama = String(item?.namaLengkap || item?.nama || "").trim().toLowerCase();
+              return (senderRekDigits && itemRek && itemRek === senderRekDigits) ||
+                (senderNamaNorm && itemNama && itemNama === senderNamaNorm);
+            }) || null;
+          }
+        }
+
+        if (acc) {
+          const nama = acc.namaLengkap || acc.nama || acc.email;
+          const foto = acc.fotoProfil || acc.foto || "";
+          if (nama && !sumberNama) document.getElementById("r_sumber").textContent = formatPartyName(nama);
+          if (acc.noRekening && !sumberRek) {
+            document.getElementById("r_sumber_acc").textContent = bankLabelSumber + " - " + maskAccount(acc.noRekening);
+          }
+          if (foto && !sumberFoto) {
+            renderSenderAvatar(sumberCircle, foto, senderFallbackIcon);
+          }
+        }
+      } catch (_) {}
+    }
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const tujuanShare = isQrisTx ? qrisMerchantId : (tujuanRek || "-");
+      const text =
+        `${statusEl.textContent}\n` +
+        `No. Ref: #${refCode}\n` +
+        `ID Transaksi: ${idTransaksi30}\n` +
+        `Nominal: ${formatRupiah(nominal)}\n` +
+        `Tujuan: ${tujuanNama} (${tujuanShare})\n` +
+        `Waktu: ${document.getElementById("r_datetime").textContent}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Bukti Transaksi JakOne", text });
+        } catch (_) {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(text);
+          showCopyToast("Rincian transaksi disalin");
+        } catch (_) {
+          alert(text);
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>

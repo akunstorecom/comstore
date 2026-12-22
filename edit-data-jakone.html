@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Edit Data Akun - JakOne Mobile</title>
+
+  <!-- Ikon Tab Browser, Desktop Shortcut & PWA -->
+  <link rel="icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#910505">
+  <meta name="msapplication-TileImage" content="assets/images/logo-akOne-Mobile.png">
+
+  <!-- Preview Logo saat Link Disalin / Dikirim ke WhatsApp (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile">
+  <meta property="og:title" content="Edit Data Akun - JakOne Mobile">
+  <meta property="og:description" content="Perbarui informasi profil, data nasabah, dan pengaturan akun JakOne Mobile Anda.">
+  <meta property="og:image" content="assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+
+  <!-- Twitter / Link Card Fallback -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Edit Data Akun - JakOne Mobile">
+  <meta name="twitter:description" content="Perbarui informasi profil, data nasabah, dan pengaturan akun JakOne Mobile Anda.">
+  <meta name="twitter:image" content="assets/images/logo-akOne-Mobile.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+
+
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+img,
+svg {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+input,
+textarea,
+[contenteditable="true"],
+[data-allow-copy="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+
+
+    * { box-sizing: border-box; }
+    :root {
+      --maroon: #910505;
+      --maroon-dark: #5e0000;
+      --maroon-soft: #fef2f2;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #b91c1c;
+      --success: #15803d;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Roboto', 'Arial', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-header {
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      color: #fff;
+      padding: 15px 16px;
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 14px rgba(145, 5, 5, 0.25);
+    }
+
+    .page-header a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .avatar-card {
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(145, 5, 5, 0.22);
+    }
+
+    .avatar-preview {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid #fff;
+      display: block;
+      margin: 0 auto 10px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .avatar-name {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .avatar-sub {
+      font-size: 11.5px;
+      opacity: 0.88;
+      margin-top: 3px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--maroon);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--maroon);
+      box-shadow: 0 0 0 3px rgba(145, 5, 5, 0.09);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .security-note {
+      background: var(--maroon-soft);
+      border: 1px solid rgba(145, 5, 5, 0.2);
+      color: var(--maroon-dark);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .btn-save {
+      width: 100%;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(145, 5, 5, 0.25);
+    }
+
+    .btn-save:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      background: #111827;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 99999;
+      transition: transform 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.error { background: var(--danger); }
+    .toast.success { background: var(--success); }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="page-header">
+    <a href="akun.html" aria-label="Kembali ke Akun">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+    </a>
+    <span>Edit Data Akun</span>
+  </div>
+
+  <div class="wrap">
+    <div class="avatar-card">
+      <img src="assets/images/cewek.jpeg" alt="Preview Profil" class="avatar-preview" id="avatarPreview">
+      <div class="avatar-name" id="previewName">NASABAH</div>
+      <div class="avatar-sub" id="previewRek">No. Rekening: -</div>
+    </div>
+
+    <form id="editForm">
+      <div class="card">
+        <div class="card-title">
+          <i class="fa-solid fa-user-pen" aria-hidden="true"></i>
+          <span>Data Profil &amp; Rekening</span>
+        </div>
+
+        <div class="field">
+          <label for="namaLengkap">Nama Lengkap</label>
+          <input type="text" id="namaLengkap" required placeholder="Nama lengkap sesuai rekening">
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" required placeholder="nama@email.com">
+        </div>
+
+        <div class="field">
+          <label for="noHp">No. HP</label>
+          <input type="text" id="noHp" inputmode="numeric" required placeholder="08xxxxxxxxxx">
+        </div>
+
+        <div class="field">
+          <label for="noRekening">No. Rekening</label>
+          <input type="text" id="noRekening" inputmode="numeric" required placeholder="Nomor rekening Bank DKI">
+        </div>
+
+        <div class="field">
+          <label for="fotoProfil">Link Foto Profil (URL)</label>
+          <input type="url" id="fotoProfil" placeholder="https://contoh.com/foto-profil.jpg">
+          <div class="hint">Kosongkan untuk memakai foto bawaan. Preview otomatis diperbarui.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <span>Keamanan (PIN &amp; Password)</span>
+        </div>
+
+        <div class="security-note">
+          <i class="fa-solid fa-lock" aria-hidden="true" style="margin-top:2px;"></i>
+          <span>Untuk mengganti <strong>Password</strong>, wajib mengisi <strong>PIN saat ini</strong>. Jika PIN salah, perubahan dibatalkan.</span>
+        </div>
+
+        <div class="field">
+          <label for="pinVerifikasi">PIN Saat Ini (Wajib jika ganti password)</label>
+          <input type="password" id="pinVerifikasi" inputmode="numeric" maxlength="6" placeholder="Masukkan 6 digit PIN saat ini">
+        </div>
+
+        <div class="field">
+          <label for="passwordBaru">Password Baru (Opsional)</label>
+          <input type="password" id="passwordBaru" minlength="6" placeholder="Kosongkan jika tidak ingin mengganti password">
+        </div>
+
+        <div class="field">
+          <label for="pinBaru">PIN Baru (Opsional, 6 Digit)</label>
+          <input type="password" id="pinBaru" inputmode="numeric" maxlength="6" placeholder="Kosongkan jika tidak ingin mengganti PIN">
+        </div>
+      </div>
+
+      <button type="submit" class="btn-save" id="saveBtn">
+        <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+        <span>Simpan Perubahan</span>
+      </button>
+    </form>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+      authDomain: "jakone2-3427c.firebaseapp.com",
+      databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "jakone2-3427c",
+      storageBucket: "jakone2-3427c.firebasestorage.app",
+      messagingSenderId: "60667149890",
+      appId: "1:60667149890:web:38068cce857f336627f7db"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app, firebaseConfig.databaseURL);
+
+    const toast = document.getElementById("toast");
+    const avatarPreview = document.getElementById("avatarPreview");
+    const fotoProfilInput = document.getElementById("fotoProfil");
+    const namaInput = document.getElementById("namaLengkap");
+    const emailInput = document.getElementById("email");
+    const hpInput = document.getElementById("noHp");
+    const rekInput = document.getElementById("noRekening");
+    const pinVerifInput = document.getElementById("pinVerifikasi");
+    const passBaruInput = document.getElementById("passwordBaru");
+    const pinBaruInput = document.getElementById("pinBaru");
+    const saveBtn = document.getElementById("saveBtn");
+
+    let currentAccount = null;
+    let userid = null;
+
+    function showToast(msg, type = "") {
+      toast.textContent = msg;
+      toast.className = "toast show " + type;
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { toast.className = "toast"; }, 3000);
+    }
+
+    async function sha256(text) {
+      const buf = new TextEncoder().encode(String(text));
+      const hash = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function updatePreview() {
+      const nama = (namaInput.value || "NASABAH").trim().toUpperCase();
+      const rek = (rekInput.value || "-").trim();
+      const url = (fotoProfilInput.value || "").trim();
+      document.getElementById("previewName").textContent = nama;
+      document.getElementById("previewRek").textContent = "No. Rekening: " + rek;
+      avatarPreview.src = url || "assets/images/cewek.jpeg";
+    }
+
+    avatarPreview.addEventListener("error", () => {
+      avatarPreview.src = "assets/images/cewek.jpeg";
+    });
+    fotoProfilInput.addEventListener("input", updatePreview);
+    namaInput.addEventListener("input", updatePreview);
+    rekInput.addEventListener("input", updatePreview);
+
+    function fillForm(acc) {
+      currentAccount = acc;
+      namaInput.value = acc.namaLengkap || acc.nama || "";
+      emailInput.value = acc.email || "";
+      hpInput.value = acc.noHp || "";
+      rekInput.value = acc.noRekening || "";
+      fotoProfilInput.value = acc.fotoProfil || "";
+      updatePreview();
+    }
+
+    let cachedAccount = null;
+    try {
+      cachedAccount = JSON.parse(localStorage.getItem("jakone_active_account") || "null");
+    } catch (_) {}
+
+    userid = localStorage.getItem("jakone_saved_userid") || cachedAccount?.userid;
+    if (!userid) {
+      window.location.replace("Login-dki.html");
+    } else {
+      if (cachedAccount) fillForm(cachedAccount);
+
+      const snap = await get(ref(db, `rekening/${userid}`));
+      if (snap.exists()) {
+        fillForm({ userid, ...snap.val() });
+      }
+    }
+
+    document.getElementById("editForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!userid || !currentAccount) return;
+
+      const namaLengkap = namaInput.value.trim();
+      const email = emailInput.value.trim();
+      const noHp = hpInput.value.trim();
+      const noRekening = rekInput.value.trim();
+      const fotoProfil = fotoProfilInput.value.trim();
+      const pinVerif = pinVerifInput.value.trim();
+      const passwordBaru = passBaruInput.value;
+      const pinBaru = pinBaruInput.value.trim();
+
+      if (!namaLengkap || !email || !noHp || !noRekening) {
+        return showToast("Lengkapi semua data profil & rekening.", "error");
+      }
+
+      if (fotoProfil && !/^https?:\/\//i.test(fotoProfil)) {
+        return showToast("Link foto profil harus diawali http:// atau https://", "error");
+      }
+
+      if (pinBaru && !/^\d{6}$/.test(pinBaru)) {
+        return showToast("PIN baru harus tepat 6 digit angka.", "error");
+      }
+
+      const payload = {
+        namaLengkap,
+        email,
+        noHp,
+        noRekening,
+        fotoProfil,
+        updatedAt: new Date().toISOString()
+      };
+
+      // Wajib verifikasi PIN saat ini sebelum ganti password
+      if (passwordBaru) {
+        if (!/^\d{6}$/.test(pinVerif)) {
+          return showToast("Masukkan 6 digit PIN saat ini untuk mengganti password.", "error");
+        }
+
+        const freshSnap = await get(ref(db, `rekening/${userid}`));
+        const freshAcc = freshSnap.exists() ? freshSnap.val() : currentAccount;
+        const storedPinHash = String(freshAcc?.pinHash ?? "").trim().toLowerCase();
+        const inputPinHash = (await sha256(pinVerif)).toLowerCase();
+
+        const isPinValid =
+          Boolean(storedPinHash) &&
+          (inputPinHash === storedPinHash || pinVerif === storedPinHash);
+
+        if (!isPinValid) {
+          return showToast("PIN salah! Password tidak diubah.", "error");
+        }
+
+        payload.passwordHash = await sha256(passwordBaru);
+      }
+
+      if (pinBaru) {
+        payload.pinHash = await sha256(pinBaru);
+      }
+
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><span>Menyimpan...</span>`;
+
+      try {
+        await update(ref(db, `rekening/${userid}`), payload);
+
+        const loginId = currentAccount.idLogin || localStorage.getItem("jakone_saved_idlogin");
+        if (loginId) {
+          const indexUpdate = {
+            namaLengkap,
+            email,
+            noHp,
+            noRekening
+          };
+          if (payload.passwordHash) indexUpdate.passwordHash = payload.passwordHash;
+          await update(ref(db, `loginIndex/${loginId}`), indexUpdate).catch(() => {});
+        }
+
+        const merged = { ...currentAccount, ...payload };
+        delete merged.passwordBaru;
+        localStorage.setItem("jakone_active_account", JSON.stringify(merged));
+        currentAccount = merged;
+
+        pinVerifInput.value = "";
+        passBaruInput.value = "";
+        pinBaruInput.value = "";
+
+        showToast("Data akun berhasil diperbarui!", "success");
+        setTimeout(() => {
+          window.location.href = "akun.html";
+        }, 700);
+      } catch (err) {
+        console.error(err);
+        showToast("Gagal menyimpan perubahan ke Firebase.", "error");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = `<i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>Simpan Perubahan</span>`;
+      }
+    });
+
+
+    (() => {
+  const isEditable = (el) =>
+    el && el.closest('input, textarea, [contenteditable="true"], [data-allow-copy="true"]');
+
+  // Blok klik kanan / long-press menu (kecuali di input/textarea)
+  document.addEventListener('contextmenu', (e) => {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+  }, { capture: true });
+
+  // Blok drag gambar
+  document.addEventListener('dragstart', (e) => {
+    if (e.target && e.target.closest('img, svg')) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+
+  // Blok Ctrl+C / Cmd+C / Ctrl+U / Ctrl+S (kecuali di input/textarea)
+  document.addEventListener('keydown', (e) => {
+    if (isEditable(e.target)) return;
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 's', 'u'].includes(key)) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+})();
+
+  </script>
+</body>
+</html>

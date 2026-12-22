@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>TV Berlangganan - JakOne Mobile</title>
+
+  <!-- Ikon Tab Browser, Desktop Shortcut & PWA -->
+  <link rel="icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#910505">
+  <meta name="msapplication-TileImage" content="assets/images/logo-akOne-Mobile.png">
+
+  <!-- Preview Logo saat Link Disalin / Dikirim ke WhatsApp (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile">
+  <meta property="og:title" content="TV Berlangganan - JakOne Mobile">
+  <meta property="og:description" content="Cek dan bayar tagihan TV berlangganan serta paket tayangan dengan mudah di JakOne Mobile.">
+  <meta property="og:image" content="assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+
+  <!-- Twitter / Link Card Fallback -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TV Berlangganan - JakOne Mobile">
+  <meta name="twitter:description" content="Cek dan bayar tagihan TV berlangganan serta paket tayangan dengan mudah di JakOne Mobile.">
+  <meta name="twitter:image" content="assets/images/logo-akOne-Mobile.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+img,
+svg {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+input,
+textarea,
+[contenteditable="true"],
+[data-allow-copy="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+    :root {
+      --jk-maroon: #910505;
+      --jk-maroon-dark: #5e0000;
+      --jk-bg: #f3f4f6;
+      --jk-card: #ffffff;
+      --jk-text: #111827;
+      --jk-muted: #6b7280;
+      --jk-border: #e5e7eb;
+      --jk-ok: #15803d;
+      --jk-fail: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Roboto', 'Arial', sans-serif;
+      background: var(--jk-bg);
+      color: var(--jk-text);
+      padding-bottom: 96px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tv-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--jk-maroon) 0%, var(--jk-maroon-dark) 100%);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(145, 5, 5, 0.24);
+    }
+
+    .tv-header a {
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .tv-header-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .tv-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 14px 22px;
+    }
+
+    .saldo-hero {
+      background:
+        radial-gradient(circle at 90% 18%, rgba(255, 255, 255, 0.16), transparent 45%),
+        linear-gradient(135deg, #9d0606 0%, #6d0101 62%, #430000 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 15px 16px;
+      box-shadow: 0 12px 26px rgba(109, 1, 1, 0.22);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .saldo-label { font-size: 10.5px; opacity: 0.85; margin-bottom: 3px; }
+    .saldo-val { font-size: 15px; font-weight: 800; }
+
+    .saldo-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--jk-card);
+      border: 1px solid var(--jk-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--jk-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tv-btn {
+      border: 1.5px solid var(--jk-border);
+      background: #fff;
+      border-radius: 13px;
+      padding: 9px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--jk-text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+
+    .tv-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--t-color, #910505);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 10.5px;
+      font-weight: 900;
+    }
+
+    .tv-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tv-btn.active {
+      border-color: var(--jk-maroon);
+      background: #fef2f2;
+      color: var(--jk-maroon);
+      box-shadow: 0 0 0 2px rgba(145, 5, 5, 0.08);
+    }
+
+    .field-group { margin-bottom: 10px; }
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    .input-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--jk-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #fff;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--jk-maroon);
+      box-shadow: 0 0 0 3px rgba(145, 5, 5, 0.08);
+    }
+
+    .input-box input, .input-box select {
+      width: 100%;
+      border: 0;
+      outline: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--jk-text);
+      background: transparent;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      border: 1.5px solid var(--jk-maroon);
+      background: #fff;
+      color: var(--jk-maroon);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .bill-card {
+      display: none;
+      background: #fff;
+      border: 1.5px solid #fecaca;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .bill-card.show { display: block; }
+
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #eef0f3;
+    }
+
+    .bill-row:last-child { border-bottom: 0; }
+    .bill-row span { color: var(--jk-muted); }
+    .bill-row strong { color: var(--jk-text); text-align: right; }
+
+    .bill-row.total strong {
+      color: var(--jk-maroon);
+      font-size: 14.5px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, var(--jk-maroon) 0%, var(--jk-maroon-dark) 100%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(145, 5, 5, 0.25);
+    }
+
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .err-text {
+      color: var(--jk-fail);
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 8px;
+      display: none;
+    }
+
+    /* Modal PIN */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 9998;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border-radius: 22px 22px 0 0;
+      padding: 18px 18px 26px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .modal-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
+
+    .pin-input {
+      width: 100%;
+      border: 1.5px solid var(--jk-border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    /* Skeleton shimmer ala Shopee */
+    @keyframes shopeeShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .skel-only { display: none; }
+    body.is-loading .skel-only { display: block; }
+    body.is-loading .real-only { display: none !important; }
+    .shimmer {
+      background: linear-gradient(90deg, #eceff3 25%, #f7f8fa 37%, #eceff3 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+    .shimmer-dark {
+      background: linear-gradient(90deg, rgba(255,255,255,0.14) 25%, rgba(255,255,255,0.34) 37%, rgba(255,255,255,0.14) 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+    .skel-line { height: 14px; border-radius: 999px; margin-bottom: 8px; }
+    .skel-line.lg { height: 42px; border-radius: 12px; }
+    .skel-line.w-75 { width: 75%; }
+  </style>
+</head>
+<body class="is-loading">
+  <header class="tv-header">
+    <a href="index.html">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      <span>Kembali</span>
+    </a>
+    <div class="tv-header-title">TV Berlangganan</div>
+    <span style="width:64px;"></span>
+  </header>
+
+  <main class="tv-wrap">
+    <section class="saldo-hero">
+      <div>
+        <div class="saldo-label" id="sourceLabel">Saldo Tabungan</div>
+        <div class="skel-only"><div class="skel-line shimmer-dark" style="width:120px;"></div></div>
+        <div class="saldo-val real-only" id="saldoVal">Rp 0</div>
+      </div>
+      <span class="saldo-pill" id="tvAccountName">Nasabah</span>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>Pilih Penyedia TV</span>
+        <span style="color:var(--jk-maroon);font-weight:700;">Tagihan & Paket</span>
+      </div>
+
+      <div class="tv-grid" id="tvGrid">
+        <button type="button" class="tv-btn active" data-tv="IndiHome TV" style="--t-color:#dc2626;">
+          <span class="tv-logo">
+            <img src="assets/images/indihome-tv.png" alt="IndiHome TV" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">
+            <span>IH TV</span>
+          </span>
+          <span>IndiHome TV</span>
+        </button>
+        <button type="button" class="tv-btn" data-tv="MNC Vision" style="--t-color:#1d4ed8;">
+          <span class="tv-logo">
+            <img src="assets/images/mncvision.png" alt="MNC Vision" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">
+            <span>MNC</span>
+          </span>
+          <span>MNC Vision</span>
+        </button>
+        <button type="button" class="tv-btn" data-tv="TransVision" style="--t-color:#7c3aed;">
+          <span class="tv-logo">
+            <img src="assets/images/transvision.png" alt="TransVision" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">
+            <span>TV</span>
+          </span>
+          <span>TransVision</span>
+        </button>
+        <button type="button" class="tv-btn" data-tv="K-Vision" style="--t-color:#0f766e;">
+          <span class="tv-logo">
+            <img src="assets/images/kvision.png" alt="K-Vision" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">
+            <span>K-VIS</span>
+          </span>
+          <span>K-Vision</span>
+        </button>
+        <button type="button" class="tv-btn" data-tv="Nex Parabola" style="--t-color:#ea580c;">
+          <span class="tv-logo">
+            <img src="assets/images/nexparabola.png" alt="Nex Parabola" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">
+            <span>NEX</span>
+          </span>
+          <span>Nex Parabola</span>
+        </button>
+        <button type="button" class="tv-btn" data-tv="Vidio Premier" style="--t-color:#be123c;">
+          <span class="tv-logo">
+            <img src="assets/images/vidio.png" alt="Vidio" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">
+            <span>VIDIO</span>
+          </span>
+          <span>Vidio</span>
+        </button>
+      </div>
+
+      <div class="skel-only">
+        <div class="skel-line lg shimmer"></div>
+        <div class="skel-line w-75 shimmer"></div>
+      </div>
+
+      <div class="real-only">
+        <div class="field-group">
+          <label class="field-label" for="idPelangganTv">ID Pelanggan / Nomor Smartcard</label>
+          <div class="input-box">
+            <input id="idPelangganTv" type="tel" inputmode="numeric" placeholder="Contoh: 880123456789" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:10px;">
+          <label class="field-label" for="sumberDana">Sumber Dana</label>
+          <div class="input-box">
+            <select id="sumberDana">
+              <option value="TABUNGAN">Saldo Tabungan</option>
+              <option value="JAKONE_PAY">JakOne Pay</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" id="cekTagihanBtn">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <span>Cek Tagihan TV</span>
+        </button>
+        <div class="err-text" id="tvErr"></div>
+      </div>
+    </section>
+
+    <section class="bill-card" id="billCard">
+      <div class="card-title" style="margin-bottom:6px;">
+        <span>Rincian Tagihan TV</span>
+        <span style="color:var(--jk-ok);font-weight:800;">Aktif</span>
+      </div>
+      <div class="bill-row"><span>Penyedia</span><strong id="billTv">-</strong></div>
+      <div class="bill-row"><span>ID Pelanggan</span><strong id="billId">-</strong></div>
+      <div class="bill-row"><span>Nama Pelanggan</span><strong id="billNama">-</strong></div>
+      <div class="bill-row"><span>Paket Tayangan</span><strong id="billPaket">-</strong></div>
+      <div class="bill-row"><span>Periode</span><strong id="billPeriode">-</strong></div>
+      <div class="bill-row"><span>Tagihan</span><strong id="billTagihan">Rp 0</strong></div>
+      <div class="bill-row"><span>Biaya Admin</span><strong id="billAdmin">Rp 2.500</strong></div>
+      <div class="bill-row total"><span>Total Bayar</span><strong id="billTotal">Rp 0</strong></div>
+    </section>
+
+    <button type="button" class="btn-primary" id="bayarTvBtn" disabled>Bayar Tagihan TV</button>
+  </main>
+
+  <!-- Modal PIN -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Konfirmasi PIN JakOne</h3>
+        <button type="button" id="closePinBtn" style="border:0;background:#f3f4f6;width:32px;height:32px;border-radius:999px;cursor:pointer;">✕</button>
+      </div>
+      <p id="pinDesc" style="margin:0 0 10px;font-size:12.5px;color:#4b5563;"></p>
+      <input type="password" id="pinInput" class="pin-input" maxlength="6" inputmode="numeric" placeholder="••••••">
+      <div class="err-text" id="pinErr" style="margin-bottom:10px;"></div>
+      <button type="button" class="btn-primary" id="confirmTvBtn">Konfirmasi & Bayar</button>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-item" onclick="window.location.href='index.html'" style="cursor:pointer;">
+      <img src="assets/images/app.png" class="gray-icon" alt="Beranda">
+      <span>Beranda</span>
+    </div>
+    <div class="nav-item" onclick="window.location.href='mutasi.html'" style="cursor:pointer;">
+      <img src="assets/images/order-history.png" class="gray-icon" alt="Mutasi">
+      <span>Mutasi</span>
+    </div>
+    <div class="nav-item qris-btn" onclick="window.location.href='qris-scan.html'" style="cursor:pointer;">
+      <img src="assets/images/qrssss-removebg-preview.png" alt="QRIS" style="filter: brightness(0) invert(1); width: 25px; height: 25px;">
+    </div>
+    <div class="nav-item" onclick="window.location.href='favorit.html'" style="cursor:pointer;">
+      <img src="assets/images/heart.png" class="gray-icon" alt="Favorit">
+      <span>Favorit</span>
+    </div>
+    <div class="nav-item" onclick="window.location.href='akun.html'" style="cursor:pointer;">
+      <img src="assets/images/account.png" class="gray-icon" alt="Akun">
+      <span>Akun</span>
+    </div>
+  </nav>
+
+  <script src="assets/js/app.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getDatabase, ref, onValue, runTransaction, push, set } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+      authDomain: "jakone2-3427c.firebaseapp.com",
+      databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "jakone2-3427c",
+      storageBucket: "jakone2-3427c.firebasestorage.app",
+      messagingSenderId: "60667149890",
+      appId: "1:60667149890:web:38068cce857f336627f7db"
+    };
+
+    let accountObj = null;
+    let selectedTv = "IndiHome TV";
+    let currentBill = null;
+    let isPaying = false;
+
+    function hideSkeleton() {
+      document.body.classList.remove("is-loading");
+    }
+
+    function formatRp(n) {
+      return "Rp " + Number(n || 0).toLocaleString("id-ID");
+    }
+
+    function getSourceSaldo() {
+      const src = document.getElementById("sumberDana").value;
+      return src === "JAKONE_PAY"
+        ? Number(accountObj?.jakOnePay ?? 0)
+        : Number(accountObj?.saldoTabungan ?? 0);
+    }
+
+    function applyAccount(acc) {
+      if (!acc) return;
+      accountObj = acc;
+      const src = document.getElementById("sumberDana").value;
+      document.getElementById("sourceLabel").textContent = src === "JAKONE_PAY" ? "JakOne Pay" : "Saldo Tabungan";
+      document.getElementById("saldoVal").textContent = formatRp(getSourceSaldo());
+      document.getElementById("tvAccountName").textContent = acc.namaLengkap || acc.nama || "Nasabah";
+      localStorage.setItem("jakone_active_account", JSON.stringify(acc));
+    }
+
+    function showErr(msg) {
+      const el = document.getElementById("tvErr");
+      el.textContent = msg;
+      el.style.display = msg ? "block" : "none";
+    }
+
+    document.querySelectorAll("#tvGrid .tv-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#tvGrid .tv-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedTv = btn.dataset.tv;
+        currentBill = null;
+        document.getElementById("billCard").classList.remove("show");
+        document.getElementById("bayarTvBtn").disabled = true;
+        showErr("");
+      });
+    });
+
+    document.getElementById("sumberDana").addEventListener("change", () => applyAccount(accountObj));
+
+    document.getElementById("cekTagihanBtn").addEventListener("click", () => {
+      showErr("");
+      const id = document.getElementById("idPelangganTv").value.replace(/\D/g, "");
+      if (id.length < 7) {
+        showErr("Masukkan ID pelanggan / nomor smartcard minimal 7 digit.");
+        return;
+      }
+
+      const tail = Number(id.slice(-3)) || 120;
+      const packs = ["Family HD", "Sports & Movie", "All Channel 4K", "Starter Pack"];
+      const tagihan = (89 + (tail % 8) * 35) * 1000;
+      const admin = 2500;
+      const total = tagihan + admin;
+
+      currentBill = {
+        tv: selectedTv,
+        id,
+        nama: (accountObj?.namaLengkap || accountObj?.nama || "PELANGGAN TV").toUpperCase(),
+        paket: packs[tail % packs.length],
+        periode: "Desember 2026",
+        tagihan,
+        admin,
+        total
+      };
+
+      document.getElementById("billTv").textContent = currentBill.tv;
+      document.getElementById("billId").textContent = currentBill.id;
+      document.getElementById("billNama").textContent = currentBill.nama;
+      document.getElementById("billPaket").textContent = currentBill.paket;
+      document.getElementById("billPeriode").textContent = currentBill.periode;
+      document.getElementById("billTagihan").textContent = formatRp(currentBill.tagihan);
+      document.getElementById("billAdmin").textContent = formatRp(currentBill.admin);
+      document.getElementById("billTotal").textContent = formatRp(currentBill.total);
+      document.getElementById("billCard").classList.add("show");
+      document.getElementById("bayarTvBtn").disabled = false;
+    });
+
+    const pinModal = document.getElementById("pinModal");
+    document.getElementById("bayarTvBtn").addEventListener("click", () => {
+      if (!currentBill) return;
+      if (getSourceSaldo() < currentBill.total) {
+        showErr("Saldo tidak mencukupi untuk membayar tagihan TV ini.");
+        return;
+      }
+      document.getElementById("pinDesc").textContent =
+        `Bayar tagihan ${currentBill.tv} (${currentBill.id}) sebesar ${formatRp(currentBill.total)}.`;
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinErr").style.display = "none";
+      pinModal.classList.add("open");
+    });
+
+    document.getElementById("closePinBtn").addEventListener("click", () => pinModal.classList.remove("open"));
+
+    let cachedAccount = null;
+    try { cachedAccount = JSON.parse(localStorage.getItem("jakone_active_account") || "null"); } catch (_) {}
+    if (cachedAccount) applyAccount(cachedAccount);
+
+    const userid = localStorage.getItem("jakone_saved_userid") || cachedAccount?.userid;
+    if (!userid) {
+      window.location.replace("Login-dki.html");
+    } else {
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app, firebaseConfig.databaseURL);
+      const rekRef = ref(db, `rekening/${userid}`);
+      const fallbackTimer = setTimeout(hideSkeleton, 7000);
+
+      onValue(rekRef, (snap) => {
+        if (snap.exists()) applyAccount({ userid, ...snap.val() });
+        clearTimeout(fallbackTimer);
+        hideSkeleton();
+      }, () => {
+        clearTimeout(fallbackTimer);
+        hideSkeleton();
+      });
+
+      document.getElementById("confirmTvBtn").addEventListener("click", async () => {
+        if (isPaying || !currentBill) return;
+        const pin = document.getElementById("pinInput").value.trim();
+        const pinErr = document.getElementById("pinErr");
+
+        if (pin.length < 4) {
+          pinErr.textContent = "Masukkan PIN minimal 4-6 digit.";
+          pinErr.style.display = "block";
+          return;
+        }
+        if (accountObj?.pin && String(accountObj.pin) !== pin) {
+          pinErr.textContent = "PIN JakOne tidak sesuai.";
+          pinErr.style.display = "block";
+          return;
+        }
+
+        const src = document.getElementById("sumberDana").value;
+        isPaying = true;
+        const btn = document.getElementById("confirmTvBtn");
+        btn.disabled = true;
+        btn.textContent = "Memproses...";
+
+        try {
+          const res = await runTransaction(rekRef, (curr) => {
+            if (!curr) return curr;
+            if (src === "JAKONE_PAY") {
+              const s = Number(curr.jakOnePay ?? 0);
+              if (s < currentBill.total) return;
+              curr.jakOnePay = s - currentBill.total;
+            } else {
+              const s = Number(curr.saldoTabungan ?? 0);
+              if (s < currentBill.total) return;
+              curr.saldoTabungan = s - currentBill.total;
+            }
+            return curr;
+          });
+
+          if (!res.committed) {
+            pinErr.textContent = "Saldo tidak mencukupi atau transaksi gagal.";
+            pinErr.style.display = "block";
+            isPaying = false;
+            btn.disabled = false;
+            btn.textContent = "Konfirmasi & Bayar";
+            return;
+          }
+
+          const refCode = "TV" + Date.now().toString().slice(-8);
+          const txRecord = {
+            userid,
+            ref: refCode,
+            kategori: "TV",
+            tipe: "keluar",
+            status: "BERHASIL",
+            bank: currentBill.tv,
+            namaPenerima: `${currentBill.tv} (${currentBill.nama})`,
+            nomorRek: currentBill.id,
+            nominal: currentBill.tagihan,
+            biayaAdmin: currentBill.admin,
+            totalPotong: currentBill.total,
+            catatan: `Tagihan ${currentBill.paket} • ${currentBill.periode}`,
+            createdAt: new Date().toISOString()
+          };
+
+          await set(push(ref(db, `mutasi/${userid}`)), txRecord);
+          localStorage.setItem("lastTransaction", JSON.stringify(txRecord));
+          window.location.href = "bukti-transfer.html";
+        } catch (err) {
+          console.error("Pembayaran TV gagal:", err);
+          pinErr.textContent = "Terjadi kesalahan saat memproses pembayaran.";
+          pinErr.style.display = "block";
+          isPaying = false;
+          btn.disabled = false;
+          btn.textContent = "Konfirmasi & Bayar";
+        }
+      });
+    }
+
+
+    (() => {
+  const isEditable = (el) =>
+    el && el.closest('input, textarea, [contenteditable="true"], [data-allow-copy="true"]');
+
+  // Blok klik kanan / long-press menu (kecuali di input/textarea)
+  document.addEventListener('contextmenu', (e) => {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+  }, { capture: true });
+
+  // Blok drag gambar
+  document.addEventListener('dragstart', (e) => {
+    if (e.target && e.target.closest('img, svg')) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+
+  // Blok Ctrl+C / Cmd+C / Ctrl+U / Ctrl+S (kecuali di input/textarea)
+  document.addEventListener('keydown', (e) => {
+    if (isEditable(e.target)) return;
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 's', 'u'].includes(key)) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+})();
+
+  </script>
+</body>
+</html>

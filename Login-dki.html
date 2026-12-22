@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Login - JakOne Mobile (Bank DKI)</title>
+
+  <!-- Ikon Tab Browser, Desktop Shortcut & PWA -->
+  <link rel="icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#910505">
+  <meta name="msapplication-TileImage" content="assets/images/logo-akOne-Mobile.png">
+
+  <!-- Preview Logo saat Link Disalin / Dikirim ke WhatsApp (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile">
+  <meta property="og:title" content="Login - JakOne Mobile (Bank DKI)">
+  <meta property="og:description" content="Masuk ke akun JakOne Mobile untuk transfer, bayar tagihan, QRIS, dan cek mutasi.">
+  <meta property="og:image" content="assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+
+  <!-- Twitter / Link Card Fallback -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Login - JakOne Mobile (Bank DKI)">
+  <meta name="twitter:description" content="Masuk ke akun JakOne Mobile untuk transfer, bayar tagihan, QRIS, dan cek mutasi.">
+  <meta name="twitter:image" content="assets/images/logo-akOne-Mobile.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+img,
+svg {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+input,
+textarea,
+[contenteditable="true"],
+[data-allow-copy="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+
+
+    * { box-sizing: border-box; }
+    :root {
+      --maroon: #910505;
+      --maroon-dark: #6f0000;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --bg: #e5e7eb;
+      --card: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Roboto', 'Arial', sans-serif;
+      background: var(--bg);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Banner atas ala JakOne */
+    .hero {
+      position: relative;
+      height: 195px;
+      background:
+        linear-gradient(180deg, rgba(145, 5, 5, 0.18) 0%, rgba(145, 5, 5, 0.55) 100%),
+        url('assets/images/jago-uvp.jpg') center/cover no-repeat,
+        linear-gradient(135deg, #910505 0%, #c83e37 55%, #e59866 100%);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 14px 16px;
+      color: #fff;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(4px);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hero-badge img {
+      height: 18px;
+      width: auto;
+      background: #fff;
+      border-radius: 4px;
+      padding: 2px 4px;
+    }
+
+    .welcome-card {
+      position: relative;
+      margin: -34px 16px 14px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px 16px 16px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+      z-index: 2;
+    }
+
+    .welcome-card h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .welcome-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .login-form {
+      padding: 4px 20px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 7px;
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--maroon);
+    }
+
+    .input-box input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      padding: 13px 44px 13px 14px;
+      font-size: 15px;
+      color: #111827;
+      letter-spacing: 0.4px;
+    }
+
+    .input-box input[type="password"] {
+      letter-spacing: 2px;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      padding: 6px;
+      color: #4b5563;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 2px 0 24px;
+      font-size: 13px;
+    }
+
+    .remember-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: #374151;
+      font-weight: 500;
+      user-select: none;
+    }
+
+    .remember-wrap input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .custom-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--maroon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .remember-wrap input:checked + .custom-check {
+      background: var(--maroon);
+      border-color: var(--maroon);
+    }
+
+    .forgot-link {
+      color: var(--maroon);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      margin-top: auto;
+      padding-bottom: 12px;
+    }
+
+    .bio-btn {
+      width: 56px;
+      height: 52px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--maroon);
+    }
+
+    .bio-btn:active {
+      background: #fef2f2;
+    }
+
+    .login-btn {
+      flex: 1;
+      height: 52px;
+      border: 0;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #6b7280;
+      background: #e5e7eb;
+      cursor: not-allowed;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .login-btn.ready {
+      background: var(--maroon);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .login-btn.ready:active {
+      background: var(--maroon-dark);
+    }
+
+    .open-account-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 10px;
+      border: 1.5px solid var(--maroon);
+      background: #fff;
+      color: var(--maroon);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .open-account-btn:active {
+      background: #fef2f2;
+    }
+
+    .footer-info {
+      text-align: center;
+      padding: 6px 16px 18px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Toast notifikasi */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 9999;
+      transition: transform 0.25s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.error { background: #b91c1c; }
+    .toast.success { background: #15803d; }
+
+    /* Modal bantuan */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9998;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+    }
+    .modal-box h3 { margin: 0 0 8px; color: var(--maroon); font-size: 17px; }
+    .modal-box p { margin: 0 0 16px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .modal-box button {
+      background: var(--maroon);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="phone-frame">
+    <div class="hero">
+      <div class="hero-badge">
+        <img src="assets/images/logobankdki.png" alt="Bank DKI" onerror="this.style.display='none'">
+        <span>JakOne Mobile</span>
+      </div>
+    </div>
+
+    <div class="welcome-card">
+      <h1>Selamat Datang</h1>
+      <p>Rasakan pengalaman baru dalam<br>menggunakan layanan JakOne Mobile</p>
+    </div>
+
+    <form class="login-form" id="loginForm" autocomplete="off">
+      <div class="field-group">
+        <label for="emailInput">Email</label>
+        <div class="input-box">
+          <input type="email" id="emailInput" name="email" placeholder="Masukkan Email terdaftar" required>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="password">Password</label>
+        <div class="input-box">
+          <input type="password" id="password" name="password" placeholder="Masukkan Password" required>
+          <button type="button" class="eye-btn" id="togglePassword" aria-label="Tampilkan atau sembunyikan password" aria-pressed="false">
+            <svg id="eyeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="options-row">
+        <label class="remember-wrap" for="simpanEmail">
+          <input type="checkbox" id="simpanEmail" checked>
+          <span class="custom-check">✓</span>
+          <span>Simpan Email</span>
+        </label>
+        <a href="javascript:void(0)" class="forgot-link" id="lupaBtn">Lupa Password / Lupa Email</a>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="bio-btn" id="bioBtn" title="Login Biometrik" aria-label="Login Biometrik">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 11c0 3.5-1.5 6.5-4 8.5"></path>
+            <path d="M16 12c0 4.5-2 7.5-5 10"></path>
+            <path d="M8 10c0-2.2 1.8-4 4-4s4 1.8 4 4v2"></path>
+            <path d="M5 12c0-3.9 3.1-7 7-7s7 3.1 7 7v2c0 2.5-.8 4.8-2.2 6.6"></path>
+            <path d="M12 14v3"></path>
+          </svg>
+        </button>
+        <button type="submit" class="login-btn" id="loginBtn" disabled>Login</button>
+      </div>
+
+      <a href="buka-rekening.html" class="open-account-btn" id="bukaRekeningBtn">Buka Rekening baru</a>
+    </form>
+
+    <div class="footer-info">
+      Bank DKI Hak Cipta ©2026<br>
+      JakOne Mobile
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">Informasi</h3>
+      <p id="modalText"></p>
+      <button type="button" id="closeModalBtn">Mengerti</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+      authDomain: "jakone2-3427c.firebaseapp.com",
+      databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "jakone2-3427c",
+      storageBucket: "jakone2-3427c.firebasestorage.app",
+      messagingSenderId: "60667149890",
+      appId: "1:60667149890:web:38068cce857f336627f7db"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app, firebaseConfig.databaseURL);
+
+    const STORAGE_EMAIL_KEY = "jakone_saved_email";
+    const STORAGE_UID_KEY = "jakone_saved_userid";
+
+    const emailInput = document.getElementById("emailInput");
+    const passwordInput = document.getElementById("password");
+    const simpanCheckbox = document.getElementById("simpanEmail");
+    const togglePasswordBtn = document.getElementById("togglePassword");
+    const eyeIcon = document.getElementById("eyeIcon");
+    const loginBtn = document.getElementById("loginBtn");
+    const loginForm = document.getElementById("loginForm");
+    const bioBtn = document.getElementById("bioBtn");
+    const lupaBtn = document.getElementById("lupaBtn");
+    const infoModal = document.getElementById("infoModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const toast = document.getElementById("toast");
+
+    let toastTimer = null;
+
+    function showToast(msg, type = "") {
+      toast.textContent = msg;
+      toast.className = "toast show " + type;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.className = "toast";
+      }, 2500);
+    }
+
+    function syncSavedEmail() {
+      const val = emailInput.value.trim().toLowerCase();
+      if (simpanCheckbox.checked && val) {
+        localStorage.setItem(STORAGE_EMAIL_KEY, val);
+      } else {
+        localStorage.removeItem(STORAGE_EMAIL_KEY);
+      }
+    }
+
+    function updateButtonState() {
+      const ready = emailInput.value.trim().length > 0 && passwordInput.value.trim().length > 0;
+      loginBtn.disabled = !ready;
+      loginBtn.classList.toggle("ready", ready);
+    }
+
+    function openModal(title, text) {
+      modalTitle.textContent = title;
+      modalText.textContent = text;
+      infoModal.classList.add("open");
+    }
+
+    function closeModal() {
+      infoModal.classList.remove("open");
+    }
+
+    async function sha256(text) {
+      const buf = new TextEncoder().encode(text);
+      const hash = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function findAccountByEmailInFirebase(emailNormalized) {
+      const snap = await get(ref(db, "rekening"));
+      if (!snap.exists()) return null;
+
+      const entries = Object.entries(snap.val() || {});
+      for (const [key, data] of entries) {
+        if (data && String(data.email || "").trim().toLowerCase() === emailNormalized) {
+          return { userid: data.userid || key, ...data };
+        }
+      }
+      return null;
+    }
+
+    function saveSessionAndGo(account) {
+      syncSavedEmail();
+      localStorage.setItem(STORAGE_UID_KEY, account.userid);
+      localStorage.setItem("jakone_active_user", account.idLogin || account.email);
+      localStorage.setItem("jakone_active_account", JSON.stringify(account));
+      showToast("Login berhasil", "success");
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 650);
+    }
+
+    // Muat email tersimpan jika ada
+    const savedEmail = localStorage.getItem(STORAGE_EMAIL_KEY);
+    if (savedEmail && savedEmail.trim() !== "") {
+      emailInput.value = savedEmail.trim();
+      simpanCheckbox.checked = true;
+    }
+    updateButtonState();
+
+    emailInput.addEventListener("input", () => {
+      syncSavedEmail();
+      updateButtonState();
+    });
+
+    passwordInput.addEventListener("input", updateButtonState);
+    simpanCheckbox.addEventListener("change", syncSavedEmail);
+
+    togglePasswordBtn.addEventListener("click", () => {
+      const isPass = passwordInput.type === "password";
+      passwordInput.type = isPass ? "text" : "password";
+      togglePasswordBtn.setAttribute("aria-pressed", String(isPass));
+      eyeIcon.innerHTML = isPass
+        ? '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.85 21.85 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
+        : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+    });
+
+    lupaBtn.addEventListener("click", () => {
+      openModal(
+        "Lupa Password / Email",
+        "Silakan hubungi Call Center Bank DKI 1500351 atau kunjungi kantor cabang terdekat untuk pemulihan akun JakOne Mobile."
+      );
+    });
+
+    closeModalBtn.addEventListener("click", closeModal);
+    infoModal.addEventListener("click", (e) => {
+      if (e.target === infoModal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && infoModal.classList.contains("open")) closeModal();
+    });
+
+    bioBtn.addEventListener("click", async () => {
+      const savedUid = localStorage.getItem(STORAGE_UID_KEY);
+      const emailNormalized = emailInput.value.trim().toLowerCase();
+
+      bioBtn.disabled = true;
+      showToast("Memeriksa akun di JakOne...");
+
+      try {
+        let account = null;
+        if (savedUid) {
+          const snap = await get(ref(db, "rekening/" + savedUid));
+          if (snap.exists()) {
+            account = { userid: savedUid, ...snap.val() };
+          }
+        }
+        if (!account && emailNormalized) {
+          account = await findAccountByEmailInFirebase(emailNormalized);
+        }
+
+        if (!account) {
+          return showToast("Belum ada akun terdaftar di JakOne untuk biometrik", "error");
+        }
+
+        emailInput.value = account.email || emailNormalized;
+        saveSessionAndGo(account);
+      } catch (err) {
+        console.error(err);
+        showToast("Gagal terhubung ke JakOne", "error");
+      } finally {
+        bioBtn.disabled = false;
+      }
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const emailNormalized = emailInput.value.trim().toLowerCase();
+      const pass = passwordInput.value;
+
+      if (!emailNormalized || !pass) {
+        showToast("Lengkapi Email dan Password", "error");
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Memeriksa...";
+
+      try {
+        const account = await findAccountByEmailInFirebase(emailNormalized);
+        if (!account || !account.passwordHash) {
+          showToast("Email tidak terdaftar di JakOne", "error");
+          return;
+        }
+
+const inputHash = await sha256(pass);
+const isValid = inputHash === account.passwordHash || pass === account.passwordHash;
+if (!isValid) {
+  showToast("Password salah", "error");
+  return;
+}
+
+
+        saveSessionAndGo(account);
+      } catch (err) {
+        console.error(err);
+        showToast("Gagal login ke JakOne: " + (err.message || err), "error");
+      } finally {
+        loginBtn.textContent = "Login";
+        updateButtonState();
+      }
+    });
+
+
+    (() => {
+  const isEditable = (el) =>
+    el && el.closest('input, textarea, [contenteditable="true"], [data-allow-copy="true"]');
+
+  // Blok klik kanan / long-press menu (kecuali di input/textarea)
+  document.addEventListener('contextmenu', (e) => {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+  }, { capture: true });
+
+  // Blok drag gambar
+  document.addEventListener('dragstart', (e) => {
+    if (e.target && e.target.closest('img, svg')) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+
+  // Blok Ctrl+C / Cmd+C / Ctrl+U / Ctrl+S (kecuali di input/textarea)
+  document.addEventListener('keydown', (e) => {
+    if (isEditable(e.target)) return;
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 's', 'u'].includes(key)) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+})();
+
+  </script>
+</body>
+</html>

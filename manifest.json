@@ -1,0 +1,40 @@
+{
+  "name": "JakOne Mobile",
+  "short_name": "JakOne Mobile",
+  "description": "Layanan perbankan digital, transfer, QRIS, pembayaran tagihan, dan reward di JakOne Mobile.",
+  "start_url": "./loading.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#910505",
+  "theme_color": "#910505",
+  "icons": [
+    {
+      "src": "assets/images/launchericon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/launchericon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/launchericon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/images/launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

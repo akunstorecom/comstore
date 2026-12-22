@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>JakOne Mobile</title>
+
+  <!-- PWA Manifest & Ikon -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="assets/images/launchericon-192x192.png">
+  <meta name="theme-color" content="#a22026">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="msapplication-TileImage" content="assets/images/launchericon-144x144.png">
+
+  <!-- Preview Logo saat Link Disalin / Dikirim ke WhatsApp (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile">
+  <meta property="og:title" content="JakOne Mobile">
+  <meta property="og:description" content="Layanan perbankan digital, transfer, QRIS, pembayaran tagihan, dan reward di JakOne Mobile.">
+  <meta property="og:image" content="assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+
+  <!-- Twitter / Link Card Fallback -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JakOne Mobile">
+  <meta name="twitter:description" content="Layanan perbankan digital, transfer, QRIS, pembayaran tagihan, dan reward di JakOne Mobile.">
+  <meta name="twitter:image" content="assets/images/logo-akOne-Mobile.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    /* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+    img,
+    svg {
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+    input,
+    textarea,
+    [contenteditable="true"],
+    [data-allow-copy="true"] {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+
+    #pwaInstallBtn {
+      background: #a40000;
+      font-size: 10px;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Skeleton / Fake Card Loading ala Shopee */
+    @keyframes shopeeShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .skel-box { display: none; }
+    body.is-loading .skel-box { display: block; }
+    body.is-loading .real-content { display: none !important; }
+
+    .shimmer {
+      background: linear-gradient(90deg, #eceff3 25%, #f7f8fa 37%, #eceff3 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+
+    .shimmer-dark {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.14) 25%, rgba(255, 255, 255, 0.34) 37%, rgba(255, 255, 255, 0.14) 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+
+    .skel-user-card { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+    .skel-avatar { width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0; }
+    .skel-lines { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+    .skel-line { height: 12px; border-radius: 999px; }
+    .skel-line.w-40 { width: 40%; }
+    .skel-line.w-65 { width: 65%; }
+
+    .skel-balance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 16px; }
+    .skel-bal-card { border-radius: 12px; padding: 12px; background: rgba(255, 255, 255, 0.12); display: flex; flex-direction: column; gap: 8px; }
+    .skel-bal-pill { height: 10px; width: 55%; border-radius: 999px; }
+    .skel-bal-num { height: 18px; width: 82%; border-radius: 8px; }
+
+    .skel-section { padding: 10px 14px; }
+    .skel-banner { height: 112px; border-radius: 14px; margin-bottom: 12px; }
+    .skel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .skel-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .skel-icon { width: 44px; height: 44px; border-radius: 12px; }
+    .skel-label { width: 80%; height: 9px; border-radius: 999px; }
+  </style>
+</head>
+<body class="is-loading">
+<div class="header">
+  <div class="topbar">
+    <img src="assets/images/jakonemobile.png" alt="Logo" class="logo">
+    <img src="assets/images/more.png" alt="Menu" class="menu-icon" onclick="openMenuPopup()">
+  </div>
+</div>
+
+<div id="menuPopup" class="popup">
+  <div class="popup-content">
+    <span class="close-btn" onclick="closeMenuPopup()">✖</span>
+    <h3>Menu & Bantuan</h3>
+    <ul>
+      <li>Data Resmi</li>
+      <li>Deposito</li>
+      <li>e-Commerce</li>
+      <li onclick="toggleSubmenu(this)">Tutorial ▼
+        <ul class="submenu">
+          <li>Cara Deposit</li>
+          <li>Cara Daftar Prioritas</li>
+          <li>Cara Daftar OJK</li>
+          <li>Cara Daftar NPWP</li>
+          <li>Cara Login Gagal</li>
+          <li>Aktivitas</li>
+        </ul>
+      </li>
+      <li>Tabungan</li>
+      <li>Layanan Bank</li>
+      <li>Layanan Transaksi</li>
+      <li>Layanan E-wallet</li>
+      <li>Layanan OJK</li>
+      <li>Layanan KPP</li>
+      <li>History Transaksi</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Fake Card User Info -->
+<div class="skel-box">
+  <div class="skel-user-card">
+    <div class="skel-avatar shimmer"></div>
+    <div class="skel-lines">
+      <div class="skel-line w-40 shimmer"></div>
+      <div class="skel-line w-65 shimmer"></div>
+    </div>
+  </div>
+</div>
+
+<div class="user-info real-content">
+  <img id="userAvatar" src="assets/images/cewek.jpeg" alt="User" onerror="this.src='assets/images/account.png'">
+  <div class="user-name-section">
+    <div id="ucapanWaktuDino" style="font-size:15px;">Selamat datang!</div>
+    <div id="userDisplayName" style="font-weight:bold;text-transform:lowercase;">memuat...</div>
+  </div>
+  <div role="button" aria-label="Notifikasi" onclick="window.location.href='Notifikasi-Jakone.html'" style="position:absolute;right:30px;top:50%;transform:translateY(-50%);display:inline-block;cursor:pointer;">
+    <img src="assets/images/bell.png" alt="Notifikasi" style="filter:brightness(0) invert(1);width:20px;height:20px;">
+    <span style="position:absolute;top:-4px;right:-6px;background:red;color:white;font-size:10px;font-weight:bold;padding:2px 5px;border-radius:10px;">+9</span>
+  </div>
+</div>
+
+<!-- Fake Card Saldo -->
+<div class="balance-box skel-box">
+  <div class="skel-balance-grid">
+    <div class="skel-bal-card">
+      <div class="skel-bal-pill shimmer-dark"></div>
+      <div class="skel-bal-num shimmer-dark"></div>
+      <div class="skel-bal-pill shimmer-dark"></div>
+    </div>
+    <div class="skel-bal-card">
+      <div class="skel-bal-pill shimmer-dark"></div>
+      <div class="skel-bal-num shimmer-dark"></div>
+      <div class="skel-bal-pill shimmer-dark"></div>
+    </div>
+  </div>
+</div>
+
+<div class="balance-box real-content">
+  <div>
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+      <span>Saldo Tabungan</span>
+    </div>
+    <div>
+      <span id="saldoTabunganText" class="saldo-text" data-saldo="Rp50.000">Rp50.000</span>
+      <img src="assets/images/buka.png" class="eye-icon" onclick="toggleSaldo(this)">
+      <div>
+        <span id="nomorRekText" class="nomorRek" data-full="">-</span>
+        <img src="assets/images/copy.png" onclick="salinrek(this)" style="width:14px;vertical-align:middle;margin-left:4px;filter:brightness(0) invert(1);cursor:pointer;" alt="Salin">
+      </div>
+    </div>
+  </div>
+  <div>
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+      <span>JakOne Pay</span>
+    </div>
+    <div>
+      <span id="jakOnePayText" class="saldo-text" data-saldo="Rp25.000">Rp25.000</span>
+      <img src="assets/images/buka.png" class="eye-icon" onclick="toggleSaldo(this)">
+      <br>
+      <span id="nomorWA" data-full="">-</span>
+      <img src="assets/images/copy.png" onclick="salinNomor()" style="width:14px;vertical-align:middle;margin-left:4px;filter:brightness(0) invert(1);cursor:pointer;" alt="Salin">
+    </div>
+  </div>
+</div>
+
+<div class="shortcut-box">
+  <div class="shortcut-title">
+    <span>Shortcut</span>
+    <button type="button" id="pwaInstallBtn">Instal</button>
+  </div>
+</div>
+
+<div class="shortcut-menu">
+  <a href="transfer.html" class="shortcut-item">
+    <img src="assets/images/transfer.png" alt="Transfer">
+    <span style="font-weight:600">Transfer</span>
+  </a>
+  <a href="e-statement.html" class="shortcut-item estatement">
+    <img src="assets/images/E-Statemet.png" alt="E-Statement">
+    <span>E-Statement</span>
+  </a>
+  <a href="topup.html" class="shortcut-item">
+    <img src="assets/images/wallet.png" alt="Top Up" style="width:24px;">
+    <span>Top Up</span>
+  </a>
+</div>
+
+<!-- Fake Card Banner & Fitur -->
+<div class="features-box skel-box">
+  <div class="skel-section">
+    <div class="skel-banner shimmer"></div>
+    <div class="skel-grid">
+      <div class="skel-tile"><div class="skel-icon shimmer"></div><div class="skel-label shimmer"></div></div>
+      <div class="skel-tile"><div class="skel-icon shimmer"></div><div class="skel-label shimmer"></div></div>
+      <div class="skel-tile"><div class="skel-icon shimmer"></div><div class="skel-label shimmer"></div></div>
+      <div class="skel-tile"><div class="skel-icon shimmer"></div><div class="skel-label shimmer"></div></div>
+      <div class="skel-tile"><div class="skel-icon shimmer"></div><div class="skel-label shimmer"></div></div>
+      <div class="skel-tile"><div class="skel-icon shimmer"></div><div class="skel-label shimmer"></div></div>
+      <div class="skel-tile"><div class="skel-icon shimmer"></div><div class="skel-label shimmer"></div></div>
+      <div class="skel-tile"><div class="skel-icon shimmer"></div><div class="skel-label shimmer"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="features-box real-content">
+  <div class="banner-slider">
+    <div class="banner-container">
+      <img src="assets/images/cs layanan.jpg" alt="Banner 1" class="active">
+      <img src="assets/images/cs layanan.jpg" alt="Banner 2">
+      <img src="assets/images/cs layanan.jpg" alt="Banner 3">
+    </div>
+  </div>
+
+  <div class="point-box" style="padding:0;overflow:hidden;border:1px solid #ccc;">
+    <div style="flex:2;display:flex;align-items:center;padding:20px;gap:8px;">
+      <img src="assets/images/star-inside-circle.png" alt="Point" style="width:20px;height:20px;border:2px solid #6f0000;">
+      <div><b>Point anda</b><br>19.162</div>
+    </div>
+    <div onclick="window.location.href='Claim-reward.html'" style="flex:1;background:#c60000;color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;cursor:pointer;">
+      Claim reward di sini →
+    </div>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-item" onclick="window.location.href='pulsa.html'" style="cursor:pointer;">
+      <img src="assets/images/pasca.png" alt="Pulsa">
+      <span>Pulsa</span>
+    </div>
+    <div class="feature-item" onclick="window.location.href='pascabayar.html'" style="cursor:pointer;">
+      <img src="assets/images/pasca2.png" alt="Pascabayar">
+      <span>Pascabayar</span>
+    </div>
+    <div class="feature-item" onclick="window.location.href='paket-data.html'" style="cursor:pointer;">
+      <img src="assets/images/paketdata.png" alt="Paket Data">
+      <span>Paket Data</span>
+    </div>
+    <div class="feature-item" onclick="window.location.href='pln.html'" style="cursor:pointer;">
+      <img src="assets/images/pln.png" alt="PLN">
+      <span>PLN</span>
+    </div>
+    <div class="feature-item" onclick="window.location.href='pdam.html'" style="cursor:pointer;">
+      <img src="assets/images/pdam.png" alt="PDAM">
+      <span>PDAM</span>
+    </div>
+    <div class="feature-item" onclick="window.location.href='ewallet.html'" style="cursor:pointer;">
+      <img src="assets/images/tambahkartu.png" alt="E-Wallet">
+      <span>E-Wallet</span>
+    </div>
+    <div class="feature-item" onclick="window.location.href='internet.html'" style="cursor:pointer;">
+      <img src="assets/images/internet.png" alt="Internet">
+      <span>Internet</span>
+    </div>
+    <div class="feature-item" onclick="window.location.href='tv.html'" style="cursor:pointer;">
+      <img src="assets/images/tv.png" alt="TV">
+      <span>TV</span>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-item active">
+    <img src="assets/images/app.png" class="gray-icon" alt="Beranda">
+    <span>Beranda</span>
+  </a>
+  <a href="mutasi.html" class="nav-item ">
+    <img src="assets/images/order-history.png" class="gray-icon" alt="Mutasi">
+    <span>Mutasi</span>
+  </a>
+  <div class="nav-item qris-btn" onclick="window.location.href='qris-scan.html'" style="cursor:pointer;">
+    <img src="assets/images/qrssss-removebg-preview.png" alt="QRIS" style="filter: brightness(0) invert(1); width: 25px; height: 25px;">
+  </div>
+  <div class="nav-item" onclick="window.location.href='favorit.html'" style="cursor:pointer;">
+    <img src="assets/images/heart.png" class="gray-icon" alt="Favorit">
+    <span>Favorit</span>
+  </div>
+  <a href="akun.html" class="nav-item ">
+    <img src="assets/images/account.png" class="gray-icon" alt="Akun">
+    <span>Akun</span>
+  </a>
+</nav>
+
+<!-- QR Scanner Overlay -->
+<div id="qrisScanner" style="display:none;position:fixed;inset:0;background:black;z-index:9999;overflow:hidden;">
+  <video id="cameraPreview" autoplay playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;"></video>
+  <div onclick="closeScanner()" style="position:absolute;top:55px;left:10px;color:white;font-size:15px;font-weight:bold;z-index:999;cursor:pointer;">← Kembali</div>
+  <img src="assets/images/qr-code.png" style="position:absolute;top:55px;right:10px;width:40px;z-index:999;background:#fff;border-radius:10px;">
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:260px;height:260px;border:3px solid #00ffcc;border-radius:20px;z-index:5;overflow:hidden;">
+    <div class="scan-line"></div>
+  </div>
+  <label style="position:absolute;bottom:25px;left:20px;background:#6f0000;padding:10px 15px;border-radius:10px;color:white;cursor:pointer;z-index:10;">
+    Gambar <input type="file" accept="image/png" style="display:none;">
+  </label>
+</div>
+
+<script src="assets/js/app.js"></script>
+<script>
+  (() => {
+    const installBtn = document.getElementById('pwaInstallBtn');
+    let deferredPrompt = null;
+
+    const isStandalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+
+    if (isStandalone && installBtn) {
+      installBtn.textContent = 'Terinstal';
+      installBtn.disabled = true;
+      installBtn.style.opacity = '0.75';
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installBtn && !isStandalone) {
+        installBtn.textContent = 'Instal';
+        installBtn.disabled = false;
+      }
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const choice = await deferredPrompt.userChoice.catch(() => null);
+          deferredPrompt = null;
+          if (choice && choice.outcome === 'accepted') {
+            installBtn.textContent = 'Terinstal';
+            installBtn.disabled = true;
+          }
+          return;
+        }
+
+        const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        if (isIOS) {
+          alert('Di iPhone/Safari: ketuk tombol Share (kotak panah atas) lalu pilih "Add to Home Screen".');
+        } else {
+          alert('Buka menu browser (⋮) lalu pilih "Install app" atau "Add to Home screen".');
+        }
+      });
+    }
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      if (installBtn) {
+        installBtn.textContent = 'Terinstal';
+        installBtn.disabled = true;
+      }
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  })();
+</script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+  import { getDatabase, ref, onValue, get } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+    authDomain: "jakone2-3427c.firebaseapp.com",
+    databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "jakone2-3427c",
+    storageBucket: "jakone2-3427c.firebasestorage.app",
+    messagingSenderId: "60667149890",
+    appId: "1:60667149890:web:38068cce857f336627f7db"
+  };
+
+  function hideSkeleton() {
+    document.body.classList.remove("is-loading");
+  }
+
+  function formatRupiah(num) {
+    const val = Number(num || 0);
+    return "Rp" + val.toLocaleString("id-ID");
+  }
+
+  function maskMiddle(str, keepStart = 3, keepEnd = 3) {
+    const s = String(str || "").trim();
+    if (!s) return "-";
+    if (s.length <= keepStart + keepEnd) return s;
+    return s.slice(0, keepStart) + "****" + s.slice(-keepEnd);
+  }
+
+  function resolveFirebaseName(account) {
+    if (!account) return "belum diatur";
+    const raw = account.namaLengkap || account.nama || "";
+    const trimmed = String(raw).trim().replace(/\s+/g, " ");
+    return trimmed ? trimmed.toLowerCase() : "belum diatur";
+  }
+
+  function applyAccountToUI(account) {
+    if (!account) return;
+
+    const nameEl = document.getElementById("userDisplayName");
+    const avatarEl = document.getElementById("userAvatar");
+    const saldoEl = document.getElementById("saldoTabunganText");
+    const payEl = document.getElementById("jakOnePayText");
+    const rekEl = document.getElementById("nomorRekText");
+    const waEl = document.getElementById("nomorWA");
+
+    if (nameEl) nameEl.textContent = resolveFirebaseName(account);
+    if (avatarEl && account.fotoProfil) avatarEl.src = account.fotoProfil;
+
+    const saldoFormatted = formatRupiah(account.saldoTabungan ?? 50000);
+    if (saldoEl) {
+      saldoEl.dataset.saldo = saldoFormatted;
+      if (!saldoEl.textContent.includes("•")) saldoEl.textContent = saldoFormatted;
+    }
+
+    const payFormatted = formatRupiah(account.jakOnePay ?? 25000);
+    if (payEl) {
+      payEl.dataset.saldo = payFormatted;
+      if (!payEl.textContent.includes("•")) payEl.textContent = payFormatted;
+    }
+
+    if (rekEl) {
+      const noRek = String(account.noRekening || "");
+      rekEl.dataset.full = noRek;
+      rekEl.textContent = maskMiddle(noRek, 3, 3);
+    }
+
+    if (waEl) {
+      const noHp = String(account.noHp || "");
+      waEl.dataset.full = noHp;
+      waEl.textContent = maskMiddle(noHp, 4, 3);
+    }
+
+    localStorage.setItem("jakone_active_account", JSON.stringify(account));
+  }
+
+  const savedAccountRaw = localStorage.getItem("jakone_active_account");
+  let cachedAccount = null;
+  if (savedAccountRaw) {
+    try {
+      cachedAccount = JSON.parse(savedAccountRaw);
+      applyAccountToUI(cachedAccount);
+    } catch (_) {}
+  }
+
+  const userid = localStorage.getItem("jakone_saved_userid") || cachedAccount?.userid;
+  if (!userid) {
+    window.location.href = "Login-dki.html";
+  } else {
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app, firebaseConfig.databaseURL);
+    const rekRef = ref(db, "rekening/" + userid);
+
+    const fallbackTimer = setTimeout(hideSkeleton, 8000);
+
+    onValue(rekRef, async (snap) => {
+      if (!snap.exists()) {
+        clearTimeout(fallbackTimer);
+        hideSkeleton();
+        return;
+      }
+      const data = { userid, ...snap.val() };
+
+      if (!data.namaLengkap && !data.nama && data.idLogin) {
+        try {
+          const idxSnap = await get(ref(db, "loginIndex/" + data.idLogin));
+          if (idxSnap.exists()) {
+            const idx = idxSnap.val();
+            data.nama = idx.nama || idx.namaLengkap || "";
+            data.namaLengkap = idx.namaLengkap || idx.nama || "";
+          }
+        } catch (_) {}
+      }
+
+      applyAccountToUI(data);
+      clearTimeout(fallbackTimer);
+      hideSkeleton();
+    }, (err) => {
+      console.error("Gagal memuat rekening dari Firebase:", err);
+      clearTimeout(fallbackTimer);
+      hideSkeleton();
+    });
+  }
+</script>
+</body>
+</html>

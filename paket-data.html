@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Paket Data - JakOne Mobile</title>
+
+  <!-- Ikon Tab Browser, Desktop Shortcut & PWA -->
+  <link rel="icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#910505">
+  <meta name="msapplication-TileImage" content="assets/images/logo-akOne-Mobile.png">
+
+  <!-- Preview Logo saat Link Disalin / Dikirim ke WhatsApp (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile">
+  <meta property="og:title" content="Paket Data - JakOne Mobile">
+  <meta property="og:description" content="Beli paket data internet semua operator dengan cepat dan aman di JakOne Mobile.">
+  <meta property="og:image" content="assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+
+  <!-- Twitter / Link Card Fallback -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Paket Data - JakOne Mobile">
+  <meta name="twitter:description" content="Beli paket data internet semua operator dengan cepat dan aman di JakOne Mobile.">
+  <meta name="twitter:image" content="assets/images/logo-akOne-Mobile.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+img,
+svg {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+input,
+textarea,
+[contenteditable="true"],
+[data-allow-copy="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+
+    :root {
+      --jk-maroon: #910505;
+      --jk-maroon-dark: #5e0000;
+      --jk-bg: #f3f4f6;
+      --jk-card: #ffffff;
+      --jk-text: #111827;
+      --jk-muted: #6b7280;
+      --jk-border: #e5e7eb;
+      --jk-ok: #15803d;
+      --jk-fail: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Roboto', 'Arial', sans-serif;
+      background: var(--jk-bg);
+      color: var(--jk-text);
+      padding-bottom: 96px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .data-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--jk-maroon) 0%, var(--jk-maroon-dark) 100%);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(145, 5, 5, 0.24);
+    }
+
+    .data-header a {
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .data-header-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .data-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 14px 22px;
+    }
+
+    .saldo-hero {
+      background:
+        radial-gradient(circle at 90% 18%, rgba(255, 255, 255, 0.16), transparent 45%),
+        linear-gradient(135deg, #9d0606 0%, #6d0101 62%, #430000 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 15px 16px;
+      box-shadow: 0 12px 26px rgba(109, 1, 1, 0.22);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .saldo-label { font-size: 10.5px; opacity: 0.85; margin-bottom: 3px; }
+    .saldo-val { font-size: 15px; font-weight: 800; }
+
+    .saldo-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--jk-card);
+      border: 1px solid var(--jk-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--jk-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-group { margin-bottom: 10px; }
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    .input-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--jk-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #fff;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--jk-maroon);
+      box-shadow: 0 0 0 3px rgba(145, 5, 5, 0.08);
+    }
+
+    .input-box input, .input-box select {
+      width: 100%;
+      border: 0;
+      outline: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--jk-text);
+      background: transparent;
+    }
+
+    .provider-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef2f2;
+      color: var(--jk-maroon);
+      border: 1px solid #fecaca;
+      border-radius: 999px;
+      padding: 3px 10px 3px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .provider-badge img {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      object-fit: cover;
+      background: #fff;
+    }
+
+    .provider-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .provider-btn {
+      border: 1.5px solid var(--jk-border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--jk-text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+
+    .provider-logo-wrap {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 11px;
+      font-weight: 900;
+      color: #fff;
+      background: var(--p-color, #910505);
+      position: relative;
+    }
+
+    .provider-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .provider-btn.active {
+      border-color: var(--jk-maroon);
+      background: #fef2f2;
+      color: var(--jk-maroon);
+      box-shadow: 0 0 0 2px rgba(145, 5, 5, 0.08);
+    }
+
+    .cat-tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .cat-tabs::-webkit-scrollbar { display: none; }
+
+    .cat-tab {
+      border: 1px solid var(--jk-border);
+      background: #f9fafb;
+      color: #374151;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-tab.active {
+      background: var(--jk-maroon);
+      border-color: var(--jk-maroon);
+      color: #fff;
+    }
+
+    .pack-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pack-card {
+      border: 1.5px solid var(--jk-border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 11px 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+
+    .pack-card.active {
+      border-color: var(--jk-maroon);
+      background: #fef2f2;
+      box-shadow: 0 0 0 3px rgba(145, 5, 5, 0.08);
+    }
+
+    .pack-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .pack-quota {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--jk-text);
+    }
+
+    .pack-mini-logo {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .pack-desc {
+      font-size: 10.5px;
+      color: var(--jk-muted);
+      margin-top: 3px;
+    }
+
+    .pack-price {
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--jk-maroon);
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, var(--jk-maroon) 0%, var(--jk-maroon-dark) 100%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(145, 5, 5, 0.25);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .err-text {
+      color: var(--jk-fail);
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 8px;
+      display: none;
+    }
+
+    /* Modal PIN */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 9998;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border-radius: 22px 22px 0 0;
+      padding: 18px 18px 26px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .modal-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
+
+    .pin-input {
+      width: 100%;
+      border: 1.5px solid var(--jk-border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    /* Skeleton shimmer ala Shopee */
+    @keyframes shopeeShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .skel-only { display: none; }
+    body.is-loading .skel-only { display: block; }
+    body.is-loading .real-only { display: none !important; }
+    .shimmer {
+      background: linear-gradient(90deg, #eceff3 25%, #f7f8fa 37%, #eceff3 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+    .shimmer-dark {
+      background: linear-gradient(90deg, rgba(255,255,255,0.14) 25%, rgba(255,255,255,0.34) 37%, rgba(255,255,255,0.14) 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+    .skel-line { height: 14px; border-radius: 999px; margin-bottom: 8px; }
+    .skel-pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .skel-pack { height: 84px; border-radius: 14px; }
+  </style>
+</head>
+<body class="is-loading">
+  <header class="data-header">
+    <a href="index.html">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      <span>Kembali</span>
+    </a>
+    <div class="data-header-title">Paket Data</div>
+    <span style="width:64px;"></span>
+  </header>
+
+  <main class="data-wrap">
+    <section class="saldo-hero">
+      <div>
+        <div class="saldo-label" id="sourceLabel">Saldo Tabungan</div>
+        <div class="skel-only"><div class="skel-line shimmer-dark" style="width:120px;"></div></div>
+        <div class="saldo-val real-only" id="saldoVal">Rp 0</div>
+      </div>
+      <span class="saldo-pill" id="dataAccountName">Nasabah</span>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>Nomor Tujuan</span>
+        <span class="provider-badge" id="providerBadge">
+          <img id="providerBadgeImg" src="assets/images/telkomsel.png" alt="Telkomsel" onerror="this.style.display='none'">
+          <span id="providerBadgeText">Telkomsel</span>
+        </span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="nomorHp">Nomor HP</label>
+        <div class="input-box">
+          <input id="nomorHp" type="tel" inputmode="numeric" placeholder="Contoh: 081234567890" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="provider-grid" id="providerGrid">
+        <button type="button" class="provider-btn active" data-provider="Telkomsel" style="--p-color:#e11d48;">
+          <span class="provider-logo-wrap">
+            <img src="assets/images/telkomsel.png" alt="Telkomsel" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">
+            <span>TSEL</span>
+          </span>
+          <span>Telkomsel</span>
+        </button>
+        <button type="button" class="provider-btn" data-provider="Indosat" style="--p-color:#eab308;">
+          <span class="provider-logo-wrap">
+            <img src="assets/images/indosat.png" alt="Indosat" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">
+            <span>IM3</span>
+          </span>
+          <span>Indosat</span>
+        </button>
+        <button type="button" class="provider-btn" data-provider="XL" style="--p-color:#2563eb;">
+          <span class="provider-logo-wrap">
+            <img src="assets/images/xl.png" alt="XL" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">
+            <span>XL</span>
+          </span>
+          <span>XL</span>
+        </button>
+        <button type="button" class="provider-btn" data-provider="AXIS" style="--p-color:#7c3aed;">
+          <span class="provider-logo-wrap">
+            <img src="assets/images/axis.png" alt="AXIS" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">
+            <span>AXIS</span>
+          </span>
+          <span>AXIS</span>
+        </button>
+        <button type="button" class="provider-btn" data-provider="Tri" style="--p-color:#be185d;">
+          <span class="provider-logo-wrap">
+            <img src="assets/images/tri.png" alt="Tri" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">
+            <span>3</span>
+          </span>
+          <span>Tri</span>
+        </button>
+        <button type="button" class="provider-btn" data-provider="Smartfren" style="--p-color:#db2777;">
+          <span class="provider-logo-wrap">
+            <img src="assets/images/smartfren.png" alt="Smartfren" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">
+            <span>SF</span>
+          </span>
+          <span>Smartfren</span>
+        </button>
+      </div>
+
+      <div class="field-group" style="margin-top:12px;margin-bottom:0;">
+        <label class="field-label" for="sumberDana">Sumber Dana</label>
+        <div class="input-box">
+          <select id="sumberDana">
+            <option value="TABUNGAN">Saldo Tabungan</option>
+            <option value="JAKONE_PAY">JakOne Pay</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>Pilih Paket Kuota</span>
+        <span style="color:var(--jk-maroon);font-weight:700;" id="packCountLabel">10 Paket</span>
+      </div>
+
+      <div class="cat-tabs" id="catTabs">
+        <button type="button" class="cat-tab active" data-cat="ALL">Semua (10)</button>
+        <button type="button" class="cat-tab" data-cat="BULANAN">Bulanan</button>
+        <button type="button" class="cat-tab" data-cat="HARIAN">Harian / Mingguan</button>
+        <button type="button" class="cat-tab" data-cat="UNLIMITED">Apps / Combo</button>
+      </div>
+
+      <div class="skel-only">
+        <div class="skel-pack-grid">
+          <div class="skel-pack shimmer"></div>
+          <div class="skel-pack shimmer"></div>
+          <div class="skel-pack shimmer"></div>
+          <div class="skel-pack shimmer"></div>
+        </div>
+      </div>
+
+      <div class="pack-grid real-only" id="packGrid"></div>
+      <div class="err-text" id="dataErr"></div>
+    </section>
+
+    <button type="button" class="btn-primary" id="beliBtn" disabled>Lanjutkan Pembelian</button>
+  </main>
+
+  <!-- Modal PIN -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Konfirmasi PIN JakOne</h3>
+        <button type="button" id="closePinBtn" style="border:0;background:#f3f4f6;width:32px;height:32px;border-radius:999px;cursor:pointer;">✕</button>
+      </div>
+      <p id="pinDesc" style="margin:0 0 10px;font-size:12.5px;color:#4b5563;"></p>
+      <input type="password" id="pinInput" class="pin-input" maxlength="6" inputmode="numeric" placeholder="••••••">
+      <div class="err-text" id="pinErr" style="margin-bottom:10px;"></div>
+      <button type="button" class="btn-primary" id="confirmBuyBtn">Konfirmasi & Beli</button>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-item" onclick="window.location.href='index.html'" style="cursor:pointer;">
+      <img src="assets/images/app.png" class="gray-icon" alt="Beranda">
+      <span>Beranda</span>
+    </div>
+    <div class="nav-item" onclick="window.location.href='mutasi.html'" style="cursor:pointer;">
+      <img src="assets/images/order-history.png" class="gray-icon" alt="Mutasi">
+      <span>Mutasi</span>
+    </div>
+    <div class="nav-item qris-btn" onclick="window.location.href='qris-scan.html'" style="cursor:pointer;">
+      <img src="assets/images/qrssss-removebg-preview.png" alt="QRIS" style="filter: brightness(0) invert(1); width: 25px; height: 25px;">
+    </div>
+    <div class="nav-item" onclick="window.location.href='favorit.html'" style="cursor:pointer;">
+      <img src="assets/images/heart.png" class="gray-icon" alt="Favorit">
+      <span>Favorit</span>
+    </div>
+    <div class="nav-item" onclick="window.location.href='akun.html'" style="cursor:pointer;">
+      <img src="assets/images/account.png" class="gray-icon" alt="Akun">
+      <span>Akun</span>
+    </div>
+  </nav>
+
+  <script src="assets/js/app.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getDatabase, ref, onValue, runTransaction, push, set } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+      authDomain: "jakone2-3427c.firebaseapp.com",
+      databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "jakone2-3427c",
+      storageBucket: "jakone2-3427c.firebasestorage.app",
+      messagingSenderId: "60667149890",
+      appId: "1:60667149890:web:38068cce857f336627f7db"
+    };
+
+    const PROVIDER_META = {
+      Telkomsel: { logo: "assets/images/telkomsel.png", code: "TSEL" },
+      Indosat:   { logo: "assets/images/indosat.png",   code: "IM3"  },
+      XL:        { logo: "assets/images/xl.png",        code: "XL"   },
+      AXIS:      { logo: "assets/images/axis.png",      code: "AXIS" },
+      Tri:       { logo: "assets/images/tri.png",       code: "3"    },
+      Smartfren: { logo: "assets/images/smartfren.png", code: "SF"   }
+    };
+
+    function buildProviderPacks(prefix, baseOffset) {
+      return [
+        { id: `${prefix}1`,  cat: "HARIAN",    quota: "1.5 GB",         desc: "Masa aktif 1 hari",          price: 10000 + baseOffset },
+        { id: `${prefix}2`,  cat: "HARIAN",    quota: "3 GB",           desc: "Masa aktif 3 hari",          price: 18000 + baseOffset },
+        { id: `${prefix}3`,  cat: "HARIAN",    quota: "5 GB",           desc: "Masa aktif 7 hari",          price: 27000 + baseOffset },
+        { id: `${prefix}4`,  cat: "HARIAN",    quota: "9 GB",           desc: "Masa aktif 7 hari",          price: 38000 + baseOffset },
+        { id: `${prefix}5`,  cat: "BULANAN",   quota: "10 GB",          desc: "Masa aktif 30 hari",         price: 45000 + baseOffset },
+        { id: `${prefix}6`,  cat: "BULANAN",   quota: "22 GB",          desc: "Masa aktif 30 hari",         price: 75000 + baseOffset },
+        { id: `${prefix}7`,  cat: "BULANAN",   quota: "40 GB",          desc: "Masa aktif 30 hari",         price: 110000 + baseOffset },
+        { id: `${prefix}8`,  cat: "BULANAN",   quota: "75 GB",          desc: "Masa aktif 30 hari",         price: 165000 + baseOffset },
+        { id: `${prefix}9`,  cat: "UNLIMITED", quota: "15 GB + Sosmed", desc: "30 hari • TikTok/IG/YT",     price: 65000 + baseOffset },
+        { id: `${prefix}10`, cat: "UNLIMITED", quota: "100 GB Max",     desc: "30 hari • Prioritas",        price: 210000 + baseOffset }
+      ];
+    }
+
+    const PACKAGES_BY_PROVIDER = {
+      Telkomsel: buildProviderPacks("tsel", 2000),
+      Indosat:   buildProviderPacks("isat", 0),
+      XL:        buildProviderPacks("xl",   1000),
+      AXIS:      buildProviderPacks("axis", -1000),
+      Tri:       buildProviderPacks("tri",  -1500),
+      Smartfren: buildProviderPacks("sf",   500)
+    };
+
+    let accountObj = null;
+    let selectedProvider = "Telkomsel";
+    let selectedCat = "ALL";
+    let selectedPack = null;
+    let isBuying = false;
+
+    function hideSkeleton() {
+      document.body.classList.remove("is-loading");
+    }
+
+    function formatRp(n) {
+      return "Rp " + Number(n || 0).toLocaleString("id-ID");
+    }
+
+    function getSourceSaldo() {
+      const src = document.getElementById("sumberDana").value;
+      return src === "JAKONE_PAY"
+        ? Number(accountObj?.jakOnePay ?? 0)
+        : Number(accountObj?.saldoTabungan ?? 0);
+    }
+
+    function applyAccount(acc) {
+      if (!acc) return;
+      accountObj = acc;
+      const src = document.getElementById("sumberDana").value;
+      document.getElementById("sourceLabel").textContent = src === "JAKONE_PAY" ? "JakOne Pay" : "Saldo Tabungan";
+      document.getElementById("saldoVal").textContent = formatRp(getSourceSaldo());
+      document.getElementById("dataAccountName").textContent = acc.namaLengkap || acc.nama || "Nasabah";
+      localStorage.setItem("jakone_active_account", JSON.stringify(acc));
+    }
+
+    function detectProvider(prefix) {
+      if (/^(0811|0812|0813|0821|0822|0823|0852|0853)/.test(prefix)) return "Telkomsel";
+      if (/^(0814|0815|0816|0855|0856|0857|0858)/.test(prefix)) return "Indosat";
+      if (/^(0817|0818|0819|0859|0877|0878)/.test(prefix)) return "XL";
+      if (/^(0831|0832|0833|0838)/.test(prefix)) return "AXIS";
+      if (/^(0895|0896|0897|0898|0899)/.test(prefix)) return "Tri";
+      if (/^(0881|0882|0883|0884|0885|0886|0887|0888|0889)/.test(prefix)) return "Smartfren";
+      return null;
+    }
+
+    function setProvider(name) {
+      selectedProvider = name;
+      const meta = PROVIDER_META[name] || { logo: "assets/images/telkomsel.png", code: "DATA" };
+      document.getElementById("providerBadgeText").textContent = name;
+      const badgeImg = document.getElementById("providerBadgeImg");
+      badgeImg.style.display = "block";
+      badgeImg.src = meta.logo;
+      badgeImg.alt = name;
+
+      document.querySelectorAll("#providerGrid .provider-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.provider === name);
+      });
+
+      selectedPack = null;
+      document.getElementById("beliBtn").disabled = true;
+      renderPacks();
+    }
+
+    function renderPacks() {
+      const grid = document.getElementById("packGrid");
+      const allProviderPacks = PACKAGES_BY_PROVIDER[selectedProvider] || [];
+      const list = selectedCat === "ALL"
+        ? allProviderPacks
+        : allProviderPacks.filter((p) => p.cat === selectedCat);
+
+      document.getElementById("packCountLabel").textContent = `${list.length} Paket`;
+      const meta = PROVIDER_META[selectedProvider] || { logo: "assets/images/telkomsel.png" };
+
+      grid.innerHTML = "";
+      list.forEach((pack) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pack-card" + (selectedPack?.id === pack.id ? " active" : "");
+        btn.innerHTML = `
+          <div class="pack-top">
+            <span class="pack-quota">${pack.quota}</span>
+            <img class="pack-mini-logo" src="${meta.logo}" alt="${selectedProvider}" onerror="this.style.display='none'">
+          </div>
+          <div class="pack-desc">${pack.desc}</div>
+          <div class="pack-price">${formatRp(pack.price)}</div>
+        `;
+        btn.addEventListener("click", () => {
+          selectedPack = pack;
+          document.querySelectorAll("#packGrid .pack-card").forEach((c) => c.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("beliBtn").disabled = false;
+          document.getElementById("dataErr").style.display = "none";
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    document.getElementById("nomorHp").addEventListener("input", (e) => {
+      const digits = e.target.value.replace(/\D/g, "");
+      const detected = detectProvider(digits);
+      if (detected && detected !== selectedProvider) setProvider(detected);
+    });
+
+    document.querySelectorAll("#providerGrid .provider-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setProvider(btn.dataset.provider));
+    });
+
+    document.querySelectorAll("#catTabs .cat-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#catTabs .cat-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        selectedCat = tab.dataset.cat;
+        selectedPack = null;
+        document.getElementById("beliBtn").disabled = true;
+        renderPacks();
+      });
+    });
+
+    document.getElementById("sumberDana").addEventListener("change", () => applyAccount(accountObj));
+
+    const pinModal = document.getElementById("pinModal");
+    document.getElementById("beliBtn").addEventListener("click", () => {
+      const errEl = document.getElementById("dataErr");
+      errEl.style.display = "none";
+
+      const hp = document.getElementById("nomorHp").value.replace(/\D/g, "");
+      if (hp.length < 9) {
+        errEl.textContent = "Masukkan nomor HP tujuan yang valid.";
+        errEl.style.display = "block";
+        return;
+      }
+      if (!selectedPack) {
+        errEl.textContent = "Pilih paket data terlebih dahulu.";
+        errEl.style.display = "block";
+        return;
+      }
+      if (getSourceSaldo() < selectedPack.price) {
+        errEl.textContent = "Saldo tidak mencukupi untuk membeli paket data ini.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      document.getElementById("pinDesc").textContent =
+        `Beli Paket Data ${selectedProvider} ${selectedPack.quota} ke ${hp} (${formatRp(selectedPack.price)}).`;
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinErr").style.display = "none";
+      pinModal.classList.add("open");
+    });
+
+    document.getElementById("closePinBtn").addEventListener("click", () => pinModal.classList.remove("open"));
+
+    renderPacks();
+
+    let cachedAccount = null;
+    try { cachedAccount = JSON.parse(localStorage.getItem("jakone_active_account") || "null"); } catch (_) {}
+    if (cachedAccount) applyAccount(cachedAccount);
+
+    const userid = localStorage.getItem("jakone_saved_userid") || cachedAccount?.userid;
+    if (!userid) {
+      window.location.replace("Login-dki.html");
+    } else {
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app, firebaseConfig.databaseURL);
+      const rekRef = ref(db, `rekening/${userid}`);
+      const fallbackTimer = setTimeout(hideSkeleton, 7000);
+
+      onValue(rekRef, (snap) => {
+        if (snap.exists()) applyAccount({ userid, ...snap.val() });
+        clearTimeout(fallbackTimer);
+        hideSkeleton();
+      }, () => {
+        clearTimeout(fallbackTimer);
+        hideSkeleton();
+      });
+
+      document.getElementById("confirmBuyBtn").addEventListener("click", async () => {
+        if (isBuying || !selectedPack) return;
+        const pin = document.getElementById("pinInput").value.trim();
+        const pinErr = document.getElementById("pinErr");
+
+        if (pin.length < 4) {
+          pinErr.textContent = "Masukkan PIN minimal 4-6 digit.";
+          pinErr.style.display = "block";
+          return;
+        }
+        if (accountObj?.pin && String(accountObj.pin) !== pin) {
+          pinErr.textContent = "PIN JakOne tidak sesuai.";
+          pinErr.style.display = "block";
+          return;
+        }
+
+        const src = document.getElementById("sumberDana").value;
+        const hp = document.getElementById("nomorHp").value.replace(/\D/g, "");
+        const price = Number(selectedPack.price);
+
+        isBuying = true;
+        const btn = document.getElementById("confirmBuyBtn");
+        btn.disabled = true;
+        btn.textContent = "Memproses...";
+
+        try {
+          const res = await runTransaction(rekRef, (curr) => {
+            if (!curr) return curr;
+            if (src === "JAKONE_PAY") {
+              const s = Number(curr.jakOnePay ?? 0);
+              if (s < price) return;
+              curr.jakOnePay = s - price;
+            } else {
+              const s = Number(curr.saldoTabungan ?? 0);
+              if (s < price) return;
+              curr.saldoTabungan = s - price;
+            }
+            return curr;
+          });
+
+          if (!res.committed) {
+            pinErr.textContent = "Saldo tidak mencukupi atau transaksi gagal.";
+            pinErr.style.display = "block";
+            isBuying = false;
+            btn.disabled = false;
+            btn.textContent = "Konfirmasi & Beli";
+            return;
+          }
+
+          const refCode = "DATA" + Date.now().toString().slice(-8);
+          const txRecord = {
+            userid,
+            ref: refCode,
+            kategori: "PAKET_DATA",
+            tipe: "keluar",
+            status: "BERHASIL",
+            bank: `Paket Data ${selectedProvider}`,
+            namaPenerima: `${selectedProvider} ${selectedPack.quota}`,
+            nomorRek: hp,
+            nominal: price,
+            biayaAdmin: 0,
+            totalPotong: price,
+            catatan: selectedPack.desc,
+            createdAt: new Date().toISOString()
+          };
+
+          await set(push(ref(db, `mutasi/${userid}`)), txRecord);
+          localStorage.setItem("lastTransaction", JSON.stringify(txRecord));
+          window.location.href = "bukti-transfer.html";
+        } catch (err) {
+          console.error("Pembelian paket data gagal:", err);
+          pinErr.textContent = "Terjadi kesalahan saat memproses transaksi.";
+          pinErr.style.display = "block";
+          isBuying = false;
+          btn.disabled = false;
+          btn.textContent = "Konfirmasi & Beli";
+        }
+      });
+    }
+
+
+
+    (() => {
+  const isEditable = (el) =>
+    el && el.closest('input, textarea, [contenteditable="true"], [data-allow-copy="true"]');
+
+  // Blok klik kanan / long-press menu (kecuali di input/textarea)
+  document.addEventListener('contextmenu', (e) => {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+  }, { capture: true });
+
+  // Blok drag gambar
+  document.addEventListener('dragstart', (e) => {
+    if (e.target && e.target.closest('img, svg')) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+
+  // Blok Ctrl+C / Cmd+C / Ctrl+U / Ctrl+S (kecuali di input/textarea)
+  document.addEventListener('keydown', (e) => {
+    if (isEditable(e.target)) return;
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 's', 'u'].includes(key)) {
+      e.preventDefault();
+    }
+  }, { capture: true });
+})();
+
+  </script>
+</body>
+</html>

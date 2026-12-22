@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Transfer - JakOne Mobile (Bank DKI)</title>
+
+  <!-- Ikon Tab Browser, Desktop Shortcut & PWA -->
+  <link rel="icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#b11212">
+  <meta name="msapplication-TileImage" content="assets/images/logo-akOne-Mobile.png">
+
+  <!-- Preview Logo saat Link Disalin / Dikirim ke WhatsApp (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile">
+  <meta property="og:title" content="Transfer - JakOne Mobile (Bank DKI)">
+  <meta property="og:description" content="Transfer dana antar rekening Bank DKI maupun antarbank secara instan di JakOne Mobile.">
+  <meta property="og:image" content="assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+
+  <!-- Twitter / Link Card Fallback -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Transfer - JakOne Mobile (Bank DKI)">
+  <meta name="twitter:description" content="Transfer dana antar rekening Bank DKI maupun antarbank secara instan di JakOne Mobile.">
+  <meta name="twitter:image" content="assets/images/logo-akOne-Mobile.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      box-sizing: border-box;
+    }
+
+    /* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+    img,
+    svg {
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+    input,
+    textarea,
+    [contenteditable="true"],
+    [data-allow-copy="true"] {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+
+    :root {
+      --maroon: #910505;
+      --maroon-dark: #650000;
+      --maroon-soft: #fef2f2;
+      --bg: #eef0f4;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --radius: 14px;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Roboto', 'Arial', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+    }
+
+    .page-header {
+      background: #b11212;
+      color: #fff;
+      padding: 15px 16px;
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 14px rgba(145, 5, 5, 0.25);
+    }
+
+    .page-header a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .transfer-container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Kartu Saldo Tabungan ala JakOne */
+    .jakone-balance-card {
+      background:
+        radial-gradient(circle at 92% 18%, rgba(255, 255, 255, 0.16), transparent 42%),
+        linear-gradient(135deg, #9f0606 0%, #6d0101 62%, #480000 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 26px rgba(109, 1, 1, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .balance-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      opacity: 0.92;
+      margin-bottom: 8px;
+    }
+
+    .chip-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .balance-amount-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .balance-amount {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 0;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .balance-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .rek-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .rek-copy i {
+      font-size: 14px;
+      color: #fff;
+      opacity: 0.92;
+    }
+
+    .card-section {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      margin-bottom: 14px;
+    }
+
+    .form-row { margin-bottom: 14px; }
+    .form-row:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    input[type="text"], input[type="number"], textarea, .fake-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[readonly] {
+      background: #f9fafb;
+      color: #111827;
+      font-weight: 700;
+    }
+
+    input:focus, textarea:focus, .fake-input:focus {
+      border-color: var(--maroon);
+      box-shadow: 0 0 0 3px rgba(145, 5, 5, 0.09);
+    }
+
+    textarea { min-height: 76px; resize: vertical; }
+
+    .fake-input {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Form tambahan otomatis saat memilih Bank DKI (JakOne) atau Flip */
+    .dki-extra-box {
+      display: none;
+      background: #fff7f7;
+      border: 1.5px solid rgba(145, 5, 5, 0.28);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 14px;
+    }
+
+    .dki-extra-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--maroon);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .lookup-status {
+      font-size: 12px;
+      margin-top: 6px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .lookup-status.ok { color: var(--success); }
+    .lookup-status.err { color: var(--danger); }
+
+    .quick-nominals {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip-nom {
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-nom:hover {
+      border-color: var(--maroon);
+      background: var(--maroon-soft);
+      color: var(--maroon);
+    }
+
+    .summary-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    .summary-line:last-child {
+      margin-bottom: 0;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .summary-line.insufficient { color: var(--danger); font-weight: 700; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      color: #fff;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 8px 20px rgba(145, 5, 5, 0.25);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Picker Bank & E-Wallet */
+    .picker {
+      display: none;
+      background: #fff;
+      padding: 14px;
+      border-radius: 12px;
+      margin-top: 10px;
+      border: 1.5px solid var(--maroon);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 9px;
+      border-radius: 9px;
+      border: 1.5px solid var(--maroon);
+      background: #fff;
+      color: var(--maroon);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--maroon);
+      color: #fff;
+    }
+
+    .bank-list {
+      max-height: 240px;
+      overflow: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 6px;
+    }
+
+    .bank-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .bank-item:hover {
+      background: var(--maroon-soft);
+      color: var(--maroon);
+    }
+
+    .bank-tag {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: var(--muted);
+    }
+
+    /* Modal PIN Profesional */
+    #pinOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9998;
+      padding: 20px;
+    }
+
+    #pinBox {
+      background: #fff;
+      padding: 22px 20px;
+      border-radius: 18px;
+      text-align: center;
+      width: 100%;
+      max-width: 340px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+    }
+
+    #pinBox h3 { margin: 0 0 4px; font-size: 18px; color: var(--maroon); }
+    #pinBox p { margin: 0 0 14px; font-size: 12px; color: var(--muted); }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--maroon);
+      background: #fff;
+      transition: background 0.15s;
+    }
+
+    .pin-dot.filled { background: var(--maroon); }
+
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .key-btn {
+      height: 48px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .key-btn:active { background: var(--maroon-soft); color: var(--maroon); }
+
+    .pin-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 8px;
+    }
+
+    .btn-cancel {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #pinSubmit {
+      padding: 12px;
+      background: var(--maroon);
+      border: 0;
+      color: #fff;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    /* Popup Alert */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+
+    .popup-box {
+      background: #fff;
+      padding: 22px 20px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 310px;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .popup-box h3 { margin: 0 0 8px; font-size: 17px; color: var(--danger); }
+    .popup-box p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .popup-box button {
+      margin-top: 16px;
+      width: 100%;
+      padding: 11px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--maroon);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-130%);
+      background: #009f20;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 100000;
+      transition: transform 0.25s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.error { background: var(--danger); }
+    .toast.success { background: var(--success); }
+
+    .navbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-around;
+      padding-top: 10px;
+      height: 70px;
+      z-index: 1000;
+    }
+
+    .nav-item { text-align: center; font-size: 11px; color: #555; flex: 1; text-decoration: none; cursor: pointer; }
+    .nav-item img { width: 28px; height: 28px; display: block; margin: 0 auto 3px; }
+    .qris-btn {
+      position: relative;
+      top: -20px;
+      background: var(--maroon);
+      border-radius: 50%;
+      width: 66px;
+      height: 66px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 66px;
+      box-shadow: 0 8px 18px rgba(145, 5, 5, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="page-header">
+    <a href="index.html">&#8249;</a>
+    <span>Transfer Antar Bank &amp; E-Wallet</span>
+  </div>
+
+  <div class="transfer-container">
+    <!-- Kartu Saldo Tabungan ala JakOne -->
+    <div class="jakone-balance-card">
+      <div class="balance-top">
+        <span>Saldo Tabungan Sumber</span>
+        <span class="chip-badge" id="senderChipBadge">JAKONE TABUNGAN</span>
+      </div>
+      <div class="balance-amount-row">
+        <div id="saldoTabunganDisplay" class="balance-amount">Rp50.000</div>
+        <button type="button" class="icon-btn" id="toggleSaldoBtn" aria-label="Tampilkan atau sembunyikan saldo">
+          <i class="fa fa-eye" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="balance-bottom">
+        <span id="sumberNama">Memuat akun...</span>
+        <span class="rek-copy" id="copyRekBtn" title="Salin nomor rekening">
+          <span id="sumberRekMasked">-</span>
+          <i class="fa-regular fa-copy" aria-hidden="true"></i>
+        </span>
+      </div>
+    </div>
+
+    <div class="card-section">
+      <div class="form-row">
+        <label>Bank / E-Wallet Tujuan</label>
+        <div class="fake-input" id="bankPicker" tabindex="0">
+          <span id="bankLabel">Pilih Bank atau E-Wallet</span>
+          <span>&#9662;</span>
+        </div>
+
+        <div class="picker" id="pickerPanel">
+          <div class="tab-row">
+            <button class="tab-btn active" id="btnBank" type="button">Bank</button>
+            <button class="tab-btn" id="btnEwallet" type="button">E-Wallet</button>
+          </div>
+          <div class="form-row" style="margin-bottom:10px;">
+            <input type="text" id="searchBank" placeholder="Search">
+          </div>
+          <div class="bank-list" id="bankList"></div>
+        </div>
+      </div>
+
+      <!-- Form tambahan otomatis saat memilih Bank DKI (JakOne) atau Flip -->
+      <div class="dki-extra-box" id="dkiExtraBox">
+        <div class="dki-extra-head">
+          <span id="dkiExtraTitle">Bank DKI (JakOne)</span>
+        </div>
+        <label for="dkiRekInput">No. Rekening Tujuan</label>
+        <input type="text" id="dkiRekInput" inputmode="numeric" placeholder="Masukkan noRekening">
+        <div class="lookup-status" id="dkiLookupStatus">Masukkan nomor rekening</div>
+      </div>
+
+      <div class="form-row" id="nomorRekRow">
+        <label for="nomorRek">Nomor Rekening</label>
+        <input type="text" id="nomorRek" inputmode="numeric" placeholder="">
+      </div>
+
+      <div class="form-row">
+        <label for="namaPenerima">Nama Penerima</label>
+        <input type="text" id="namaPenerima" placeholder="">
+      </div>
+
+      <div class="form-row">
+        <label for="nominal">Nominal Transfer</label>
+        <input type="number" id="nominal" min="1000" step="1000" placeholder="Minimal Rp 10.000">
+        <div class="quick-nominals">
+          <button type="button" class="chip-nom" data-nom="10000">10rb</button>
+          <button type="button" class="chip-nom" data-nom="25000">25rb</button>
+          <button type="button" class="chip-nom" data-nom="50000">50rb</button>
+          <button type="button" class="chip-nom" data-nom="100000">100rb</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="catatan">Catatan (Opsional)</label>
+        <textarea id="catatan" placeholder="Contoh: Bayar makan / kiriman"></textarea>
+      </div>
+    </div>
+
+    <div class="summary-box">
+      <div class="summary-line">
+        <span>Nominal Transfer</span>
+        <span id="sumNominal">Rp0</span>
+      </div>
+      <div class="summary-line">
+        <span>Biaya Admin</span>
+        <span id="sumAdmin">Rp2.500</span>
+      </div>
+      <div class="summary-line" id="sumTotalRow">
+        <span>Total Terpotong</span>
+        <span id="sumTotal">Rp2.500</span>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="submitTransfer" type="button">Lanjutkan Transfer</button>
+  </div>
+
+  <!-- Modal PIN Profesional -->
+  <div id="pinOverlay">
+    <div id="pinBox">
+      <h3>Verifikasi PIN JakOne</h3>
+      <p>Masukkan 6 digit PIN transaksi kamu</p>
+      <div class="pin-dots" id="pinDots">
+        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+      </div>
+      <div class="pin-keypad" id="pinKeypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn" data-key="clear">C</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn" data-key="back">&#9003;</button>
+      </div>
+      <div class="pin-actions">
+        <button type="button" class="btn-cancel" id="pinCancel">Batal</button>
+        <button type="button" id="pinSubmit">Konfirmasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup Gagal / Saldo Kurang -->
+  <div id="popupOverlay" class="popup-overlay">
+    <div class="popup-box">
+      <h3 id="popupTitle">Transfer Gagal</h3>
+      <p id="popupMessage"></p>
+      <button type="button" id="closePopupBtn">Mengerti</button>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-item"><img src="assets/images/app.png" alt="Beranda"><span>Beranda</span></a>
+    <a href="mutasi.html" class="nav-item"><img src="assets/images/order-history.png" alt="Mutasi"><span>Mutasi</span></a>
+    <a href="index.html" class="nav-item qris-btn"><img src="assets/images/qrssss-removebg-preview.png" alt="QRIS" style="filter:brightness(0) invert(1);width:25px;height:25px;"></a>
+    <div class="nav-item"><img src="assets/images/heart.png" alt="Favorit"><span>Favorit</span></div>
+    <a href="akun.html" class="nav-item"><img src="assets/images/account.png" alt="Akun"><span>Akun</span></a>
+  </nav>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getDatabase, ref, onValue, get, runTransaction, push, set } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+      authDomain: "jakone2-3427c.firebaseapp.com",
+      databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "jakone2-3427c",
+      storageBucket: "jakone2-3427c.firebasestorage.app",
+      messagingSenderId: "60667149890",
+      appId: "1:60667149890:web:38068cce857f336627f7db"
+    };
+
+    const BANKS_ID = [
+      "Bank DKI (JakOne)", "Flip", "Bank DKI Syariah", "Bank BCA", "BCA Syariah", "Bank Mandiri", "Bank Mandiri Taspen",
+      "Bank BRI", "BRI Agro / Raya", "Bank BNI", "BNI Syariah", "Bank BSI (Syariah Indonesia)", "Bank CIMB Niaga",
+      "CIMB Niaga Syariah", "Bank Permata", "Permata Syariah", "Bank Danamon", "Danamon Syariah", "Bank OCBC NISP",
+      "OCBC NISP Syariah", "Bank Panin", "Panin Dubai Syariah", "Bank Maybank Indonesia", "Maybank Syariah",
+      "Bank BTN", "BTN Syariah", "Bank Mega", "Bank Mega Syariah", "Bank Bukopin / KB Bank", "KB Bukopin Syariah",
+      "Bank Sinarmas", "Sinarmas Syariah", "Bank Jenius / BTPN", "BTPN Syariah", "Bank Muamalat", "Bank Victoria",
+      "Bank Victoria Syariah", "Bank HSBC Indonesia", "Citibank Indonesia", "Standard Chartered", "DBS Indonesia",
+      "UOB Indonesia", "Bank Jago", "Bank Jago Syariah", "SeaBank Indonesia", "Blu by BCA Digital", "Allo Bank",
+      "Superbank", "Krom Bank", "Hibank", "Bank BPD Aceh Syariah", "Bank Sumut", "Bank Sumut Syariah",
+      "Bank Nagari", "Bank Nagari Syariah", "Bank Riau Kepri Syariah", "Bank Sumsel Babel", "Bank Lampung",
+      "Bank Banten", "Bank BJB", "BJB Syariah", "Bank Jateng", "Bank Jatim", "BPD DIY", "Bank Bali / BPD Bali",
+      "Bank NTB Syariah", "Bank NTT", "Bank Kalbar", "Bank Kalteng", "Bank Kalsel", "Bank Kaltimtara",
+      "Bank Sulselbar", "Bank Sultra", "Bank Sulteng", "Bank SulutGo", "Bank Maluku Malut", "Bank Papua"
+    ];
+
+    const EWALLETS_ID = [
+      "GoPay", "OVO", "DANA", "ShopeePay", "LinkAja", "LinkAja Syariah", "i.saku", "Sakuku", "Doku Wallet",
+      "AstraPay", "MotionPay", "Flip", "QRIS Merchant", "JakOne Pay"
+    ];
+
+    const ADMIN_FEE = 2500;
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app, firebaseConfig.databaseURL);
+
+    let activeCategory = "BANK";
+    let chosenBank = null;
+    let currentAccount = null;
+    let saldoHidden = false;
+    let pinValue = "";
+    let pendingTx = null;
+    let matchedTargetAccount = null;
+    let lookupTimer = null;
+
+    const saldoDisplay = document.getElementById("saldoTabunganDisplay");
+    const senderChipBadge = document.getElementById("senderChipBadge");
+    const sumberNama = document.getElementById("sumberNama");
+    const sumberRekMasked = document.getElementById("sumberRekMasked");
+    const bankPicker = document.getElementById("bankPicker");
+    const pickerPanel = document.getElementById("pickerPanel");
+    const bankList = document.getElementById("bankList");
+    const bankLabel = document.getElementById("bankLabel");
+    const searchBank = document.getElementById("searchBank");
+    const btnBank = document.getElementById("btnBank");
+    const btnEwallet = document.getElementById("btnEwallet");
+    const dkiExtraBox = document.getElementById("dkiExtraBox");
+    const dkiExtraTitle = document.getElementById("dkiExtraTitle");
+    const dkiRekInput = document.getElementById("dkiRekInput");
+    const dkiLookupStatus = document.getElementById("dkiLookupStatus");
+    const nomorRekRow = document.getElementById("nomorRekRow");
+    const nomorRekInput = document.getElementById("nomorRek");
+    const namaPenerimaInput = document.getElementById("namaPenerima");
+    const nominalInput = document.getElementById("nominal");
+    const catatanInput = document.getElementById("catatan");
+    const sumNominal = document.getElementById("sumNominal");
+    const sumTotal = document.getElementById("sumTotal");
+    const sumTotalRow = document.getElementById("sumTotalRow");
+    const pinOverlay = document.getElementById("pinOverlay");
+    const popupOverlay = document.getElementById("popupOverlay");
+    const toast = document.getElementById("toast");
+
+    function isBankDkiJakOne() { return chosenBank === "Bank DKI (JakOne)"; }
+    function isFlipBank() { return chosenBank === "Flip"; }
+    function isSpecialLookupBank() { return isBankDkiJakOne() || isFlipBank(); }
+    function getSenderBankName() { return isFlipBank() ? "Flip" : "JakOne"; }
+    function formatRp(n) { return "Rp" + Number(n || 0).toLocaleString("id-ID"); }
+
+    function showToast(msg, type = "") {
+      toast.textContent = msg;
+      toast.className = "toast show " + type;
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { toast.className = "toast"; }, 2600);
+    }
+
+    function showFailPopup(title, msg) {
+      document.getElementById("popupTitle").textContent = title;
+      document.getElementById("popupMessage").textContent = msg;
+      popupOverlay.style.display = "flex";
+    }
+
+    function maskRek(rek) {
+      const s = String(rek || "");
+      if (!s) return "-";
+      if (s.length <= 6) return s;
+      return s.slice(0, 3) + "****" + s.slice(-3);
+    }
+
+    function generateOrderId13(seed) {
+      const digits = String(seed || "").replace(/\D/g, "");
+      if (digits.length >= 13) return digits.slice(0, 13);
+      let out = digits;
+      while (out.length < 13) out += Math.floor(Math.random() * 10);
+      return out.slice(0, 13);
+    }
+
+    function generateIdTransaksi20() {
+      let out = "";
+      for (let i = 0; i < 20; i++) out += Math.floor(Math.random() * 10);
+      return out;
+    }
+
+    function formatIdTransaksi2Lines(id20) {
+      const digits = String(id20 || "").replace(/\D/g, "").slice(0, 20);
+      if (digits.length <= 10) return digits;
+      return digits.slice(0, 10) + "\n" + digits.slice(10, 20);
+    }
+
+    function persistLatestTransaction(payload) {
+      const serialized = JSON.stringify(payload);
+      localStorage.setItem("lastTransaction", serialized);
+      localStorage.setItem("jakone_last_transfer", serialized);
+      localStorage.setItem("bukti_transfer", serialized);
+    }
+
+    async function sha256(text) {
+      const buf = new TextEncoder().encode(text);
+      const hash = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function setLookupStatus(text, type = "") {
+      dkiLookupStatus.textContent = text;
+      dkiLookupStatus.className = "lookup-status " + type;
+    }
+
+    function applyBankSelectionMode() {
+      const isSpecial = isSpecialLookupBank();
+      const senderBank = getSenderBankName();
+
+      senderChipBadge.textContent = isFlipBank() ? "FLIP TRANSFER" : "JAKONE TABUNGAN";
+      dkiExtraBox.style.display = isSpecial ? "block" : "none";
+      nomorRekRow.style.display = isSpecial ? "none" : "block";
+
+      if (isSpecial) {
+        dkiExtraTitle.textContent = isFlipBank() ? "Flip" : "Bank DKI (JakOne)";
+        dkiRekInput.placeholder = isFlipBank() ? "Masukkan noRekening Flip" : "Masukkan noRekening Bank DKI";
+        namaPenerimaInput.readOnly = true;
+        namaPenerimaInput.placeholder = "";
+        matchedTargetAccount = null;
+        namaPenerimaInput.value = "";
+        const existingRek = (dkiRekInput.value || nomorRekInput.value || "").trim();
+        dkiRekInput.value = existingRek;
+        if (existingRek) lookupAccountByRek(existingRek, senderBank);
+        else setLookupStatus("Masukkan nomor rekening");
+      } else {
+        namaPenerimaInput.readOnly = false;
+        namaPenerimaInput.placeholder = "";
+        matchedTargetAccount = null;
+      }
+    }
+
+    async function lookupAccountByRek(rawRek, bankLabelText = "Bank DKI") {
+      const targetRek = String(rawRek || "").replace(/\D/g, "").trim();
+      matchedTargetAccount = null;
+
+      if (!targetRek) {
+        namaPenerimaInput.value = "";
+        setLookupStatus("Masukkan nomor rekening untuk mencari pemilik akun.");
+        return;
+      }
+
+      const myRek = String(currentAccount?.noRekening || "").replace(/\D/g, "").trim();
+      if (myRek && targetRek === myRek) {
+        namaPenerimaInput.value = "";
+        setLookupStatus("Tidak bisa transfer ke rekening sendiri.", "err");
+        return;
+      }
+
+      setLookupStatus("Mencari rekening di Firebase...");
+      try {
+        const snap = await get(ref(db, "rekening"));
+        if (!snap.exists()) {
+          namaPenerimaInput.value = "";
+          setLookupStatus("Data rekening tidak ditemukan.", "err");
+          return;
+        }
+
+        const entries = Object.entries(snap.val() || {});
+        let found = null;
+        for (const [key, acc] of entries) {
+          const accRek = String(acc?.noRekening || "").replace(/\D/g, "").trim();
+          if (accRek && accRek === targetRek) {
+            found = { userid: acc?.userid || key, ...acc };
+            break;
+          }
+        }
+
+        if (!found) {
+          namaPenerimaInput.value = "";
+          setLookupStatus(`Nomor rekening ${bankLabelText} tidak ditemukan.`, "err");
+          return;
+        }
+
+        if (found.userid === userid) {
+          namaPenerimaInput.value = "";
+          setLookupStatus("Tidak bisa transfer ke rekening sendiri.", "err");
+          return;
+        }
+
+        matchedTargetAccount = found;
+        const ownerName = String(found.namaLengkap || found.nama || found.email || "NASABAH").trim().toUpperCase();
+        namaPenerimaInput.value = ownerName;
+        setLookupStatus(`Transfer Ke: ${ownerName}`, "ok");
+      } catch (err) {
+        console.error(err);
+        namaPenerimaInput.value = "";
+        setLookupStatus("Gagal memeriksa rekening ke Firebase.", "err");
+      }
+    }
+
+    function renderSaldoCard() {
+      const saldo = Number(currentAccount?.saldoTabungan ?? 0);
+      saldoDisplay.textContent = saldoHidden ? "Rp•••••••" : formatRp(saldo);
+      const nama = currentAccount?.namaLengkap || currentAccount?.nama || currentAccount?.email || "NASABAH";
+      sumberNama.textContent = String(nama).toUpperCase();
+      sumberRekMasked.textContent = maskRek(currentAccount?.noRekening);
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const nom = Number(nominalInput.value || 0);
+      const total = nom > 0 ? nom + ADMIN_FEE : 0;
+      const saldo = Number(currentAccount?.saldoTabungan ?? 0);
+      sumNominal.textContent = formatRp(nom);
+      sumTotal.textContent = formatRp(total);
+      const insufficient = total > 0 && total > saldo;
+      sumTotalRow.classList.toggle("insufficient", insufficient);
+      if (insufficient) {
+        sumTotal.textContent = formatRp(total) + " (Saldo Kurang)";
+      }
+    }
+
+    function renderPickerList(query = "") {
+      const source = activeCategory === "BANK" ? BANKS_ID : EWALLETS_ID;
+      const q = query.trim().toLowerCase();
+      const filtered = q ? source.filter(item => item.toLowerCase().includes(q)) : source;
+      bankList.innerHTML = "";
+
+      if (!filtered.length) {
+        bankList.innerHTML = '<div style="padding:10px;color:#6b7280;font-size:13px;">Tidak ditemukan</div>';
+        return;
+      }
+
+      filtered.forEach(name => {
+        const div = document.createElement("div");
+        div.className = "bank-item";
+        div.innerHTML = `<span>${name}</span><span class="bank-tag">${activeCategory}</span>`;
+        div.onclick = () => {
+          chosenBank = name;
+          bankLabel.textContent = name;
+          pickerPanel.style.display = "none";
+          applyBankSelectionMode();
+        };
+        bankList.appendChild(div);
+      });
+    }
+
+    const cachedRaw = localStorage.getItem("jakone_active_account");
+    if (cachedRaw) {
+      try {
+        currentAccount = JSON.parse(cachedRaw);
+        renderSaldoCard();
+      } catch (_) {}
+    }
+
+    const userid = localStorage.getItem("jakone_saved_userid") || currentAccount?.userid;
+    if (!userid) {
+      window.location.href = "Login-dki.html";
+    } else {
+      onValue(ref(db, "rekening/" + userid), (snap) => {
+        if (!snap.exists()) return;
+        currentAccount = { userid, ...snap.val() };
+        localStorage.setItem("jakone_active_account", JSON.stringify(currentAccount));
+        renderSaldoCard();
+      });
+    }
+
+    bankPicker.addEventListener("click", () => {
+      const opening = pickerPanel.style.display !== "block";
+      pickerPanel.style.display = opening ? "block" : "none";
+      if (opening) {
+        renderPickerList(searchBank.value);
+        searchBank.focus();
+      }
+    });
+
+    btnBank.addEventListener("click", () => {
+      activeCategory = "BANK";
+      btnBank.classList.add("active");
+      btnEwallet.classList.remove("active");
+      renderPickerList(searchBank.value);
+    });
+
+    btnEwallet.addEventListener("click", () => {
+      activeCategory = "EWALLET";
+      btnEwallet.classList.add("active");
+      btnBank.classList.remove("active");
+      renderPickerList(searchBank.value);
+    });
+
+    searchBank.addEventListener("input", () => renderPickerList(searchBank.value));
+
+    dkiRekInput.addEventListener("input", () => {
+      nomorRekInput.value = dkiRekInput.value;
+      clearTimeout(lookupTimer);
+      lookupTimer = setTimeout(() => {
+        lookupAccountByRek(dkiRekInput.value, getSenderBankName());
+      }, 280);
+    });
+
+    nominalInput.addEventListener("input", updateSummary);
+
+    document.querySelectorAll(".chip-nom").forEach(btn => {
+      btn.addEventListener("click", () => {
+        nominalInput.value = btn.dataset.nom;
+        updateSummary();
+      });
+    });
+
+    document.getElementById("toggleSaldoBtn").addEventListener("click", (e) => {
+      saldoHidden = !saldoHidden;
+      const icon = e.currentTarget.querySelector("i");
+      if (icon) icon.className = saldoHidden ? "fa fa-eye-slash" : "fa fa-eye";
+      renderSaldoCard();
+    });
+
+    document.getElementById("copyRekBtn").addEventListener("click", async () => {
+      const rek = currentAccount?.noRekening;
+      if (!rek) return;
+      try {
+        await navigator.clipboard.writeText(String(rek));
+        showToast("Nomor rekening disalin", "success");
+      } catch (_) {
+        showToast("Gagal menyalin rekening", "error");
+      }
+    });
+
+    function renderPinDots() {
+      const dots = document.querySelectorAll("#pinDots .pin-dot");
+      dots.forEach((dot, idx) => dot.classList.toggle("filled", idx < pinValue.length));
+    }
+
+    function openPinModal() {
+      pinValue = "";
+      renderPinDots();
+      pinOverlay.style.display = "flex";
+    }
+
+    function closePinModal() {
+      pinOverlay.style.display = "none";
+      pinValue = "";
+      renderPinDots();
+    }
+
+    document.querySelectorAll("#pinKeypad .key-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.key;
+        if (key === "clear") pinValue = "";
+        else if (key === "back") pinValue = pinValue.slice(0, -1);
+        else if (pinValue.length < 6) pinValue += key;
+        renderPinDots();
+      });
+    });
+
+    document.getElementById("pinCancel").addEventListener("click", () => {
+      pendingTx = null;
+      closePinModal();
+    });
+
+    document.getElementById("closePopupBtn").addEventListener("click", () => {
+      popupOverlay.style.display = "none";
+    });
+
+    document.getElementById("submitTransfer").addEventListener("click", async () => {
+      if (!chosenBank) {
+        showToast("Pilih Bank atau E-Wallet tujuan dulu", "error");
+        return;
+      }
+
+      const isSpecial = isSpecialLookupBank();
+      const senderBank = getSenderBankName();
+      const nomorRek = (isSpecial ? dkiRekInput.value : nomorRekInput.value).replace(/\D/g, "").trim();
+      const namaPenerima = namaPenerimaInput.value.trim();
+      const nominal = Number(nominalInput.value || 0);
+      const catatan = catatanInput.value.trim();
+
+      if (!nomorRek) {
+        showToast("Masukkan nomor rekening tujuan", "error");
+        return;
+      }
+      if (isSpecial && !matchedTargetAccount) {
+        await lookupAccountByRek(nomorRek, senderBank);
+        if (!matchedTargetAccount) {
+          showToast("Rekening tujuan tidak valid atau tidak ditemukan", "error");
+          return;
+        }
+      }
+      if (!namaPenerima) {
+        showToast("Masukkan nama penerima", "error");
+        return;
+      }
+      if (!nominal || nominal < 1000) {
+        showToast("Nominal minimal Rp 1.000", "error");
+        return;
+      }
+
+      const total = nominal + ADMIN_FEE;
+      const saldo = Number(currentAccount?.saldoTabungan ?? 0);
+      if (total > saldo) {
+        showFailPopup("Saldo Tidak Cukup", `Saldo kamu ${formatRp(saldo)}, sedangkan total transfer + admin ${formatRp(total)}.`);
+        return;
+      }
+
+      pendingTx = {
+        bankTujuan: chosenBank,
+        bankPengirim: senderBank,
+        namaBankPengirim: senderBank,
+        sumberBank: senderBank,
+        channel: isFlipBank() ? "FLIP" : (isBankDkiJakOne() ? "JAKONE" : activeCategory),
+        nomorRek,
+        namaPenerima: isSpecial && matchedTargetAccount
+          ? String(matchedTargetAccount.namaLengkap || matchedTargetAccount.nama || namaPenerima).trim().toUpperCase()
+          : namaPenerima,
+        targetUserid: isSpecial ? matchedTargetAccount?.userid : null,
+        nominal,
+        adminFee: ADMIN_FEE,
+        total,
+        catatan
+      };
+
+      openPinModal();
+    });
+
+    document.getElementById("pinSubmit").addEventListener("click", async () => {
+      if (!pendingTx) return;
+      if (pinValue.length < 6) {
+        showToast("Masukkan 6 digit PIN", "error");
+        return;
+      }
+
+      const pinInput = String(pinValue).trim();
+      const pinHash = await sha256(pinInput);
+      const savedPinHash = String(currentAccount?.pinHash || currentAccount?.pin || "").trim();
+      if (savedPinHash && pinInput !== savedPinHash && pinHash !== savedPinHash) {
+        showFailPopup("PIN Salah", "PIN transaksi yang kamu masukkan tidak sesuai.");
+        pinValue = "";
+        renderPinDots();
+        return;
+      }
+
+      const tx = pendingTx;
+      pendingTx = null;
+      closePinModal();
+
+      const senderRef = ref(db, `rekening/${userid}/saldoTabungan`);
+      const txRes = await runTransaction(senderRef, (curr) => {
+        const curSaldo = Number(curr || 0);
+        if (curSaldo < tx.total) return;
+        return curSaldo - tx.total;
+      });
+
+      if (!txRes.committed) {
+        showFailPopup("Transfer Gagal", "Saldo tidak mencukupi saat memproses transaksi.");
+        return;
+      }
+
+      if (tx.targetUserid) {
+        await runTransaction(ref(db, `rekening/${tx.targetUserid}/saldoTabungan`), (curr) => {
+          return Number(curr || 0) + tx.nominal;
+        });
+      }
+
+      const nowIso = new Date().toISOString();
+      const senderName = String(currentAccount?.namaLengkap || currentAccount?.nama || userid).trim();
+      const senderFoto = String(currentAccount?.fotoProfil || currentAccount?.foto || "").trim();
+      const refCode = "JKO" + Date.now().toString().slice(-8) + Math.floor(10 + Math.random() * 89);
+      const orderIdMerchant = generateOrderId13(refCode);
+      const idTransaksi = generateIdTransaksi20();
+      const idTransaksiDisplay = formatIdTransaksi2Lines(idTransaksi);
+
+      const senderMutasiRef = push(ref(db, `mutasi/${userid}`));
+      const mutasiId = senderMutasiRef.key;
+      const senderPayload = {
+        id: mutasiId,
+        userid,
+        noReferensi: refCode,
+        ref: refCode,
+        orderIdMerchant,
+        idTransaksi,
+        idTransaksiDisplay,
+        tipe: "KELUAR",
+        bankTujuan: tx.bankTujuan,
+        bankPengirim: tx.bankPengirim,
+        namaBankPengirim: tx.namaBankPengirim,
+        sumberBank: tx.sumberBank,
+        channel: tx.channel,
+        pengirimNama: senderName,
+        pengirimRek: currentAccount?.noRekening || "",
+        pengirimFoto: senderFoto,
+        pengirimUserid: userid,
+        nomorRek: tx.nomorRek,
+        namaPenerima: tx.namaPenerima,
+        nominal: tx.nominal,
+        adminFee: tx.adminFee,
+        total: tx.total,
+        totalPotong: tx.total,
+        catatan: tx.catatan,
+        status: "BERHASIL",
+        createdAt: nowIso
+      };
+      await set(senderMutasiRef, senderPayload);
+
+      if (tx.targetUserid) {
+        const targetMutasiRef = push(ref(db, `mutasi/${tx.targetUserid}`));
+        await set(targetMutasiRef, {
+          id: targetMutasiRef.key,
+          userid: tx.targetUserid,
+          noReferensi: refCode,
+          ref: refCode,
+          orderIdMerchant,
+          idTransaksi,
+          idTransaksiDisplay,
+          tipe: "MASUK",
+          bankTujuan: "BANK DKI",
+          bankPengirim: tx.bankPengirim,
+          namaBankPengirim: tx.namaBankPengirim,
+          sumberBank: tx.sumberBank,
+          channel: tx.channel,
+          pengirimNama: senderName,
+          pengirimRek: currentAccount?.noRekening || "",
+          pengirimFoto: senderFoto,
+          pengirimUserid: userid,
+          nomorRek: tx.nomorRek,
+          namaPenerima: tx.namaPenerima,
+          nominal: tx.nominal,
+          adminFee: 0,
+          total: tx.nominal,
+          totalPotong: tx.nominal,
+          catatan: tx.catatan,
+          status: "BERHASIL",
+          createdAt: nowIso
+        });
+
+        const notifRef = push(ref(db, `notifikasi/${tx.targetUserid}`));
+        await set(notifRef, {
+          judul: `Transfer Masuk dari ${tx.bankPengirim}`,
+          pesan: `${senderName} mengirim ${formatRp(tx.nominal)} via ${tx.bankPengirim}.`,
+          bankPengirim: tx.bankPengirim,
+          namaBankPengirim: tx.namaBankPengirim,
+          noReferensi: refCode,
+          idTransaksi,
+          nominal: tx.nominal,
+          dibaca: false,
+          createdAt: nowIso
+        });
+      }
+
+      // Timpa semua key localStorage (termasuk lastTransaction) secara sinkron sebelum redirect
+      persistLatestTransaction(senderPayload);
+      localStorage.setItem("jakone_active_account", JSON.stringify({
+        ...(currentAccount || {}),
+        userid,
+        saldoTabungan: txRes.snapshot.val()
+      }));
+
+      showToast(`Transfer via ${tx.bankPengirim} berhasil`, "success");
+      nominalInput.value = "";
+      catatanInput.value = "";
+      updateSummary();
+
+      const params = new URLSearchParams({
+        ref: refCode,
+        id: mutasiId || ""
+      });
+      setTimeout(() => {
+        window.location.replace(`bukti-transfer.html?${params.toString()}`);
+      }, 250);
+    });
+
+    renderPickerList();
+    updateSummary();
+  </script>
+</body>
+</html>

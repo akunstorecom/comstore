@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Akun - JakOne Bank</title>
+
+  <!-- Ikon Tab Browser, Desktop Shortcut & PWA -->
+  <link rel="icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo-akOne-Mobile.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-akOne-Mobile.png">
+  <meta name="theme-color" content="#b11212">
+  <meta name="msapplication-TileImage" content="assets/images/logo-akOne-Mobile.png">
+
+  <!-- Preview Logo saat Link Disalin / Dikirim ke WhatsApp (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JakOne Mobile">
+  <meta property="og:title" content="Akun - JakOne Bank">
+  <meta property="og:description" content="Kelola profil nasabah, rekening, keamanan PIN, dan pengaturan di JakOne Mobile.">
+  <meta property="og:image" content="assets/images/logo-akOne-Mobile.png">
+  <meta property="og:image:alt" content="Logo JakOne Mobile">
+
+  <!-- Twitter / Link Card Fallback -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Akun - JakOne Bank">
+  <meta name="twitter:description" content="Kelola profil nasabah, rekening, keamanan PIN, dan pengaturan di JakOne Mobile.">
+  <meta name="twitter:image" content="assets/images/logo-akOne-Mobile.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/akun.css">
+  <style>
+
+    :root {
+      --jk-maroon: #910505;
+      --jk-maroon-dark: #5e0000;
+      --jk-surface: #ffffff;
+      --jk-bg: #f3f4f6;
+      --jk-border: #e5e7eb;
+      --jk-text: #111827;
+      --jk-muted: #6b7280;
+    }
+
+
+
+    * {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+img,
+svg {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+input,
+textarea,
+[contenteditable="true"],
+[data-allow-copy="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+
+    body {
+      font-family: 'Inter', 'Roboto', 'Arial', sans-serif;
+      background: var(--jk-bg);
+      color: var(--jk-text);
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header-akun {
+      position: relative;
+      background:
+        #b11212;
+      padding-bottom: 24px;
+      box-shadow: 0 10px 26px rgba(145, 5, 5, 0.22);
+      border-radius: 0 0 10px 10px;
+    }
+
+    .scroll-warning-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 46px;
+      background: #b11212;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 120;
+      box-shadow: 0 6px 18px rgba(145, 5, 5, 0.28);
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .scroll-warning-header.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .back-akun {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hamburger-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 30;
+      backdrop-filter: blur(6px);
+    }
+
+    .hamburger-menu {
+      display: none;
+      position: absolute;
+      top: 58px;
+      right: 14px;
+      min-width: 196px;
+      background: #fff;
+      color: var(--jk-text);
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+      border: 1px solid var(--jk-border);
+      overflow: hidden;
+      z-index: 60;
+    }
+
+    .hamburger-menu.open { display: block; }
+
+    .hamburger-item {
+      width: 100%;
+      padding: 12px 14px;
+      border: 0;
+      background: #fff;
+      color: var(--jk-text);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .hamburger-item + .hamburger-item { border-top: 1px solid #f1f5f9; }
+    .hamburger-item:hover { background: #fef2f2; }
+    .hamburger-item.danger { color: #b91c1c; }
+
+    /* Kartu ATM Bank DKI (Debit / Prepaid / GPN) - versi compact */
+    .atm-section {
+      max-width: 340px;
+      margin: -10px auto 12px;
+      padding: 0 12px;
+    }
+
+    .atm-card {
+      position: relative;
+      border-radius: 13px;
+      padding: 11px 13px 11px;
+      color: #fff;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 46% 62%, rgba(255, 68, 56, 0.55) 0%, rgba(220, 20, 20, 0.35) 36%, transparent 62%),
+        linear-gradient(125deg, #c91212 0%, #990606 48%, #5e0000 100%);
+      box-shadow: 0 8px 18px rgba(125, 4, 4, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      min-height: 134px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .atm-card::before {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(255, 42, 36, 0.3);
+      left: 26%;
+      top: 24%;
+      pointer-events: none;
+    }
+
+    .atm-stripes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .atm-stripes span {
+      position: absolute;
+      width: 18px;
+      height: 160%;
+      top: -25%;
+      transform: rotate(-28deg);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.22));
+      box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .atm-stripes span:nth-child(1) { left: 46%; }
+    .atm-stripes span:nth-child(2) { left: 53%; }
+    .atm-stripes span:nth-child(3) { left: 60%; }
+
+    .atm-top, .atm-mid, .atm-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .atm-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .atm-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 800;
+      font-size: 11.5px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .atm-brand-mark {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .atm-type {
+      text-align: right;
+      font-size: 8.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      opacity: 0.96;
+    }
+
+    .atm-type i {
+      margin-left: 2px;
+      font-size: 9px;
+    }
+
+    .atm-mid {
+      margin-top: 6px;
+    }
+
+    .atm-chip-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .atm-arrow {
+      font-size: 8px;
+      opacity: 0.9;
+    }
+
+    .atm-chip {
+      width: 28px;
+      height: 20px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #e5e7eb 0%, #cbd5e1 48%, #94a3b8 100%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.2);
+    }
+
+    .atm-chip::before, .atm-chip::after {
+      content: "";
+      position: absolute;
+      background: rgba(71, 85, 105, 0.55);
+    }
+
+    .atm-chip::before {
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+    }
+
+    .atm-chip::after {
+      top: 0;
+      bottom: 0;
+      left: 36%;
+      width: 1px;
+    }
+
+    .atm-number-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .atm-number {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .atm-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .atm-action-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(0, 0, 0, 0.24);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 10px;
+    }
+
+    .atm-action-btn:active {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .atm-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .atm-holder {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      max-width: 74%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .atm-gpn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .atm-gpn i {
+      font-size: 13px;
+      margin-bottom: 1px;
+    }
+
+    .atm-gpn span {
+      font-size: 8.5px;
+    }
+
+    .copy-feedback {
+      margin-top: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #047857;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding-left: 4px;
+    }
+
+    .copy-feedback.show { display: inline-flex; }
+
+    /* Kartu Informasi Nasabah ala Bank */
+    .akun-card {
+      max-width: 480px;
+      margin: 0 auto 14px;
+      padding: 6px 16px 16px;
+      background: var(--jk-surface);
+      border: 1px solid var(--jk-border);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .akun-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0 10px;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 4px;
+    }
+
+    .akun-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--jk-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .akun-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px dashed #eef0f3;
+      font-size: 13px;
+    }
+
+    .akun-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+
+    .akun-row-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--jk-muted);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .akun-row-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #fef2f2;
+      color: var(--jk-maroon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .akun-row-value {
+      font-weight: 600;
+      color: var(--jk-text);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .menu-akun { max-width: 480px; margin: 0 auto 14px; }
+
+    /* Modal Konfirmasi Logout ala JakOne */
+    .logout-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9998;
+    }
+
+    .logout-modal-backdrop.open { display: flex; }
+
+    .logout-modal-card {
+      width: 100%;
+      max-width: 348px;
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.32);
+      text-align: center;
+    }
+
+    .logout-modal-head {
+      background: linear-gradient(135deg, #910505 0%, #630000 100%);
+      color: #fff;
+      padding: 18px 16px;
+    }
+
+    .logout-modal-icon {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .logout-modal-head h3 { margin: 0; font-size: 16px; font-weight: 700; }
+
+    .logout-modal-body {
+      padding: 18px 18px 16px;
+      font-size: 13px;
+      color: #4b5563;
+      line-height: 1.55;
+    }
+
+    .logout-modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 0 18px 18px;
+    }
+
+    .btn-logout-cancel {
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #374151;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-logout-confirm {
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 0;
+      background: #910505;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-logout-confirm:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    /* Skeleton / Fake Card Loading Shimmer ala Shopee */
+    @keyframes shopeeShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .skel-only {
+      display: none;
+    }
+
+    body.is-loading .skel-only {
+      display: block;
+    }
+
+    body.is-loading .real-only {
+      display: none !important;
+    }
+
+    .shimmer {
+      background: linear-gradient(90deg, #eceff3 25%, #f7f8fa 37%, #eceff3 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+
+    .shimmer-dark {
+      background: linear-gradient(90deg, rgba(255,255,255,0.14) 25%, rgba(255,255,255,0.34) 37%, rgba(255,255,255,0.14) 63%);
+      background-size: 400% 100%;
+      animation: shopeeShimmer 1.35s ease-in-out infinite;
+    }
+
+    .skel-atm-card {
+      border-radius: 13px;
+      padding: 14px;
+      min-height: 134px;
+      margin-top: 20px;
+      background: linear-gradient(125deg, #c91212 0%, #990606 48%, #5e0000 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 18px rgba(125, 4, 4, 0.22);
+    }
+
+    .skel-line {
+      height: 12px;
+      border-radius: 999px;
+    }
+
+    .skel-line.sm { height: 10px; }
+    .skel-line.lg { height: 18px; border-radius: 8px; }
+    .skel-line.w-35 { width: 35%; }
+    .skel-line.w-55 { width: 55%; }
+    .skel-line.w-75 { width: 75%; }
+
+    .skel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px dashed #eef0f3;
+    }
+
+    .skel-row:last-child { border-bottom: 0; }
+
+    .skel-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 0 12px;
+    }
+
+    .skel-menu-tile {
+      height: 74px;
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body class="is-loading">
+<div class="scroll-warning-header" id="scrollWarningHeader" role="alert">
+  <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+  <span>Hati hati Jebakan Batman</span>
+</div>
+
+<div class="header-akun">
+  <a href="index.html" class="back-akun">
+    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+    <span>Kembali</span>
+  </a>
+  <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Menu akun" aria-expanded="false">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+  <div class="hamburger-menu" id="hamburgerMenu" role="menu">
+    <button type="button" class="hamburger-item" id="editDataBtn" role="menuitem">
+      <i class="fa-solid fa-user-pen" aria-hidden="true"></i>
+      <span>Edit Data</span>
+    </button>
+    <button type="button" class="hamburger-item danger" id="openLogoutBtn" role="menuitem">
+      <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+      <span>Logout</span>
+    </button>
+  </div>
+
+  <img src="assets/images/account.png" class="profile-avatar" id="profileAvatar" alt="Profil" onerror="this.src='assets/images/cewek.jpeg'">
+  <div class="profile-name" id="profileName">MEMUAT AKUN...</div>
+</div>
+
+<!-- Kartu ATM Bank DKI ala Gambar -->
+<div class="atm-section">
+  <div class="skel-only">
+    <div class="skel-atm-card">
+      <div class="skel-line sm w-35 shimmer-dark"></div>
+      <div class="skel-line lg w-75 shimmer-dark"></div>
+      <div class="skel-line sm w-55 shimmer-dark"></div>
+    </div>
+  </div>
+
+  <div class="atm-card real-only" aria-label="Kartu ATM Bank DKI">
+    <div class="atm-stripes" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+
+    <div class="atm-top">
+      <div class="atm-brand">
+        <span class="atm-brand-mark"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></span>
+        <span>BANK DKI</span>
+      </div>
+      <div class="atm-type">
+        <div>debit</div>
+        <div>prepaid <i class="fa-solid fa-wifi fa-rotate-90" aria-hidden="true"></i></div>
+      </div>
+    </div>
+
+    <div class="atm-mid">
+      <div class="atm-chip-row">
+        <i class="fa-solid fa-caret-left atm-arrow" aria-hidden="true"></i>
+        <div class="atm-chip" aria-hidden="true"></div>
+      </div>
+
+      <div class="atm-number-wrap">
+        <div class="atm-number" id="atmRekNumber">•••• •••• ••••</div>
+        <div class="atm-actions">
+          <button type="button" class="atm-action-btn" id="toggleRekBtn" title="Tampilkan / sembunyikan nomor rekening" aria-label="Tampilkan atau sembunyikan nomor rekening">
+            <i class="fa-regular fa-eye" id="toggleRekIcon" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="atm-action-btn" id="copyRekBtn" title="Salin nomor rekening" aria-label="Salin nomor rekening">
+            <i class="fa-regular fa-copy" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="atm-bottom">
+      <div class="atm-holder" id="atmHolderName">Nasabah</div>
+      <div class="atm-gpn" aria-label="GPN">
+        <i class="fa-solid fa-dove" aria-hidden="true"></i>
+        <span>GPN</span>
+      </div>
+    </div>
+  </div>
+  <div class="copy-feedback" id="copyFeedback">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+    <span>Nomor rekening berhasil disalin</span>
+  </div>
+</div>
+
+<div class="akun-card">
+  <div class="akun-card-header">
+    <span class="akun-card-title">
+      <span>Informasi Profil</span>
+    </span>
+    <span class="status-badge" id="akunStatus">
+      <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+      <span>Aktif</span>
+    </span>
+  </div>
+
+  <div class="skel-only">
+    <div class="skel-row"><div class="skel-line w-35 shimmer"></div><div class="skel-line w-55 shimmer"></div></div>
+    <div class="skel-row"><div class="skel-line w-35 shimmer"></div><div class="skel-line w-55 shimmer"></div></div>
+    <div class="skel-row"><div class="skel-line w-35 shimmer"></div><div class="skel-line w-55 shimmer"></div></div>
+    <div class="skel-row"><div class="skel-line w-35 shimmer"></div><div class="skel-line w-55 shimmer"></div></div>
+  </div>
+
+  <div class="real-only">
+    <div class="akun-row">
+      <span class="akun-row-label">
+        <span class="akun-row-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+        <span>Email</span>
+      </span>
+      <span class="akun-row-value" id="akunEmail">-</span>
+    </div>
+
+    <div class="akun-row">
+      <span class="akun-row-label">
+        <span class="akun-row-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+        <span>No. HP</span>
+      </span>
+      <span class="akun-row-value" id="akunHp">-</span>
+    </div>
+
+    <div class="akun-row">
+      <span class="akun-row-label">
+        <span class="akun-row-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span>
+        <span>ID Akun</span>
+      </span>
+      <span class="akun-row-value" id="akunIdLogin">-</span>
+    </div>
+
+    <div class="akun-row">
+      <span class="akun-row-label">
+        <span class="akun-row-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></span>
+        <span>No. Rekening</span>
+      </span>
+      <span class="akun-row-value" id="akunRek">-</span>
+    </div>
+  </div>
+</div>
+
+<div class="skel-only">
+  <div class="skel-menu-grid" style="max-width:480px;margin:0 auto 14px;">
+    <div class="skel-menu-tile shimmer"></div>
+    <div class="skel-menu-tile shimmer"></div>
+    <div class="skel-menu-tile shimmer"></div>
+    <div class="skel-menu-tile shimmer"></div>
+    <div class="skel-menu-tile shimmer"></div>
+    <div class="skel-menu-tile shimmer"></div>
+  </div>
+</div>
+
+<div class="menu-akun real-only">
+  <div class="menu-akun-item"><img src="assets/images/pajak.png" alt=""><span>Cek Pajak</span></div>
+  <div class="menu-akun-item"><img src="assets/images/maps.png" alt=""><span>Maps</span></div>
+  <div class="menu-akun-item"><img src="assets/images/asuransi.png" alt=""><span>Asuransi</span></div>
+  <div class="menu-akun-item"><img src="assets/images/jakcard.png" alt=""><span>Jakcard</span></div>
+  <div class="menu-akun-item"><img src="assets/images/jakeri.png" alt=""><span>Jakeri</span></div>
+  <div class="menu-akun-item"><img src="assets/images/pendidikan.png" alt=""><span>Pendidikan</span></div>
+</div>
+
+<!-- Modal Konfirmasi Logout -->
+<div class="logout-modal-backdrop" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+  <div class="logout-modal-card">
+    <div class="logout-modal-head">
+      <div class="logout-modal-icon">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+      </div>
+      <h3 id="logoutTitle">Keluar dari JakOne Mobile?</h3>
+    </div>
+    <div class="logout-modal-body">
+      Sesi akun, data login, dan cache lokal di browser ini akan dihapus seluruhnya. Kamu perlu login ulang untuk mengakses rekening.
+    </div>
+    <div class="logout-modal-actions">
+      <button type="button" class="btn-logout-cancel" id="cancelLogoutBtn">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        <span>Batal</span>
+      </button>
+      <button type="button" class="btn-logout-confirm" id="confirmLogoutBtn">
+        <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+        <span>Ya, Logout</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-item ">
+    <img src="assets/images/app.png" class="gray-icon" alt="Beranda">
+    <span>Beranda</span>
+  </a>
+  <a href="mutasi.html" class="nav-item ">
+    <img src="assets/images/order-history.png" class="gray-icon" alt="Mutasi">
+    <span>Mutasi</span>
+  </a>
+    <div class="nav-item qris-btn" onclick="window.location.href='qris-scan.html'" style="cursor:pointer;">
+      <img src="assets/images/qrssss-removebg-preview.png" alt="QRIS" style="filter: brightness(0) invert(1); width: 25px; height: 25px;">
+    </div>
+
+  <div class="nav-item" onclick="window.location.href='favorit.html'" style="cursor:pointer;">
+    <img src="assets/images/heart.png" class="gray-icon" alt="Favorit">
+    <span>Favorit</span>
+  </div>
+
+  <a href="akun.html" class="nav-item active">
+    <img src="assets/images/account.png" class="gray-icon" alt="Akun">
+    <span>Akun</span>
+  </a>
+</nav>
+
+<!-- QR Scanner Overlay -->
+<div id="qrisScanner" style="display:none;position:fixed;inset:0;background:black;z-index:9999;overflow:hidden;">
+  <video id="cameraPreview" autoplay playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;"></video>
+  <div onclick="closeScanner()" style="position:absolute;top:55px;left:10px;color:white;font-size:15px;font-weight:bold;z-index:999;cursor:pointer;">
+    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Kembali
+  </div>
+  <img src="assets/images/qr-code.png" style="position:absolute;top:55px;right:10px;width:40px;z-index:999;background:#fff;border-radius:10px;">
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:260px;height:260px;border:3px solid #00ffcc;border-radius:20px;z-index:5;overflow:hidden;">
+    <div class="scan-line"></div>
+  </div>
+  <label style="position:absolute;bottom:25px;left:20px;background:#6f0000;padding:10px 15px;border-radius:10px;color:white;cursor:pointer;z-index:10;">
+    Gambar <input type="file" accept="image/png" style="display:none;">
+  </label>
+</div>
+
+<script src="assets/js/app.js"></script>
+<script>
+  (() => {
+    const warningHeader = document.getElementById("scrollWarningHeader");
+    const getScrollY = () =>
+      window.scrollY ||
+      window.pageYOffset ||
+      document.documentElement.scrollTop ||
+      document.body.scrollTop ||
+      0;
+
+    const toggleWarningHeader = () => {
+      if (!warningHeader) return;
+      warningHeader.classList.toggle("show", getScrollY() > 24);
+    };
+
+    window.addEventListener("scroll", toggleWarningHeader, { passive: true, capture: true });
+    document.addEventListener("scroll", toggleWarningHeader, { passive: true, capture: true });
+    toggleWarningHeader();
+  })();
+</script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+  import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBPZhoaPk5tw5Os8oatz4SKvGbCih2qaJI",
+    authDomain: "jakone2-3427c.firebaseapp.com",
+    databaseURL: "https://jakone2-3427c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "jakone2-3427c",
+    storageBucket: "jakone2-3427c.firebasestorage.app",
+    messagingSenderId: "60667149890",
+    appId: "1:60667149890:web:38068cce857f336627f7db"
+  };
+
+  let activeRekening = "";
+  let showFullRek = false;
+
+  function hideSkeleton() {
+    document.body.classList.remove("is-loading");
+  }
+
+  function maskEmail(email) {
+    const s = String(email || "").trim();
+    const at = s.indexOf("@");
+    if (at <= 2) return s || "-";
+    return s.slice(0, 3) + "*****" + s.slice(at);
+  }
+
+  function maskPhone(hp) {
+    const digits = String(hp || "").replace(/\D/g, "");
+    if (!digits) return "-";
+    if (digits.length <= 6) return digits.slice(0, 2) + "**" + digits.slice(-1);
+    return digits.slice(0, 4) + "**" + digits.slice(-3);
+  }
+
+  function maskId(id) {
+    const s = String(id || "").trim();
+    if (!s) return "-";
+    if (s.length <= 4) return s;
+    return s.slice(0, 2) + "***" + s.slice(-3);
+  }
+
+  function formatCardNumber(rek, reveal) {
+    const digits = String(rek || "").replace(/\D/g, "");
+    if (!digits) return "•••• •••• ••••";
+    if (reveal) {
+      return digits.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
+    }
+    if (digits.length <= 6) {
+      return digits.slice(0, 2) + "•• " + digits.slice(-2);
+    }
+    const head = digits.slice(0, 4);
+    const tail = digits.slice(-3);
+    const maskedMid = "•".repeat(Math.max(3, digits.length - 7));
+    return `${head} ${maskedMid} ${tail}`;
+  }
+
+  function formatHolderName(raw) {
+    const clean = String(raw || "").trim().replace(/\s+/g, " ");
+    if (!clean) return "Nasabah";
+    return clean
+      .toLowerCase()
+      .split(" ")
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+  }
+
+  function renderRekeningDisplays() {
+    const formatted = formatCardNumber(activeRekening, showFullRek);
+    document.getElementById("atmRekNumber").textContent = formatted;
+    document.getElementById("akunRek").textContent = formatted;
+    const icon = document.getElementById("toggleRekIcon");
+    if (icon) {
+      icon.className = showFullRek ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
+    }
+  }
+
+  function renderAccount(acc) {
+    if (!acc) return;
+    const rawNama = acc.namaLengkap || acc.nama || acc.email || "Nasabah";
+    document.getElementById("profileName").textContent = String(rawNama).toUpperCase();
+    document.getElementById("atmHolderName").textContent = formatHolderName(rawNama);
+    document.getElementById("akunEmail").textContent = maskEmail(acc.email);
+    document.getElementById("akunHp").textContent = maskPhone(acc.noHp);
+    document.getElementById("akunIdLogin").textContent = maskId(acc.idLogin || acc.userid);
+
+    activeRekening = String(acc.noRekening || "").trim();
+    renderRekeningDisplays();
+
+    const avatarEl = document.getElementById("profileAvatar");
+    if (acc.fotoProfil) {
+      avatarEl.src = acc.fotoProfil;
+    }
+  }
+
+  document.getElementById("toggleRekBtn").addEventListener("click", () => {
+    showFullRek = !showFullRek;
+    renderRekeningDisplays();
+  });
+
+  document.getElementById("copyRekBtn").addEventListener("click", async () => {
+    const digits = activeRekening.replace(/\D/g, "") || activeRekening;
+    if (!digits) return;
+    try {
+      await navigator.clipboard?.writeText(digits);
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = digits;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    const fb = document.getElementById("copyFeedback");
+    fb.classList.add("show");
+    clearTimeout(renderRekeningDisplays._t);
+    renderRekeningDisplays._t = setTimeout(() => fb.classList.remove("show"), 2000);
+  });
+
+  const hamburgerBtn = document.getElementById("hamburgerBtn");
+  const hamburgerMenu = document.getElementById("hamburgerMenu");
+  const logoutModal = document.getElementById("logoutModal");
+  const confirmLogoutBtn = document.getElementById("confirmLogoutBtn");
+
+  hamburgerBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = hamburgerMenu.classList.toggle("open");
+    hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!hamburgerMenu.contains(e.target) && e.target !== hamburgerBtn) {
+      hamburgerMenu.classList.remove("open");
+      hamburgerBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  document.getElementById("editDataBtn").addEventListener("click", () => {
+    window.location.href = "edit-data-jakone.html";
+  });
+
+  document.getElementById("openLogoutBtn").addEventListener("click", () => {
+    hamburgerMenu.classList.remove("open");
+    hamburgerBtn.setAttribute("aria-expanded", "false");
+    logoutModal.classList.add("open");
+  });
+
+  document.getElementById("cancelLogoutBtn").addEventListener("click", () => {
+    logoutModal.classList.remove("open");
+  });
+
+  logoutModal.addEventListener("click", (e) => {
+    if (e.target === logoutModal) logoutModal.classList.remove("open");
+  });
+
+  async function clearAllBrowserSession() {
+    try { localStorage.clear(); } catch (_) {}
+    try { sessionStorage.clear(); } catch (_) {}
+
+    try {
+      const cookies = document.cookie ? document.cookie.split(";") : [];
+      for (const cookie of cookies) {
+        const eqPos = cookie.indexOf("=");
+        const name = (eqPos > -1 ? cookie.slice(0, eqPos) : cookie).trim();
+        if (!name) continue;
+        document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
+      }
+    } catch (_) {}
+
+    if ("caches" in window) {
+      try {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((key) => caches.delete(key)));
+      } catch (_) {}
+    }
+  }
+
+  confirmLogoutBtn.addEventListener("click", async () => {
+    confirmLogoutBtn.disabled = true;
+    confirmLogoutBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><span>Keluar...</span>`;
+    await clearAllBrowserSession();
+    window.location.replace("Login-dki.html");
+  });
+
+  let cachedAccount = null;
+  try {
+    cachedAccount = JSON.parse(localStorage.getItem("jakone_active_account") || "null");
+  } catch (_) {}
+
+  if (cachedAccount) renderAccount(cachedAccount);
+
+  const userid = localStorage.getItem("jakone_saved_userid") || cachedAccount?.userid;
+  if (!userid) {
+    window.location.replace("Login-dki.html");
+  } else {
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app, firebaseConfig.databaseURL);
+    const rekRef = ref(db, "rekening/" + userid);
+    const timer = setTimeout(hideSkeleton, 8000);
+
+    onValue(rekRef, (snap) => {
+      if (snap.exists()) {
+        const data = { userid, ...snap.val() };
+        localStorage.setItem("jakone_active_account", JSON.stringify(data));
+        renderAccount(data);
+      }
+      clearTimeout(timer);
+      hideSkeleton();
+    }, () => {
+      clearTimeout(timer);
+      hideSkeleton();
+    });
+  }
+</script>
+</body>
+</html>
