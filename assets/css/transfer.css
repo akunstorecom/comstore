@@ -1,0 +1,148 @@
+body {
+  background: #f3f4f6;
+}
+
+.transfer-container {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--card);
+  min-height: calc(100vh - 56px);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.form-row { margin-bottom: 16px; }
+label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+
+input[type="text"], input[type="number"], textarea, .fake-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 1px solid #dedede;
+  font-size: 16px;
+  background: var(--card);
+}
+
+textarea { min-height: 90px; resize: vertical; }
+
+.fake-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  border: 0;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.btn-primary { background: #a50021; color: #fff; }
+.btn-ghost { background: transparent; border: 1px solid #2563eb; color: #2563eb; }
+
+.picker {
+  display: none;
+  background: var(--card);
+  padding: 16px;
+  border-radius: var(--radius);
+  margin-top: 12px;
+  border: 1px solid #580303;
+}
+
+.search { margin-bottom: 12px; }
+.bank-list {
+  max-height: 260px;
+  overflow: auto;
+  border-radius: var(--radius);
+  padding: 8px;
+  border: 1px solid #061959;
+}
+
+.bank-item {
+  padding: 12px;
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary);
+}
+.bank-item:hover { background: #a22026; color: white; }
+
+.icon-group { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.info-icon { width: 18px; height: 18px; cursor: pointer; }
+
+#pinOverlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9998;
+}
+#pinBox { background: white; padding: 20px; border-radius: 10px; text-align: center; width: 250px; }
+#pinInput { width: 100%; font-size: 28px; text-align: center; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+#pinSubmit { padding: 10px 15px; background: #007bff; border: none; color: white; border-radius: 5px; cursor: pointer; width: 100%; }
+
+/* Receipt */
+.receipt {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+  font-family: 'Roboto', sans-serif;
+}
+.receipt .head { padding: 18px; border-bottom: 1px solid #f0f0f0; text-align: center; position: relative; z-index: 1; }
+.receipt .head img { height: 24px; display: block; margin: 0 auto 6px; }
+.receipt h2 { margin: 0; font-size: 18px; color: var(--success); }
+.receipt p.subtitle { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+.receipt .body { padding: 18px; position: relative; z-index: 1; }
+.receipt .line { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #f1f1f1; font-size: 14px; }
+.receipt .small { font-size: 12px; color: var(--muted); }
+.initial-circle {
+  width: 32px; height: 32px; background-color: #2563eb; color: white;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 16px;
+}
+.watermark {
+  position: absolute; top: 0; left: 0; width: 120%; height: 100%;
+  pointer-events: none; display: flex; flex-wrap: wrap; align-content: flex-start;
+  overflow: hidden; opacity: 0.08; transform: rotate(-45deg); gap: 20px; z-index: 0;
+}
+.watermark img { width: 80px; height: auto; }
+/* Matikan tap highlight biru & blok copy teks */
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Gambar & icon tidak bisa di-drag/simpan, TAPI tetap bisa di-tap/klik */
+img,
+svg {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tetap izinkan ketik/copy di input, textarea, dan elemen yang memang boleh di-copy */
+input,
+textarea,
+[contenteditable="true"],
+[data-allow-copy="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
